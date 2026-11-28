@@ -7,94 +7,164 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* 1920×1080 stage. Everything is timed on one clock from page load. */
-  :root { --bg: #06112E; --ink: #FAFAF7; --accent: #A8C4FF; --dim: rgba(168,196,255,.28); --panel: rgba(168,196,255,.08); --ease: cubic-bezier(.22,1,.36,1); }
+  /* 1920×1080 stage. One clock from page load; ~16 s. Flat illustration, two-tone, faceless on purpose. */
+  :root {
+    --bg: #06112E; --wall: #0E1E48; --wall-2: #13265A; --floor: #0A1738; --floor-line: rgba(168,196,255,.08);
+    --ink: #FAFAF7; --cream: #F3EBD8; --skin: #A8C4FF; --skin-2: #8FB0F5; --cloth: #4F7BE8; --cloth-2: #3A61C4; --navy: #1E2D54;
+    --accent: #A8C4FF; --glow: rgba(168,196,255,.18); --shadow: rgba(0,0,0,.35); --ease: cubic-bezier(.22,1,.36,1);
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); overflow: hidden; }
-  .stage { position: relative; width: 1920px; height: 1080px; background: radial-gradient(1100px 600px at 70% 10%, rgba(11,45,143,.5), transparent 60%), var(--bg); font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
-  svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
-  .fill { fill: var(--accent); } .dim { fill: var(--dim); } .bg { fill: var(--bg); }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  svg.world { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; transform-origin: 62% 55%; animation: push 2.4s var(--ease) 6.2s forwards, pull 2s var(--ease) 11.4s forwards; }
+  @keyframes push { to { scale: 1.08; translate: -60px -20px; } }
+  @keyframes pull { from { scale: 1.08; translate: -60px -20px; } to { scale: 1; translate: 0 0; } }
+  .scene-fade { animation: scene-in .9s ease both; } @keyframes scene-in { from { opacity: 0; } }
 
-  /* floor + counter */
-  .floor { fill: rgba(168,196,255,.06); }
-  .counter { fill: #1E2D54; } .counter-top { fill: rgba(168,196,255,.45); }
-  .sign { fill: var(--panel); stroke: rgba(168,196,255,.35); stroke-width: 2; }
-  .sign-text { font: 600 34px "Inter Tight", sans-serif; letter-spacing: .22em; fill: var(--accent); }
-
-  /* woman: walks in from the left, stops, later turns and leaves */
-  .woman { animation: walk-in 3s var(--ease) .6s both, walk-out 3.4s cubic-bezier(.4,0,.8,.6) 11s forwards; }
+  /* characters */
+  .woman { animation: walk-in 3s var(--ease) .6s both, walk-out 3.4s cubic-bezier(.45,0,.85,.6) 11s forwards; }
   .woman .figure { transform-box: fill-box; transform-origin: 50% 100%; animation: bob .5s ease-in-out .6s 6, turn .4s ease 10.6s forwards, bob .5s ease-in-out 11s 7; }
-  @keyframes walk-in { from { translate: -900px 0; } to { translate: 0 0; } }
-  @keyframes walk-out { from { translate: 0 0; } to { translate: -1300px 0; } }
-  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  .woman .leg { transform-box: fill-box; transform-origin: 50% 0; animation: swing .5s ease-in-out .6s 6, swing .5s ease-in-out 11s 7; }
+  .woman .leg.b { animation-direction: alternate-reverse; animation-delay: .6s, 11s; animation-name: swing2; }
+  .woman .arm-f { transform-box: fill-box; transform-origin: 50% 8%; animation: swing2 .5s ease-in-out .6s 6, plead 1s var(--ease) 3.6s forwards, swing2 .5s ease-in-out 11s 7; }
+  .woman .head { transform-box: fill-box; transform-origin: 50% 100%; animation: head-drop 1.1s var(--ease) 10s forwards; }
+  @keyframes walk-in { from { translate: -1000px 0; } to { translate: 0 0; } }
+  @keyframes walk-out { from { translate: 0 0; } to { translate: -1400px 0; } }
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+  @keyframes swing { 0%, 100% { rotate: -14deg; } 50% { rotate: 14deg; } }
+  @keyframes swing2 { 0%, 100% { rotate: 14deg; } 50% { rotate: -14deg; } }
+  @keyframes plead { to { rotate: -62deg; } }
   @keyframes turn { to { scale: -1 1; } }
-  .woman .head { animation: head-drop 1.2s var(--ease) 10.2s forwards; transform-box: fill-box; transform-origin: 50% 100%; }
-  @keyframes head-drop { to { rotate: 10deg; translate: 0 10px; } }
+  @keyframes head-drop { to { rotate: 9deg; translate: 0 8px; } }
 
-  /* officer: idle, then reaches for the mop while speaking */
-  .officer .arm { transform-box: fill-box; transform-origin: 10% 50%; animation: reach 1.2s var(--ease) 6.4s forwards; }
-  @keyframes reach { to { rotate: -28deg; } }
+  .officer .arm-r { transform-box: fill-box; transform-origin: 12% 20%; animation: reach 1.2s var(--ease) 6.4s forwards; }
+  @keyframes reach { to { rotate: -58deg; } }
+  .officer .head { transform-box: fill-box; transform-origin: 50% 100%; animation: shrug .6s ease 6.4s 2 alternate; }
+  @keyframes shrug { to { rotate: -5deg; } }
   .mop { transform-box: fill-box; transform-origin: 50% 100%; animation: mop-up 1.2s var(--ease) 6.6s forwards; }
-  @keyframes mop-up { to { rotate: 14deg; translate: -40px 0; } }
+  @keyframes mop-up { to { rotate: 12deg; translate: -70px 0; } }
+  .cone { animation: cone-in .9s var(--ease) 7.4s both; } @keyframes cone-in { from { translate: 0 140px; opacity: 0; } }
+  .shadow { fill: var(--shadow); }
+  .flip { transform-box: fill-box; transform-origin: 50% 0; animation: flip .7s var(--ease) 6.9s forwards; } @keyframes flip { 50% { scale: 1 0; } 100% { scale: 1 1; } }
+  .sign-open { animation: hide 0s linear 7.25s forwards; } .sign-closed { opacity: 0; animation: show 0s linear 7.25s forwards; }
+  @keyframes hide { to { opacity: 0; } } @keyframes show { to { opacity: 1; } }
 
-  /* speech */
-  .bub { position: absolute; max-width: 620px; padding: 22px 30px; border-radius: 26px; font-weight: 600; font-size: 40px; line-height: 1.22; opacity: 0; transform: translateY(14px) scale(.94); animation: pop .45s var(--ease) forwards; }
-  .bub.her { left: 560px; top: 230px; background: var(--accent); color: var(--bg); border-bottom-left-radius: 6px; transform-origin: bottom left; animation-delay: 4s; }
-  .bub.him { left: 1010px; top: 166px; max-width: 820px; white-space: nowrap; background: var(--panel); border: 2px solid rgba(168,196,255,.35); color: var(--ink); border-bottom-right-radius: 6px; transform-origin: bottom right; animation-delay: 6.3s; }
-  .bub.her.out { animation: pop .45s var(--ease) 4s forwards, fade .5s ease 9.6s forwards; }
-  .bub.him.out { animation: pop .45s var(--ease) 6.3s forwards, fade .5s ease 11.4s forwards; }
-  .bub em { font-style: normal; color: var(--accent); }
-  .bub.him em { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-  @keyframes pop { to { opacity: 1; transform: none; } }
-  @keyframes fade { to { opacity: 0; } }
-  .dots { position: absolute; left: 1010px; top: 176px; display: flex; gap: 10px; padding: 24px 30px; border-radius: 26px; background: var(--panel); border: 2px solid rgba(168,196,255,.35); opacity: 0; animation: pop .3s var(--ease) 5.1s forwards, fade .2s ease 6.2s forwards; }
+  /* light */
+  .beam { fill: url(#beam); mix-blend-mode: screen; opacity: .9; }
+  .dust { fill: var(--accent); opacity: .35; animation: drift 9s linear infinite; } @keyframes drift { to { translate: 40px 60px; } }
+
+  /* speech (HTML, above the svg) */
+  .bub { position: absolute; max-width: 640px; padding: 22px 30px; border-radius: 26px; font-weight: 600; font-size: 40px; line-height: 1.22; opacity: 0; transform: translateY(14px) scale(.94); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  .bub.her { left: 540px; top: 210px; background: var(--accent); color: var(--bg); border-bottom-left-radius: 6px; transform-origin: bottom left; animation: pop .45s var(--ease) 4s forwards, fade .5s ease 9.6s forwards; }
+  .bub.him { left: 1000px; top: 150px; max-width: 840px; white-space: nowrap; background: #16285C; border: 2px solid rgba(168,196,255,.35); color: var(--ink); border-bottom-right-radius: 6px; transform-origin: bottom right; animation: pop .45s var(--ease) 6.3s forwards, fade .5s ease 11.4s forwards; }
+  .bub.him em { font-style: normal; color: var(--accent); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  @keyframes pop { to { opacity: 1; transform: none; } } @keyframes fade { to { opacity: 0; } }
+  .dots { position: absolute; left: 1000px; top: 162px; display: flex; gap: 10px; padding: 24px 30px; border-radius: 26px; background: #16285C; border: 2px solid rgba(168,196,255,.35); opacity: 0; animation: pop .3s var(--ease) 5.1s forwards, fade .2s ease 6.2s forwards; }
   .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); animation: blink 1s infinite; } .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
   @keyframes blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
 
   /* closing card */
-  .card { position: absolute; inset: 0; display: grid; place-content: center; text-align: left; padding: 0 240px; background: var(--bg); opacity: 0; animation: fade-in .9s ease 13.6s forwards; }
+  .card { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 240px; background: var(--bg); opacity: 0; animation: fade-in .9s ease 13.6s forwards; }
   .card p { font-size: 76px; font-weight: 700; letter-spacing: -.03em; line-height: 1.04; max-width: 20ch; }
   .card p + p { margin-top: 36px; color: var(--accent); font-weight: 600; font-size: 54px; }
   .card .brand { position: absolute; left: 240px; bottom: 120px; height: 84px; }
   @keyframes fade-in { to { opacity: 1; } }
-  .scene-fade { animation: scene-in .8s ease both; }
-  @keyframes scene-in { from { opacity: 0; } }
 </style>
 </head>
 <body>
 <div class="stage">
-  <svg class="scene-fade" viewBox="0 0 1920 1080" aria-label="A woman asks for help at a counter and is told to come back tomorrow, they are cleaning">
-    <!-- floor -->
-    <rect class="floor" x="0" y="880" width="1920" height="200"/>
-    <!-- sign -->
-    <rect class="sign" x="1030" y="40" width="560" height="96" rx="14"/>
-    <text class="sign-text" x="1310" y="102" text-anchor="middle">HELP DESK</text>
+  <svg class="world scene-fade" viewBox="0 0 1920 1080" aria-label="A woman asks for help at a counter and is told to come back tomorrow, they are cleaning">
+    <defs>
+      <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13265A"/><stop offset="1" stop-color="#0C1A42"/></linearGradient>
+      <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C1A42"/><stop offset="1" stop-color="#07122F"/></linearGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8C4FF" stop-opacity=".22"/><stop offset="1" stop-color="#A8C4FF" stop-opacity="0"/></linearGradient>
+      <linearGradient id="counterg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3F7A"/><stop offset="1" stop-color="#1A2A58"/></linearGradient>
+      <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#A8C4FF" stop-opacity=".35"/><stop offset="1" stop-color="#A8C4FF" stop-opacity="0"/></radialGradient>
+    </defs>
+
+    <!-- room -->
+    <rect width="1920" height="840" fill="url(#wallg)"/>
+    <rect y="840" width="1920" height="240" fill="url(#floorg)"/>
+    <rect y="836" width="1920" height="6" fill="rgba(168,196,255,.12)"/>
+    <g stroke="var(--floor-line)" stroke-width="2"><path d="M0 1080L700 840M300 1080L820 840M600 1080L940 840M900 1080L1060 840M1200 1080L1180 840M1500 1080L1300 840M1800 1080L1420 840"/><path d="M0 930h1920M0 1000h1920"/></g>
+    <!-- window + light -->
+    <rect x="150" y="90" width="420" height="330" rx="10" fill="#1B3272"/>
+    <rect x="166" y="106" width="388" height="298" rx="6" fill="#23409A"/>
+    <path d="M166 106h388v298H166z" fill="url(#lamp)"/>
+    <g stroke="#1B3272" stroke-width="14"><path d="M360 106v298M166 255h388"/></g>
+    <path class="beam" d="M166 420L1000 840H300z"/>
+    <circle class="dust" cx="420" cy="520" r="3"/><circle class="dust" cx="520" cy="620" r="2.5"/><circle class="dust" cx="610" cy="700" r="2"/><circle class="dust" cx="470" cy="760" r="3"/>
+    <!-- notice board -->
+    <rect x="1600" y="150" width="300" height="220" rx="8" fill="#1A2F6A"/><rect x="1612" y="162" width="276" height="196" rx="4" fill="#223D86"/>
+    <rect x="1630" y="180" width="110" height="80" rx="3" fill="var(--cream)" opacity=".9"/><rect x="1760" y="180" width="110" height="56" rx="3" fill="var(--cream)" opacity=".7"/><rect x="1630" y="276" width="240" height="64" rx="3" fill="var(--cream)" opacity=".55"/>
+    <g fill="#1A2F6A" opacity=".5"><rect x="1642" y="196" width="86" height="6" rx="3"/><rect x="1642" y="212" width="60" height="6" rx="3"/><rect x="1642" y="228" width="74" height="6" rx="3"/><rect x="1642" y="292" width="210" height="6" rx="3"/><rect x="1642" y="308" width="160" height="6" rx="3"/></g>
+    <!-- clock -->
+    <circle cx="900" cy="380" r="56" fill="var(--cream)"/><circle cx="900" cy="380" r="47" fill="#FAFAF7"/>
+    <g stroke="#1E2D54" stroke-width="7" stroke-linecap="round"><path d="M900 380v-30M900 380h23"/></g><circle cx="900" cy="380" r="5" fill="#1E2D54"/>
+    <!-- sign above the desk -->
+    <rect x="1070" y="60" width="520" height="90" rx="12" fill="#1A2F6A" stroke="rgba(168,196,255,.35)" stroke-width="2"/>
+    <text x="1330" y="118" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="600" font-size="32" letter-spacing="9" fill="var(--accent)">HELP DESK</text>
+
     <!-- counter -->
-    <rect class="counter" x="900" y="560" width="820" height="320" rx="6"/>
-    <rect class="counter-top" x="880" y="548" width="860" height="22" rx="6"/>
-    <!-- bucket + mop -->
-    <g class="mop"><rect class="dim" x="1660" y="400" width="14" height="300" rx="7"/><ellipse class="dim" cx="1667" cy="712" rx="40" ry="18"/></g>
-    <path class="dim" d="M1690 880l10-120h110l10 120z"/><rect class="fill" x="1696" y="760" width="124" height="14" rx="7" opacity=".6"/>
-    <!-- officer behind the counter: cap, head, shoulders, one arm -->
+    <ellipse class="shadow" cx="1320" cy="880" rx="470" ry="22" opacity=".5"/>
+    <rect x="900" y="560" width="840" height="320" rx="8" fill="url(#counterg)"/>
+    <rect x="930" y="600" width="780" height="240" rx="6" fill="rgba(6,17,46,.25)"/>
+    <rect x="876" y="544" width="888" height="26" rx="8" fill="#5D7BC2"/><rect x="876" y="544" width="888" height="10" rx="5" fill="#86A3E6"/>
+    <!-- desk sign: OPEN → CLOSED -->
+    <g class="flip"><rect x="1000" y="470" width="190" height="66" rx="8" fill="var(--cream)"/>
+      <text class="sign-open" x="1095" y="514" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="30" letter-spacing="4" fill="#1E2D54">OPEN</text>
+      <text class="sign-closed" x="1095" y="514" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="28" letter-spacing="3" fill="#1E2D54">CLOSED</text></g>
+    <!-- queue rope stand -->
+    <rect x="770" y="620" width="14" height="260" rx="7" fill="#5D7BC2"/><circle cx="777" cy="614" r="16" fill="#86A3E6"/><ellipse cx="777" cy="880" rx="44" ry="12" fill="#2A3F7A"/>
+    <path d="M790 640c60 50 100 50 110 0" fill="none" stroke="#86A3E6" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+
+    <!-- mop + bucket -->
+    <g class="mop"><rect x="1660" y="380" width="14" height="330" rx="7" fill="#C9B38A"/><path d="M1620 700q47-30 94 0l10 40q-57-26-114 0z" fill="var(--cream)"/></g>
+    <path d="M1690 880l10-130h118l10 130z" fill="#3A61C4"/><rect x="1696" y="744" width="132" height="16" rx="8" fill="#5D7BC2"/><path d="M1716 744q46-70 92 0" fill="none" stroke="#86A3E6" stroke-width="8" stroke-linecap="round"/>
+    <!-- wet-floor cone -->
+    <g class="cone"><ellipse class="shadow" cx="1060" cy="1010" rx="70" ry="12"/><path d="M1000 1000l40-170h40l40 170z" fill="var(--cream)"/><rect x="1004" y="930" width="112" height="18" fill="#5B8BFF"/><rect x="1020" y="890" width="80" height="12" fill="#5B8BFF"/><rect x="980" y="996" width="160" height="18" rx="6" fill="var(--cream)"/></g>
+
+    <!-- officer -->
     <g class="officer">
-      <path class="fill" d="M1200 560c0-72 50-118 114-118s114 46 114 118z"/>
-      <rect class="fill" x="1296" y="400" width="36" height="46" rx="12"/>
-      <circle class="fill" cx="1314" cy="372" r="54"/>
-      <path class="fill" d="M1252 356c6-44 36-70 62-70s56 26 62 70z"/><rect class="fill" x="1240" y="352" width="150" height="14" rx="7"/>
-      <rect class="arm fill" x="1395" y="470" width="190" height="40" rx="20"/>
+      <rect class="arm-r" x="1395" y="455" width="200" height="44" rx="22" fill="var(--cloth)"/>
+      <path d="M1192 560c0-80 56-130 122-130s122 50 122 130z" fill="var(--cloth)"/>
+      <path d="M1232 560c0-50 40-95 82-95s82 45 82 95z" fill="var(--cloth-2)"/>
+      <rect x="1248" y="452" width="46" height="12" rx="6" fill="var(--cream)"/><rect x="1334" y="452" width="46" height="12" rx="6" fill="var(--cream)"/>
+      <g class="head">
+        <rect x="1296" y="398" width="36" height="46" rx="12" fill="var(--skin-2)"/>
+        <circle cx="1314" cy="368" r="54" fill="var(--skin)"/>
+        <path d="M1254 352c6-44 36-72 60-72s54 28 60 72z" fill="var(--navy)"/>
+        <rect x="1238" y="348" width="152" height="16" rx="8" fill="var(--navy)"/><rect x="1238" y="356" width="152" height="8" rx="4" fill="#0B1A3A"/>
+        <circle cx="1314" cy="326" r="9" fill="var(--cream)"/>
+      </g>
+      <rect x="1180" y="560" width="270" height="10" fill="#86A3E6" opacity=".9"/>
     </g>
-    <!-- woman: headwrap silhouette, standing left of the counter -->
+
+    <!-- woman -->
     <g class="woman"><g class="figure">
-      <path class="fill" d="M560 880V720c0-80 50-130 118-130s118 50 118 130v160z"/>
-      <rect class="fill" x="658" y="520" width="40" height="78" rx="14"/>
-      <g class="head"><circle class="fill" cx="678" cy="472" r="62"/><ellipse class="fill" cx="678" cy="430" rx="86" ry="62"/><circle class="fill" cx="752" cy="400" r="24"/></g>
-      <path class="fill" d="M790 660c10 40 20 90 14 130l-40 2c4-40-4-90-14-130z"/>
+      <ellipse class="shadow" cx="668" cy="880" rx="110" ry="16"/>
+      <rect class="leg b" x="612" y="760" width="44" height="124" rx="20" fill="var(--skin-2)"/>
+      <rect class="leg" x="676" y="760" width="44" height="124" rx="20" fill="var(--skin)"/>
+      <path d="M560 790V680c0-80 50-130 118-130s118 50 118 130v110z" fill="var(--cloth)"/>
+      <path d="M560 790l-24 70h364l-24-70z" fill="var(--cloth-2)"/>
+      <path d="M600 790h156v70H600z" fill="var(--cloth-2)"/>
+      <rect x="560" y="640" width="40" height="150" rx="18" fill="var(--skin)" transform="rotate(12 580 640)"/>
+      <rect class="arm-f" x="760" y="640" width="40" height="150" rx="18" fill="var(--skin)"/>
+      <rect x="540" y="700" width="70" height="90" rx="10" fill="var(--cream)"/><rect x="560" y="690" width="30" height="20" rx="8" fill="none" stroke="var(--cream)" stroke-width="6"/>
+      <g class="head">
+        <rect x="656" y="500" width="40" height="72" rx="14" fill="var(--skin-2)"/>
+        <circle cx="676" cy="462" r="60" fill="var(--skin)"/>
+        <ellipse cx="676" cy="422" rx="84" ry="60" fill="var(--cream)"/>
+        <path d="M604 440c40-14 104-14 144 0" fill="none" stroke="#E0D5BC" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="748" cy="392" r="24" fill="var(--cream)"/>
+        <circle cx="624" cy="486" r="7" fill="var(--accent)"/>
+      </g>
     </g></g>
   </svg>
 
-  <div class="bub her out">Please. I need help.</div>
+  <div class="bub her">Please. I need help.</div>
   <div class="dots"><i></i><i></i><i></i></div>
-  <div class="bub him out">Come back tomorrow, <em>we’re cleaning.</em></div>
+  <div class="bub him">Come back tomorrow, <em>we’re cleaning.</em></div>
 
   <div class="card">
     <p>Most barriers to help are never recorded.</p>

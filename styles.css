@@ -98,7 +98,7 @@ h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); l
 .bub.out { align-self: flex-end; background: var(--accent); color: var(--bg); border-bottom-right-radius: 4px; transform-origin: bottom right; animation-delay: 1500ms; }
 .bub.in { align-self: flex-start; background: var(--panel-2); color: var(--ink); border: 1px solid var(--rule); border-bottom-left-radius: 4px; transform-origin: bottom left; animation-delay: 2300ms; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: none; } }
-.attrib { margin-top: var(--s-8); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.35; }
+.attrib { margin-top: var(--s-10, 40px); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.35; }
 .attrib b { font-weight: 600; color: var(--ink); font-family: var(--display); }
 .who { display: flex; align-items: center; gap: var(--s-3); }
 .avatar { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; }
@@ -125,7 +125,7 @@ h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); l
 }
 
 /* hero film */
-.film { margin-top: var(--s-12); max-width: 960px; }
+.film { margin-top: 0; max-width: 1040px; }
 .film video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--rule); background: var(--bg-2); }
 .film figcaption { margin-top: var(--s-3); font-size: var(--text-xs); color: var(--ink-3); letter-spacing: 0.04em; }
 @media (prefers-reduced-motion: reduce) { .film video { display: none; } .film::before { content: ""; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--rule); background: url("assets/scene-poster.jpg") center / cover; } }
