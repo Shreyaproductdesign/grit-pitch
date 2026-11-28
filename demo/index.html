@@ -766,7 +766,30 @@ function dsFacility(place, district) {
   if (!district) return "";
   const counts = {};
   for (const r of dsAll()) if (r.place_type === place && r.district === district && r.facility_code) counts[r.facility_code] = (counts[r.facility_code] || 0) + 1;
-  return Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || "";
+  const busiest = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  if (busiest) return busiest;
+  // None of that type in this district yet: open its first one, e.g. NGO-NMB-01.
+  const prefix = DS_FAC_PREFIX[place]; if (!prefix) return ""; // "somewhere else" has no facility
+  const known = dsAll().find(r => r.district === district && r.facility_code);
+  return `${prefix}-${known ? known.facility_code.split("-")[1] : dsDistrictCode(district)}-01`;
+}
+const DS_FAC_PREFIX = { police: "POL", clinic: "CLN", court: "CRT", shelter: "SHL", social_worker: "SOC", ngo: "NGO" };
+/* A 3-letter code for a district the dataset hasn't seen, never one another district already uses
+   (Cape Winelands can't be CAP, that's Capricorn). */
+function dsDistrictCode(district) {
+  const map = {}, taken = new Set();
+  for (const r of dsAll()) if (r.facility_code) { const c = r.facility_code.split("-")[1]; map[r.district] = c; taken.add(c); }
+  // Then every district the demo knows, in a fixed order, so two new districts never share a code
+  for (const d of [...Object.values(DISTRICTS).flat().map(x => DS_DISTRICT[x] || x), district]) {
+    if (map[d]) continue;
+    const L = d.replace(/^City of /, "").replace(/[^A-Za-z]/g, "").toUpperCase();
+    const words = d.replace(/^City of /, "").split(/[\s-]+/).map(w => w.replace(/[^A-Za-z]/g, "").toUpperCase()).filter(Boolean);
+    const tries = [L.slice(0, 3), (words.map(w => w[0]).join("") + L.slice(1)).slice(0, 3)];
+    for (let i = 2; i < L.length; i++) tries.push(L[0] + L[1] + L[i]);
+    for (let i = 1; i < L.length; i++) for (let j = i + 1; j < L.length; j++) tries.push(L[0] + L[i] + L[j]);
+    map[d] = tries.find(c => c.length === 3 && !taken.has(c)) || L.slice(0, 3); taken.add(map[d]);
+  }
+  return map[district];
 }
 function recordReport() {
   const raw = data.district || "", unknown = raw.endsWith(" (district unknown)");
@@ -801,7 +824,9 @@ function dsRender() {
   const r = dsCurrent; document.getElementById("dsId").textContent = `#${total} · ${r.report_id}`;
   document.getElementById("dsRow").innerHTML = DS_COLS.filter(c => c !== "report_id").map(c => `<dt>${c}</dt><dd class="${r[c] ? "hot" : "empty"}">${r[c] || "—"}</dd>`).join("");
   const notes = [];
-  if (r.facility_code) { const n = dsAll().filter(x => x.facility_code === r.facility_code).length; notes.push(`<b>${r.facility_code}</b> now has <b>${n}</b> reports (was ${n - 1}). The flow doesn't ask for the facility yet, so the demo uses the busiest one of this type in the district.`); }
+  if (r.facility_code) { const n = dsAll().filter(x => x.facility_code === r.facility_code).length; notes.push(n > 1
+    ? `<b>${r.facility_code}</b> now has <b>${n}</b> reports (was ${n - 1}). The flow doesn't ask for the facility yet, so the demo uses the busiest one of this type in the district.`
+    : `<b>${r.facility_code}</b> is new: the first report for this kind of place in this district. The flow doesn't ask for the facility yet, so the demo opens one.`); }
   if (r.ai_tags) notes.push("Tags came from her own words. The words themselves were not kept.");
   else if (data.words || data.placeOther || data.howOther) notes.push("Her own words were read for tags, then dropped. They are not in the row.");
   const fac = document.getElementById("dsFac"); fac.innerHTML = notes.join("<br>"); fac.hidden = !notes.length;
