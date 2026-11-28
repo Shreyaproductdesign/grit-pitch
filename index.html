@@ -173,15 +173,12 @@ Reply:</pre>
   <section class="ch reveal" id="c7">
     <header class="ch-head"><h2>What we left out, for now</h2></header>
     <p class="statement">Things we considered and could not do in the time.</p>
-    <p>Each one is real, scoped, and waiting. None of them blocks a first pilot.</p>
+    <p>Four things we looked into and chose to leave for after a first pilot.</p>
     <ol class="reasons left-out">
-      <li><span><b>Co-design the barrier list.</b> The six kinds of barrier in the demo are our first guess. The real list has to come from survivors who were turned away and the nurses, officers and social workers on the other side of the counter. One afternoon, one room.</span></li>
-      <li><span><b>Zuzi doing the understanding.</b> The demo uses a small rule-based stand-in. Plugging in GRIT’s own assistant, trained on real reports, is the step that makes voice notes in any language actually work.</span></li>
-      <li><span><b>Translations by native speakers.</b> English only today. isiZulu, isiXhosa, Afrikaans and Sesotho need people, not a machine, and every list title has to fit WhatsApp’s 24 characters in each language.</span></li>
-      <li><span><b>The dial-code version.</b> The USSD menu is a picture. A working one needs an aggregator contract and a short-code, about two weeks once the questions are final.</span></li>
-      <li><span><b>Facility or district.</b> We store the district only. Pressure works on one station, so we want to store the facility and publish at district level. That is a decision for GRIT, not for us.</span></li>
-      <li><span><b>Blurring attachments.</b> A photo of a police form carries a name. We promised to blur names and faces before storage. That needs a real pipeline or the attach step goes.</span></li>
-      <li><span><b>A phone line for basic phones.</b> A blind person without WhatsApp needs a human or a voice menu. No messaging channel covers them.</span></li>
+      <li><span><b>A secure, scalable backend.</b> Today the reports live in a CSV file. The real thing needs encrypted storage with access controls, built for many thousands of rows, and private from both sides: survivors can't be traced, and GRIT staff see only what their role needs.</span></li>
+      <li><span><b>Voice, properly.</b> We prototyped listening and voice replies because they help people who read with difficulty or can't see well. Real speech-to-text in South African languages has limits: accuracy, data cost, and where the audio goes. That needs testing with real users before we promise it.</span></li>
+      <li><span><b>Connecting the heat map to the flow.</b> The dashboard and the conversation are separate pieces today. The next step is to feed live reports straight into the map, and to show the patterns with better data visualisation than one bar chart.</span></li>
+      <li><span><b>Learning from where people stop.</b> We already record the last question a person answered before leaving. Reading those drop-off points tells us which steps are too long, too hard or too frightening, so the flow gets easier with every month of use.</span></li>
     </ol>
     <div class="cta">
       <a class="btn" href="mailto:info@grit-gbv.org?subject=Reporting%20barriers%20to%20help%3A%20what%20first%3F">Tell us which one matters first</a>
