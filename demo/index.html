@@ -261,12 +261,15 @@ const copy = {
     { keys: ["name", "number", "phone", "anonymous", "know me"], a: "We don't ask your name and we don't keep your number. Nobody can tell this report came from you." },
     { keys: ["happened", "abuse", "story", "tell"], a: "We won't ask what happened to you. Only how the service treated you when you went for help." } ],
   faqFallback: "I can answer questions about privacy, cost, or what happens to your report. Or tap Start.",
-  safe: { q: "Before we start: is it safe for you to chat right now?", short: "Safe to chat now?", opts: [
-    { id: "yes", label: "Yes", keys: ["yes", "yeah", "ya", "ja", "yebo", "ewe", "ee", "sure", "fine", "safe", "ok"] },
-    { id: "no", label: "Not now", keys: ["no", "not now", "later", "cha", "hayi", "nee", "busy", "not safe"] } ] },
+  safe: { q: "Have you already gone somewhere for help? A clinic, a police station, a court, a social worker.", short: "Did you already ask a service for help?", opts: [
+    { id: "yes", label: "Yes, I went for help", keys: ["yes", "went", "i went", "asked", "i did", "already", "ja", "yebo", "ewe", "ya", "yeah"] },
+    { id: "notyet", label: "Not yet", keys: ["not yet", "no", "havent", "haven't", "didnt", "didn't", "nothing yet", "cha", "hayi", "nee", "never"] },
+    { id: "no", label: "I can't chat now", keys: ["cant chat", "can't chat", "not safe", "later", "not now", "unsafe", "busy", "danger"] } ] },
+  notYet: "Then let's get you help first. Reporting can wait until you've been seen 💛",
+  notYetOpts: [ { id: "places", label: "Places near me", keys: ["places", "near", "help near", "shelter", "clinic"] }, { id: "zuzi", label: "Talk to Zuzi", keys: ["zuzi", "talk", "chat", "someone"] }, { id: "bye", label: "Not now", keys: ["not now", "later", "no", "done", "bye"] } ],
   notNow: "Okay 💛 Nothing has been saved.\n\nIf it isn't safe to chat, the GRIT app may be better right now. It has a panic button and keeps your information hidden.\n\nMessage Hi here whenever you're ready.",
   notNowOpts: [ { id: "app", label: "Get the GRIT app", type: "url", href: "https://play.google.com/store/apps/details?id=com.ads.apps.kwanele", keys: ["app", "get the app", "grit app"] }, { id: "call", label: "Call GBV helpline", type: "call", href: "0800 428 428", keys: ["call", "helpline", "phone"] } ],
-  letsGo: "Thank you. Three quick questions first. After that, you choose whether to add more detail.",
+  letsGo: "Thank you. Three quick questions about how they treated you. After that, you choose whether to add detail.",
   gate: { q: "That's the main part done. Thank you.\n\nWould you like to add a little more detail? It helps, but you don't have to.", opts: [ { id: "detail", label: "Add detail", keys: ["detail", "add", "yes", "more", "ok", "sure"] }, { id: "send", label: "Send as it is", keys: ["send", "as it is", "no", "done", "finish", "thats all", "that's all"] } ] },
   skipRow: { id: "__skip", label: "Skip this question", keys: ["skip this question", "skip"] },
   place: { q: "Where did this happen?", short: "Which kind of place was it?", ui: { button: "Choose a place", section: "Type of place" }, required: "We need this one so we know which kind of service to look at. If none fit, choose Somewhere else.", opts: [
@@ -562,7 +565,7 @@ function send(raw, voice, silent) {
     case "lang": { const o = matchOption(text, copy.lang.opts); if (!o) return fallback(); data.lang = o.id; if (o.id !== "en") sysNote(copy.langNote(o.label)); stage = "listen"; return ask(); }
     case "listen": { const o = matchOption(text, copy.listen.opts); if (!o) return fallback(); listenMode = o.id === "listen"; if (listenMode) bot(copy.listenOn); stage = "intro"; return ask(); }
     case "intro": case "faq": { const o = matchOption(text, copy.startOpts); if (o && o.id === "start") { stage = "safe"; return ask(); } if (o && o.id === "question") { stage = "faq"; return ask(); } if (stage === "faq") { const hit = copy.faqAnswers.find(f => f.keys.some(k => hasPhrase(text, k))); return bot(hit ? hit.a : copy.faqFallback, copy.startOpts); } return fallback(); }
-    case "safe": { const o = matchOption(text, copy.safe.opts); if (!o) return tryExtractThen(text, fallback); if (o.id === "no") { fresh(); bot(copy.notNow, copy.notNowOpts); ended = true; renderKept(); return; } bot(copy.letsGo); stage = "place"; return ask(); }
+    case "safe": { const o = matchOption(text, copy.safe.opts); if (!o) return tryExtractThen(text, fallback); if (o.id === "no") { fresh(); bot(copy.notNow, copy.notNowOpts); ended = true; renderKept(); return; } if (o.id === "notyet") { stage = "done"; return bot(copy.notYet, copy.notYetOpts); } bot(copy.letsGo); stage = "place"; return ask(); }
     case "place": { const o = matchOption(text, copy.place.opts); const ex = extract(text); if (Object.keys(ex).length > 1 || (Object.keys(ex).length === 1 && !ex.placeType)) return offerExtract(ex); if (!o) return fallback(); setField("placeType", o.id); return advance(); }
     case "district": {
       const t = norm(text); const town = Object.keys(TOWNS).find(k => hasPhrase(t, k)); if (town) { setField("district", TOWNS[town]); bot(copy.gotDistrict(TOWNS[town])); return advance(); }
@@ -583,7 +586,7 @@ function send(raw, voice, silent) {
     case "done": return handleDone(text);
   }
 }
-function handleDone(text) { const o = matchOption(text, copy.doneOpts); if (!o) return bot(copy.bye), ended = true; if (o.id === "places") return bot(copy.places(data.district), copy.doneOpts.filter(x => x.id !== "places")); if (o.id === "zuzi") { ended = true; return bot(copy.zuzi); } ended = true; return bot(copy.bye); }
+function handleDone(text) { const o = matchOption(text, copy.doneOpts) || matchOption(text, copy.notYetOpts); if (!o) return bot(copy.bye), ended = true; if (o.id === "places") return bot(copy.places(data.district), copy.doneOpts.filter(x => x.id !== "places")); if (o.id === "zuzi") { ended = true; return bot(copy.zuzi); } ended = true; return bot(copy.bye); }
 function pushHow(id) { if (!data.how.includes(id)) { data.how.push(id); history.push({ field: "how", pushed: id }); } }
 function setField(f, v) { history.push({ field: f, prev: data[f] }); data[f] = v; renderKept(); }
 function doChange(id) {
