@@ -278,11 +278,14 @@ const copy = {
     { id: "court", emoji: "🏛️", label: "Court", keys: ["court", "magistrate", "protection order", "hof", "inkantolo"] },
     { id: "shelter", emoji: "🏠", label: "Shelter", keys: ["shelter", "safe house", "safehouse", "skuiling"] },
     { id: "office", emoji: "🏢", label: "Social worker or government office", title: "Social worker/office", desc: "Social worker, SASSA, Home Affairs or another government office", keys: ["social worker", "social", "sassa", "home affairs", "government", "municipality", "office", "department", "welfare"] },
+    { id: "ngo", emoji: "🤝", label: "NGO or support organisation", title: "NGO or support org", desc: "A nonprofit, a helpline, a counselling centre or a support group", keys: ["ngo", "nonprofit", "non-profit", "organisation", "organization", "helpline", "counsellor", "counselling", "counseling", "support group", "charity", "support organisation"] },
     { id: "other", emoji: "📍", label: "Somewhere else", keys: ["somewhere else", "else", "other", "another place"] } ] },
   town: { q: "Which town or area was it in? Type the name, like Khayelitsha or Paarl. Or type Skip.", short: "Type your town or area, or Skip.", notFound: "I don't know that one yet. Let's do it the other way." },
   province: { q: "Which province?", short: "Pick a province:", ui: { button: "Choose a province", section: "Provinces" } },
   district: { q: p => `Which district in ${p}?`, short: "Pick a district:", notListed: "Not sure or not listed", ui: { button: "Choose a district", section: "Districts" } },
   gotDistrict: d => `Got it, ${d}.`,
+  placeOther: { q: "Tell us in a few words what kind of place it was.", short: "What kind of place was it? A few words is enough.", opts: [ { id: "skip", label: "Skip this", keys: ["skip this", "skip", "nothing"] } ] },
+  howOther: { q: "Tell us in a few words what they did. You can type or send a voice note.", short: "What did they do? A few words is enough.", opts: [ { id: "skip", label: "Skip this", keys: ["skip this", "skip", "nothing"] } ] },
   when: { q: "When did this happen?", short: "Roughly when?", ui: { button: "Choose a time", section: "When" }, opts: [
     { id: "today", label: "Today", keys: ["today", "now", "this morning", "just now", "namhlanje"] },
     { id: "week", label: "This week", keys: ["this week", "yesterday", "last week", "days ago", "few days", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "week"] },
@@ -394,11 +397,11 @@ function extract(text) {
    STATE + ENGINE
    ========================================================= */
 const FIELDS = ["placeType", "district", "when", "how", "words", "gotHelp"];
-let data, stage, pending, tries, history, lastBot, mode = "wa", fast = false, ended, listenMode = false, voiceReply = false, awaitingHeard = null, howDone, askingMore, townAsked, chosenProvince, awaitingExtractConfirm;
+let data, stage, pending, tries, history, lastBot, mode = "wa", fast = false, ended, listenMode = false, voiceReply = false, awaitingHeard = null, afterHowOther = null, howDone, askingMore, townAsked, chosenProvince, awaitingExtractConfirm;
 const label = (opts, id) => (opts.find(o => o.id === id) || {}).label || id;
 
 function fresh() {
-  data = { lang: null, placeType: null, district: null, when: null, how: [], words: null, attachments: [], gotHelp: null };
+  data = { lang: null, placeType: null, placeOther: null, district: null, when: null, how: [], howOther: null, words: null, attachments: [], gotHelp: null };
   stage = "lang"; pending = null; tries = {}; history = []; lastBot = ""; ended = false; listenMode = false; awaitingHeard = null; howDone = false; askingMore = false; townAsked = false; chosenProvince = null; awaitingExtractConfirm = null;
 }
 
@@ -517,6 +520,8 @@ function ask(variant) {
     case "faq": return bot(v ? copy.faqFallback : copy.faq, copy.startOpts);
     case "safe": return bot(v ? copy.safe.short : copy.safe.q, copy.safe.opts);
     case "place": if (data.placeType) return advance(); return bot(v === 2 ? copy.place.required : v ? copy.place.short : copy.place.q, copy.place.opts, copy.place.ui);
+    case "placeOther": if (data.placeType !== "other" || data.placeOther !== null) return advance(); return bot(v ? copy.placeOther.short : copy.placeOther.q, copy.placeOther.opts);
+    case "howOther": if (!data.how.includes("other") || data.howOther !== null) return advance(); return bot(v ? copy.howOther.short : copy.howOther.q, copy.howOther.opts);
     case "district": {
       if (data.district) return advance();
       if (!townAsked) return bot(v ? copy.town.short : copy.town.q);
@@ -530,12 +535,12 @@ function ask(variant) {
     case "words": if (data.words !== null) return advance(); return bot(v ? copy.words.short : copy.words.q, copy.words.opts);
     case "attach": if (mode === "sms") return bot(copy.attach.sms, copy.attach.opts); return bot(v ? copy.attach.short : copy.attach.q, data.attachments.length ? copy.attach.doneOpts : copy.attach.opts);
     case "help": if (data.gotHelp) return advance(); return bot(v ? copy.help.short : copy.help.q, copy.help.opts);
-    case "summary": { const L = copy.summary.labels; const lines = [`${L.place}: ${label(copy.place.opts, data.placeType)}`, `${L.area}: ${data.district || "not given"}`, `${L.when}: ${data.when && data.when !== "skip" ? label(copy.when.opts, data.when) : "not given"}`, `${L.how}: ${data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") : "not given"}`, `${L.help}: ${data.gotHelp && data.gotHelp !== "unknown" ? label(copy.help.opts, data.gotHelp) : "not given"}`]; if (data.attachments.length) lines.push(`${L.attach}: ${data.attachments.length}`); return bot(`${copy.summary.intro}\n${lines.join("\n")}\n\n${copy.summary.q}`, copy.summary.opts); }
+    case "summary": { const L = copy.summary.labels; const lines = [`${L.place}: ${label(copy.place.opts, data.placeType)}${data.placeOther ? " (" + data.placeOther + ")" : ""}`, `${L.area}: ${data.district || "not given"}`, `${L.when}: ${data.when && data.when !== "skip" ? label(copy.when.opts, data.when) : "not given"}`, `${L.how}: ${data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") + (data.howOther ? " (" + data.howOther + ")" : "") : "not given"}`, `${L.help}: ${data.gotHelp && data.gotHelp !== "unknown" ? label(copy.help.opts, data.gotHelp) : "not given"}`]; if (data.attachments.length) lines.push(`${L.attach}: ${data.attachments.length}`); return bot(`${copy.summary.intro}\n${lines.join("\n")}\n\n${copy.summary.q}`, copy.summary.opts); }
     case "change": return bot(copy.change.q, copy.change.opts, copy.change.ui);
     case "done": return bot(copy.done(data.district), copy.doneOpts);
   }
 }
-const ORDER = ["lang", "listen", "intro", "safe", "place", "district", "how", "gate", "when", "more", "words", "attach", "help", "summary", "done"];
+const ORDER = ["lang", "listen", "intro", "safe", "place", "placeOther", "district", "how", "howOther", "gate", "when", "more", "words", "attach", "help", "summary", "done"];
 const provinceOpts = () => PROVINCES.map(p => ({ id: p, label: p, keys: [p.toLowerCase(), p.toLowerCase() === "kwazulu-natal" ? "kzn" : p.toLowerCase()] }));
 const districtOpts = () => [...DISTRICTS[chosenProvince].map(d => ({ id: d, label: d, keys: [d.toLowerCase()] })), { id: "__unsure", label: copy.district.notListed, keys: ["not sure", "unsure", "not listed", "dont know", "don't know"] }];
 function advance() { const i = ORDER.indexOf(stage); stage = ORDER[Math.min(i + 1, ORDER.length - 1)]; tries = {}; ask(); }
@@ -575,7 +580,9 @@ function send(raw, voice, silent) {
       const o = matchOption(text, districtOpts()); if (!o) return tryExtractThen(text, fallback); if (o.id === "__unsure") { setField("district", chosenProvince + " (district unknown)"); return advance(); } setField("district", o.id); return advance();
     }
     case "when": { const o = matchOption(text, copy.when.opts); if (!o) return tryExtractThen(text, fallback); setField("when", o.id === "skip" ? "skip" : o.id); return advance(); }
-    case "how": { const opts = [...copy.how.opts.filter(o => !data.how.includes(o.id)), copy.skipRow]; const o = matchOption(text, opts); if (o && o.id === "__skip") return skip(); const ex = extract(text); if (!o && ex.how) { ex.how.filter(h => !data.how.includes(h)).forEach(h => pushHow(h)); if (Object.keys(ex).length > 1) return offerExtract(ex); } else if (!o) return fallback(); else pushHow(o.id); howDone = true; askingMore = false; return advance(); }
+    case "how": { const opts = [...copy.how.opts.filter(o => !data.how.includes(o.id)), copy.skipRow]; const o = matchOption(text, opts); if (o && o.id === "__skip") return skip(); const ex = extract(text); if (!o && ex.how) { ex.how.filter(h => !data.how.includes(h)).forEach(h => pushHow(h)); if (Object.keys(ex).length > 1) return offerExtract(ex); } else if (!o) return fallback(); else pushHow(o.id); howDone = true; const next = askingMore ? "words" : "gate"; askingMore = false; if (data.how.includes("other") && data.howOther === null) { afterHowOther = next; stage = "howOther"; return ask(); } if (returnToSummary) return advance(); stage = next; tries = {}; return ask(); }
+    case "placeOther": { if (matchOption(text, copy.placeOther.opts)) { data.placeOther = ""; return advance(); } setField("placeOther", text); return advance(); }
+    case "howOther": { if (matchOption(text, copy.howOther.opts)) data.howOther = ""; else setField("howOther", text); if (returnToSummary) return advance(); stage = afterHowOther || "gate"; afterHowOther = null; tries = {}; return ask(); }
     case "gate": { const o = matchOption(text, copy.gate.opts); if (!o) return fallback(); if (o.id === "send") { stage = "summary"; tries = {}; return ask(); } return advance(); }
     case "more": { const o = matchOption(text, copy.how.moreOpts); if (!o) { const ex = extract(text); if (ex.how && ex.how.some(h => !data.how.includes(h))) { ex.how.forEach(h => pushHow(h)); return advance(); } return fallback(); } if (o.id === "yes") { askingMore = true; stage = "how"; return ask(); } return advance(); }
     case "words": { if (matchOption(text, copy.words.opts)) return skip(); setField("words", text); bot(copy.ack); return advance(); }
@@ -591,12 +598,12 @@ function pushHow(id) { if (!data.how.includes(id)) { data.how.push(id); history.
 function setField(f, v) { history.push({ field: f, prev: data[f] }); data[f] = v; renderKept(); }
 function doChange(id) {
   const map = { place: "placeType", district: "district", when: "when", how: "how", help: "gotHelp" };
-  const f = map[id]; if (f === "how") { data.how = []; howDone = false; askingMore = false; } else data[f] = null; if (f === "district") { chosenProvince = null; townAsked = false; }
+  const f = map[id]; if (f === "how") { data.how = []; data.howOther = null; howDone = false; askingMore = false; } else data[f] = null; if (f === "placeType") data.placeOther = null; if (f === "district") { chosenProvince = null; townAsked = false; }
   stage = id === "place" ? "place" : id === "help" ? "help" : id; tries = {}; returnToSummary = true; ask();
 }
 let returnToSummary = false;
 const _advance = advance;
-advance = function () { if (returnToSummary && ["place", "district", "when", "how", "gate", "more", "help"].includes(stage)) { returnToSummary = false; stage = "summary"; tries = {}; return ask(); } _advance(); };
+advance = function () { if (returnToSummary && ["place", "district", "when", "how", "gate", "more", "help"].includes(stage) && !(stage === "place" && data.placeType === "other" && data.placeOther === null) && !(stage === "how" && data.how.includes("other") && data.howOther === null)) { returnToSummary = false; stage = "summary"; tries = {}; return ask(); } _advance(); };
 
 function skip() {
   if (stage === "place") { tries.skip = (tries.skip || 0) + 1; if (tries.skip === 1) return bot(copy.skippedRequired, copy.place.opts, copy.place.ui); setField("placeType", "other"); return advance(); }
@@ -607,12 +614,14 @@ function skip() {
   if (stage === "how" || stage === "more") { howDone = true; askingMore = false; stage = stage === "more" ? "more" : "how"; return advance(); }
   if (stage === "words") { setField("words", ""); return advance(); }
   if (stage === "attach") return advance();
+  if (stage === "placeOther") { data.placeOther = ""; return advance(); }
+  if (stage === "howOther") { data.howOther = ""; if (returnToSummary) return advance(); stage = afterHowOther || "gate"; afterHowOther = null; return ask(); }
   if (stage === "help") { setField("gotHelp", null); data.gotHelp = "unknown"; return advance(); }
 }
 function back() {
   const h = history.pop(); if (!h) { bot(copy.backMsg); stage = ORDER[Math.max(0, ORDER.indexOf(stage) - 1)]; if (stage === "intro") stage = "lang"; return ask(1); }
   if (h.pushed && h.field === "attachments") data.attachments.pop(); else if (h.pushed) data.how = data.how.filter(x => x !== h.pushed); else data[h.field] = h.prev;
-  const stageOf = { placeType: "place", district: "district", when: "when", how: "how", words: "words", attachments: "attach", gotHelp: "help" }; stage = stageOf[h.field]; if (stage === "how") { howDone = false; askingMore = false; } if (stage === "district") { chosenProvince = null; townAsked = false; }
+  const stageOf = { placeType: "place", placeOther: "placeOther", howOther: "howOther", district: "district", when: "when", how: "how", words: "words", attachments: "attach", gotHelp: "help" }; stage = stageOf[h.field]; if (stage === "how") { howDone = false; askingMore = false; } if (stage === "district") { chosenProvince = null; townAsked = false; }
   tries = {}; bot(copy.backMsg); renderKept(); ask(1);
 }
 function fallback() {
@@ -644,10 +653,10 @@ function confirmExtract(text) {
 /* Side panel */
 function renderKept() {
   const el = document.getElementById("kept"); const rows = [
-    ["Type of place", data.placeType ? label(copy.place.opts, data.placeType) : ""],
+    ["Type of place", data.placeType ? label(copy.place.opts, data.placeType) + (data.placeOther ? ": " + data.placeOther : "") : ""],
     ["District", data.district || ""],
     ["When", data.when ? label(copy.when.opts, data.when) : ""],
-    ["Treatment", data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") : ""],
+    ["Treatment", data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") + (data.howOther ? ": " + data.howOther : "") : ""],
     ["Own words", data.words === "" ? "skipped" : data.words || ""],
     ["Attachments", data.attachments.length ? `${data.attachments.length} (names and faces blurred)` : ""],
     ["Got help", data.gotHelp ? label(copy.help.opts, data.gotHelp) : ""] ];
