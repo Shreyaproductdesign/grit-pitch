@@ -124,6 +124,12 @@ h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); l
   .column .w:hover { border-color: var(--accent); }
 }
 
+/* hero film */
+.film { margin-top: var(--s-12); max-width: 960px; }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--rule); background: var(--bg-2); }
+.film figcaption { margin-top: var(--s-3); font-size: var(--text-xs); color: var(--ink-3); letter-spacing: 0.04em; }
+@media (prefers-reduced-motion: reduce) { .film video { display: none; } .film::before { content: ""; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--rule); background: url("assets/scene-poster.jpg") center / cover; } }
+
 /* 02 reasons */
 .reasons { list-style: none; counter-reset: r; display: grid; gap: var(--s-6); max-width: 58ch; }
 .reasons li { counter-increment: r; display: grid; grid-template-columns: 2.75rem 1fr; gap: var(--s-3) var(--s-3); color: var(--ink-2); align-items: start; }

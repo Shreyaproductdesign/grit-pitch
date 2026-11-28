@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Come back tomorrow · scene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* 1920×1080 stage. Everything is timed on one clock from page load. */
+  :root { --bg: #06112E; --ink: #FAFAF7; --accent: #A8C4FF; --dim: rgba(168,196,255,.28); --panel: rgba(168,196,255,.08); --ease: cubic-bezier(.22,1,.36,1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); overflow: hidden; }
+  .stage { position: relative; width: 1920px; height: 1080px; background: radial-gradient(1100px 600px at 70% 10%, rgba(11,45,143,.5), transparent 60%), var(--bg); font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .fill { fill: var(--accent); } .dim { fill: var(--dim); } .bg { fill: var(--bg); }
+
+  /* floor + counter */
+  .floor { fill: rgba(168,196,255,.06); }
+  .counter { fill: #1E2D54; } .counter-top { fill: rgba(168,196,255,.45); }
+  .sign { fill: var(--panel); stroke: rgba(168,196,255,.35); stroke-width: 2; }
+  .sign-text { font: 600 34px "Inter Tight", sans-serif; letter-spacing: .22em; fill: var(--accent); }
+
+  /* woman: walks in from the left, stops, later turns and leaves */
+  .woman { animation: walk-in 3s var(--ease) .6s both, walk-out 3.4s cubic-bezier(.4,0,.8,.6) 11s forwards; }
+  .woman .figure { transform-box: fill-box; transform-origin: 50% 100%; animation: bob .5s ease-in-out .6s 6, turn .4s ease 10.6s forwards, bob .5s ease-in-out 11s 7; }
+  @keyframes walk-in { from { translate: -900px 0; } to { translate: 0 0; } }
+  @keyframes walk-out { from { translate: 0 0; } to { translate: -1300px 0; } }
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  @keyframes turn { to { scale: -1 1; } }
+  .woman .head { animation: head-drop 1.2s var(--ease) 10.2s forwards; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes head-drop { to { rotate: 10deg; translate: 0 10px; } }
+
+  /* officer: idle, then reaches for the mop while speaking */
+  .officer .arm { transform-box: fill-box; transform-origin: 10% 50%; animation: reach 1.2s var(--ease) 6.4s forwards; }
+  @keyframes reach { to { rotate: -28deg; } }
+  .mop { transform-box: fill-box; transform-origin: 50% 100%; animation: mop-up 1.2s var(--ease) 6.6s forwards; }
+  @keyframes mop-up { to { rotate: 14deg; translate: -40px 0; } }
+
+  /* speech */
+  .bub { position: absolute; max-width: 620px; padding: 22px 30px; border-radius: 26px; font-weight: 600; font-size: 40px; line-height: 1.22; opacity: 0; transform: translateY(14px) scale(.94); animation: pop .45s var(--ease) forwards; }
+  .bub.her { left: 560px; top: 230px; background: var(--accent); color: var(--bg); border-bottom-left-radius: 6px; transform-origin: bottom left; animation-delay: 4s; }
+  .bub.him { left: 1010px; top: 166px; max-width: 820px; white-space: nowrap; background: var(--panel); border: 2px solid rgba(168,196,255,.35); color: var(--ink); border-bottom-right-radius: 6px; transform-origin: bottom right; animation-delay: 6.3s; }
+  .bub.her.out { animation: pop .45s var(--ease) 4s forwards, fade .5s ease 9.6s forwards; }
+  .bub.him.out { animation: pop .45s var(--ease) 6.3s forwards, fade .5s ease 11.4s forwards; }
+  .bub em { font-style: normal; color: var(--accent); }
+  .bub.him em { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  @keyframes fade { to { opacity: 0; } }
+  .dots { position: absolute; left: 1010px; top: 176px; display: flex; gap: 10px; padding: 24px 30px; border-radius: 26px; background: var(--panel); border: 2px solid rgba(168,196,255,.35); opacity: 0; animation: pop .3s var(--ease) 5.1s forwards, fade .2s ease 6.2s forwards; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); animation: blink 1s infinite; } .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+
+  /* closing card */
+  .card { position: absolute; inset: 0; display: grid; place-content: center; text-align: left; padding: 0 240px; background: var(--bg); opacity: 0; animation: fade-in .9s ease 13.6s forwards; }
+  .card p { font-size: 76px; font-weight: 700; letter-spacing: -.03em; line-height: 1.04; max-width: 20ch; }
+  .card p + p { margin-top: 36px; color: var(--accent); font-weight: 600; font-size: 54px; }
+  .card .brand { position: absolute; left: 240px; bottom: 120px; height: 84px; }
+  @keyframes fade-in { to { opacity: 1; } }
+  .scene-fade { animation: scene-in .8s ease both; }
+  @keyframes scene-in { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg class="scene-fade" viewBox="0 0 1920 1080" aria-label="A woman asks for help at a counter and is told to come back tomorrow, they are cleaning">
+    <!-- floor -->
+    <rect class="floor" x="0" y="880" width="1920" height="200"/>
+    <!-- sign -->
+    <rect class="sign" x="1030" y="40" width="560" height="96" rx="14"/>
+    <text class="sign-text" x="1310" y="102" text-anchor="middle">HELP DESK</text>
+    <!-- counter -->
+    <rect class="counter" x="900" y="560" width="820" height="320" rx="6"/>
+    <rect class="counter-top" x="880" y="548" width="860" height="22" rx="6"/>
+    <!-- bucket + mop -->
+    <g class="mop"><rect class="dim" x="1660" y="400" width="14" height="300" rx="7"/><ellipse class="dim" cx="1667" cy="712" rx="40" ry="18"/></g>
+    <path class="dim" d="M1690 880l10-120h110l10 120z"/><rect class="fill" x="1696" y="760" width="124" height="14" rx="7" opacity=".6"/>
+    <!-- officer behind the counter: cap, head, shoulders, one arm -->
+    <g class="officer">
+      <path class="fill" d="M1200 560c0-72 50-118 114-118s114 46 114 118z"/>
+      <rect class="fill" x="1296" y="400" width="36" height="46" rx="12"/>
+      <circle class="fill" cx="1314" cy="372" r="54"/>
+      <path class="fill" d="M1252 356c6-44 36-70 62-70s56 26 62 70z"/><rect class="fill" x="1240" y="352" width="150" height="14" rx="7"/>
+      <rect class="arm fill" x="1395" y="470" width="190" height="40" rx="20"/>
+    </g>
+    <!-- woman: headwrap silhouette, standing left of the counter -->
+    <g class="woman"><g class="figure">
+      <path class="fill" d="M560 880V720c0-80 50-130 118-130s118 50 118 130v160z"/>
+      <rect class="fill" x="658" y="520" width="40" height="78" rx="14"/>
+      <g class="head"><circle class="fill" cx="678" cy="472" r="62"/><ellipse class="fill" cx="678" cy="430" rx="86" ry="62"/><circle class="fill" cx="752" cy="400" r="24"/></g>
+      <path class="fill" d="M790 660c10 40 20 90 14 130l-40 2c4-40-4-90-14-130z"/>
+    </g></g>
+  </svg>
+
+  <div class="bub her out">Please. I need help.</div>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div class="bub him out">Come back tomorrow, <em>we’re cleaning.</em></div>
+
+  <div class="card">
+    <p>Most barriers to help are never recorded.</p>
+    <p>We want to record them.</p>
+    <img class="brand" src="../assets/grit-logo-wordmark.webp" alt="GRIT">
+  </div>
+</div>
+</body>
+</html>

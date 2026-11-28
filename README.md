@@ -10,5 +10,6 @@ Landing page for the pitch to GRIT (Gender Rights in Tech): a WhatsApp and SMS w
 - Plain HTML, CSS and JS. No build step. Design brief in `.impeccable.md`.
 - `dashboard/` is the hotspot dashboard (live: https://shreyaproductdesign.github.io/grit-pitch/dashboard/). It reads `data/grit_reports_fictional.csv` (500 fictional reports, columns in `data/README.md`), plus any report sent in the demo in the same browser.
 - The USSD screens and the facility list on the landing page are illustrative, with sample data.
-- `assets/hero.mp4` / `assets/hero.webm`: a 4-second recording of the hero animation (1920×1080, no sound) for slides or social.
+- `scene/` is the 16-second animated story (a woman asks for help, is told to come back tomorrow). Rendered to `assets/scene.mp4` / `assets/scene.webm` (1920×1080, no sound) and shown in the hero. Re-record it with Playwright after editing `scene/index.html`.
+- `assets/hero.mp4` / `assets/hero.webm`: a 4-second recording of the hero text animation.
 - Hero avatar: to use a photo, add `assets/leonora.jpg` and put `<img src="assets/leonora.jpg" alt="">` inside the `avatar lt` span in `index.html`.
