@@ -785,7 +785,7 @@ function recordReport() {
     added_detail: detail ? "yes" : "no",
     when_bucket: DS_WHEN[data.when] || "",
     treatment_2: DS_HOW[data.how[1]] || "",
-    ai_tags: dsTags([data.words, data.howOther, data.placeOther].filter(Boolean).join(" ")), // tags only; the words themselves are never stored
+    ai_tags: dsTags([data.words, data.howOther, data.placeOther].filter(w => w && w !== "[voice note]").join(". ")), // tags only; the words themselves are never stored
     attachment_count: detail && !sms ? String(data.attachments.length) : "", // the count only, never the files
     got_help: DS_HELP[data.gotHelp] || "", next_step: "", last_stage: "sent" };
   dsAdded.push(row); dsCurrent = row; dsSave(); dsRender();
@@ -803,7 +803,7 @@ function dsRender() {
   const notes = [];
   if (r.facility_code) { const n = dsAll().filter(x => x.facility_code === r.facility_code).length; notes.push(`<b>${r.facility_code}</b> now has <b>${n}</b> reports (was ${n - 1}). The flow doesn't ask for the facility yet, so the demo uses the busiest one of this type in the district.`); }
   if (r.ai_tags) notes.push("Tags came from her own words. The words themselves were not kept.");
-  else if (data.words) notes.push("Her own words were read for tags, then dropped. They are not in the row.");
+  else if (data.words || data.placeOther || data.howOther) notes.push("Her own words were read for tags, then dropped. They are not in the row.");
   const fac = document.getElementById("dsFac"); fac.innerHTML = notes.join("<br>"); fac.hidden = !notes.length;
   box.style.animation = "none"; box.offsetHeight; box.style.animation = "";
 }
