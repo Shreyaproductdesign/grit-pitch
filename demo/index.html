@@ -306,6 +306,8 @@ const copy = {
     { id: "there", label: "Yes, there", keys: ["yes there", "there", "eventually", "yes"] },
     { id: "elsewhere", label: "Yes, somewhere else", keys: ["somewhere else", "elsewhere", "another", "other place", "different"] },
     { id: "no", label: "No, not yet", keys: ["no", "not yet", "nothing", "still", "never"] } ] },
+  helpNow: { q: "I'm sorry you haven't been helped yet 💛 Do you want help now, before we finish?", opts: [ { id: "places", label: "Places near me", keys: ["places", "near", "where", "shelter", "clinic"] }, { id: "zuzi", label: "Talk to Zuzi", keys: ["zuzi", "talk", "someone", "chat"] }, { id: "continue", label: "Continue report", keys: ["continue", "report", "finish", "no", "later", "not now", "skip"] } ] },
+  backToReport: "When you're ready, here's what we have:",
   summary: { intro: "Here's what I have:", q: "Send it like this?", labels: { place: "Place", area: "Area", when: "When", how: "What happened", help: "Got help", attach: "Attachments" }, opts: [ { id: "send", label: "Send", keys: ["send", "yes", "ok", "okay", "correct", "right", "fine", "go"] }, { id: "change", label: "Change something", keys: ["change", "no", "wrong", "fix", "edit", "not right"] } ] },
   change: { q: "What should I change?", ui: { button: "Choose what to change", section: "Change" }, opts: [
     { id: "place", label: "Place", keys: ["place", "where", "type"] },
@@ -318,7 +320,7 @@ const copy = {
   extractedOpts: [ { id: "yes", label: "Yes, that's right", keys: ["yes", "right", "correct", "ok", "okay", "ja", "yebo", "ewe"] }, { id: "no", label: "Change", keys: ["no", "change", "wrong", "not right"] } ],
   done: d => `Thank you 🙏 Your report has been added to the others from ${d || "your area"}. We won't message you again.`,
   doneOpts: [ { id: "places", label: "Places near me", keys: ["places", "near", "help near", "shelter"] }, { id: "zuzi", label: "Talk to Zuzi", keys: ["zuzi", "talk", "chat"] }, { id: "bye", label: "I'm done", keys: ["done", "bye", "finish", "finished", "no", "thanks"] } ],
-  places: d => `Near ${d || "you"} (sample data):\n• Thuthuzela Care Centre, 24 hours, 021 000 0000\n• Saartjie Baartman Centre, shelter, 021 000 0001\n• Legal Aid SA office, weekdays, 0800 110 110`,
+  places: d => `GBV Command Centre, 24 hours, free: 0800 428 428\n\nNear ${d || "you"} (sample data):\n• Thuthuzela Care Centre, 24 hours, 021 000 0000\n• Saartjie Baartman Centre, shelter, 021 000 0001\n• Legal Aid SA office, weekdays, 0800 110 110`,
   zuzi: "Zuzi here. I'm with you. What do you need right now?",
   bye: "Take care 💛 You did something brave today.\n\nThis chat disappears in 24 hours. To delete it now: hold the chat, tap Delete 🔒",
   stopped: "Stopped. Nothing was saved. Message Hi if you want to start again.",
@@ -535,12 +537,13 @@ function ask(variant) {
     case "words": if (data.words !== null) return advance(); return bot(v ? copy.words.short : copy.words.q, copy.words.opts);
     case "attach": if (mode === "sms") return bot(copy.attach.sms, copy.attach.opts); return bot(v ? copy.attach.short : copy.attach.q, data.attachments.length ? copy.attach.doneOpts : copy.attach.opts);
     case "help": if (data.gotHelp) return advance(); return bot(v ? copy.help.short : copy.help.q, copy.help.opts);
+    case "helpNow": if (data.gotHelp !== "no") return advance(); return bot(copy.helpNow.q, copy.helpNow.opts);
     case "summary": { const L = copy.summary.labels; const lines = [`${L.place}: ${label(copy.place.opts, data.placeType)}${data.placeOther ? " (" + data.placeOther + ")" : ""}`, `${L.area}: ${data.district || "not given"}`, `${L.when}: ${data.when && data.when !== "skip" ? label(copy.when.opts, data.when) : "not given"}`, `${L.how}: ${data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") + (data.howOther ? " (" + data.howOther + ")" : "") : "not given"}`, `${L.help}: ${data.gotHelp && data.gotHelp !== "unknown" ? label(copy.help.opts, data.gotHelp) : "not given"}`]; if (data.attachments.length) lines.push(`${L.attach}: ${data.attachments.length}`); return bot(`${copy.summary.intro}\n${lines.join("\n")}\n\n${copy.summary.q}`, copy.summary.opts); }
     case "change": return bot(copy.change.q, copy.change.opts, copy.change.ui);
     case "done": return bot(copy.done(data.district), copy.doneOpts);
   }
 }
-const ORDER = ["lang", "listen", "intro", "safe", "place", "placeOther", "district", "how", "howOther", "gate", "when", "more", "words", "attach", "help", "summary", "done"];
+const ORDER = ["lang", "listen", "intro", "safe", "place", "placeOther", "district", "how", "howOther", "gate", "when", "more", "words", "attach", "help", "helpNow", "summary", "done"];
 const provinceOpts = () => PROVINCES.map(p => ({ id: p, label: p, keys: [p.toLowerCase(), p.toLowerCase() === "kwazulu-natal" ? "kzn" : p.toLowerCase()] }));
 const districtOpts = () => [...DISTRICTS[chosenProvince].map(d => ({ id: d, label: d, keys: [d.toLowerCase()] })), { id: "__unsure", label: copy.district.notListed, keys: ["not sure", "unsure", "not listed", "dont know", "don't know"] }];
 function advance() { const i = ORDER.indexOf(stage); stage = ORDER[Math.min(i + 1, ORDER.length - 1)]; tries = {}; ask(); }
@@ -588,6 +591,7 @@ function send(raw, voice, silent) {
     case "words": { if (matchOption(text, copy.words.opts)) return skip(); setField("words", text); bot(copy.ack); return advance(); }
     case "attach": { if (matchOption(text, copy.attach.opts) || matchOption(text, copy.attach.doneOpts)) return advance(); return fallback(); }
     case "help": { const o = matchOption(text, copy.help.opts); if (!o) return fallback(); setField("gotHelp", o.id); return advance(); }
+    case "helpNow": { const o = matchOption(text, copy.helpNow.opts); if (!o) return fallback(); if (o.id === "places") bot(copy.places(data.district)); if (o.id === "zuzi") bot(copy.zuzi); if (o.id !== "continue") bot(copy.backToReport); stage = "summary"; tries = {}; return ask(); }
     case "summary": { const o = matchOption(text, copy.summary.opts); if (!o) { const c = matchOption(text, copy.change.opts); if (c) return doChange(c.id); return fallback(); } if (o.id === "send") { stage = "done"; return ask(); } stage = "change"; return ask(); }
     case "change": { const c = matchOption(text, copy.change.opts); if (!c) return fallback(); return doChange(c.id); }
     case "done": return handleDone(text);
@@ -603,7 +607,7 @@ function doChange(id) {
 }
 let returnToSummary = false;
 const _advance = advance;
-advance = function () { if (returnToSummary && ["place", "district", "when", "how", "gate", "more", "help"].includes(stage) && !(stage === "place" && data.placeType === "other" && data.placeOther === null) && !(stage === "how" && data.how.includes("other") && data.howOther === null)) { returnToSummary = false; stage = "summary"; tries = {}; return ask(); } _advance(); };
+advance = function () { if (returnToSummary && ["place", "district", "when", "how", "gate", "more", "help", "helpNow"].includes(stage) && !(stage === "place" && data.placeType === "other" && data.placeOther === null) && !(stage === "how" && data.how.includes("other") && data.howOther === null)) { returnToSummary = false; stage = "summary"; tries = {}; return ask(); } _advance(); };
 
 function skip() {
   if (stage === "place") { tries.skip = (tries.skip || 0) + 1; if (tries.skip === 1) return bot(copy.skippedRequired, copy.place.opts, copy.place.ui); setField("placeType", "other"); return advance(); }
@@ -614,6 +618,7 @@ function skip() {
   if (stage === "how" || stage === "more") { howDone = true; askingMore = false; stage = stage === "more" ? "more" : "how"; return advance(); }
   if (stage === "words") { setField("words", ""); return advance(); }
   if (stage === "attach") return advance();
+  if (stage === "helpNow") return advance();
   if (stage === "placeOther") { data.placeOther = ""; return advance(); }
   if (stage === "howOther") { data.howOther = ""; if (returnToSummary) return advance(); stage = afterHowOther || "gate"; afterHowOther = null; return ask(); }
   if (stage === "help") { setField("gotHelp", null); data.gotHelp = "unknown"; return advance(); }
