@@ -611,7 +611,7 @@ function send(raw, voice, silent) {
     case "how": { const opts = [...copy.how.opts.filter(o => !data.how.includes(o.id)), copy.skipRow]; const o = matchOption(text, opts); if (o && o.id === "__skip") return skip(); const ex = extract(text); if (!o && ex.how) { ex.how.filter(h => !data.how.includes(h)).forEach(h => pushHow(h)); if (Object.keys(ex).length > 1) return offerExtract(ex); } else if (!o) return fallback(); else pushHow(o.id); howDone = true; const next = askingMore ? "words" : "gate"; askingMore = false; if (data.how.includes("other") && data.howOther === null) { afterHowOther = next; stage = "howOther"; return ask(); } if (returnToSummary) return advance(); stage = next; tries = {}; return ask(); }
     case "placeOther": { if (matchOption(text, copy.placeOther.opts)) { data.placeOther = ""; return advance(); } setField("placeOther", text); return advance(); }
     case "howOther": { if (matchOption(text, copy.howOther.opts)) data.howOther = ""; else setField("howOther", text); if (returnToSummary) return advance(); stage = afterHowOther || "gate"; afterHowOther = null; tries = {}; return ask(); }
-    case "gate": { const o = matchOption(text, copy.gate.opts); if (!o) return fallback(); if (o.id === "send") { stage = "summary"; tries = {}; return ask(); } return advance(); }
+    case "gate": { const o = matchOption(text, copy.gate.opts); if (!o) return fallback(); if (data.addedDetail !== true) data.addedDetail = o.id === "detail"; if (o.id === "send") { stage = "summary"; tries = {}; return ask(); } return advance(); }
     case "more": { const o = matchOption(text, copy.how.moreOpts); if (!o) { const ex = extract(text); if (ex.how && ex.how.some(h => !data.how.includes(h))) { ex.how.forEach(h => pushHow(h)); return advance(); } return fallback(); } if (o.id === "yes") { askingMore = true; stage = "how"; return ask(); } return advance(); }
     case "words": { if (matchOption(text, copy.words.opts)) return skip(); setField("words", text); bot(copy.ack); return advance(); }
     case "attach": { if (matchOption(text, copy.attach.opts) || matchOption(text, copy.attach.doneOpts)) return advance(); return fallback(); }
@@ -637,7 +637,7 @@ advance = function () { if (returnToSummary && ["place", "district", "when", "ho
 function skip() {
   if (stage === "place") { tries.skip = (tries.skip || 0) + 1; if (tries.skip === 1) return bot(copy.skippedRequired, copy.place.opts, copy.place.ui); setField("placeType", "other"); return advance(); }
   if (["lang", "intro", "faq", "safe", "summary", "change", "done"].includes(stage)) return bot(copy.cantSkip);
-  if (stage === "gate") { stage = "summary"; tries = {}; return ask(); }
+  if (stage === "gate") { if (data.addedDetail !== true) data.addedDetail = false; stage = "summary"; tries = {}; return ask(); }
   if (stage === "district") { data.district = null; return advance(); }
   if (stage === "when") { setField("when", "skip"); return advance(); }
   if (stage === "how" || stage === "more") { howDone = true; askingMore = false; stage = stage === "more" ? "more" : "how"; return advance(); }
@@ -728,7 +728,7 @@ input.addEventListener("input", sendIcon); sendIcon();
    Her own words are scanned for tags here and never written to the row.
    Rows added in the demo live in this browser only (localStorage).
    ========================================================= */
-const DS_COLS = ["report_id", "month", "channel", "language", "place_type", "province", "district", "facility_code", "when_bucket", "treatment_1", "treatment_2", "ai_tags", "got_help", "next_step", "last_step_reached"];
+const DS_COLS = ["report_id", "month", "channel", "language", "listen_mode", "place_type", "province", "district", "facility_code", "treatment_1", "added_detail", "when_bucket", "treatment_2", "ai_tags", "attachment_count", "got_help", "next_step", "last_stage"];
 const DS_KEY = "grit_demo_rows";
 const DS_PLACE = { police: "police", clinic: "clinic", court: "court", shelter: "shelter", office: "social_worker", other: "other" };
 const DS_HOW = { refused: "refused", wait: "wait_or_come_back", blame: "blamed_or_disbelieved", money: "money_or_favour", privacy: "not_private", other: "other" };
@@ -772,19 +772,24 @@ function recordReport() {
   const shortD = unknown ? "" : raw, district = DS_DISTRICT[shortD] || shortD;
   const province = unknown ? raw.replace(" (district unknown)", "") : (shortD ? districtProvince(shortD) || "" : "");
   const place = DS_PLACE[data.placeType] || "other";
+  const detail = data.addedDetail === true, sms = mode !== "wa";
   const row = {
     report_id: Array.from(crypto.getRandomValues(new Uint8Array(5)), b => b.toString(16).padStart(2, "0")).join(""),
     month: new Date().toISOString().slice(0, 7), // month only, never the date
     channel: mode === "wa" ? "whatsapp" : "sms",
-    language: data.lang || "", place_type: place, province, district,
+    language: data.lang || "", listen_mode: sms ? "" : listenMode ? "listen" : "read",
+    place_type: place, province, district,
     facility_code: dsFacility(place, district),
+    treatment_1: DS_HOW[data.how[0]] || "",
+    added_detail: detail ? "yes" : "no",
     when_bucket: DS_WHEN[data.when] || "",
-    treatment_1: DS_HOW[data.how[0]] || "", treatment_2: DS_HOW[data.how[1]] || "",
+    treatment_2: DS_HOW[data.how[1]] || "",
     ai_tags: dsTags(data.words),
-    got_help: DS_HELP[data.gotHelp] || "", next_step: "", last_step_reached: "11" };
+    attachment_count: detail && !sms ? String(data.attachments.length) : "", // the count only, never the files
+    got_help: DS_HELP[data.gotHelp] || "", next_step: "", last_stage: "sent" };
   dsAdded.push(row); dsCurrent = row; dsSave(); dsRender();
 }
-function dsNext(choice) { if (!dsCurrent || dsCurrent.next_step || !DS_NEXT[choice]) return; dsCurrent.next_step = DS_NEXT[choice]; dsCurrent.last_step_reached = "12"; dsSave(); dsRender(); }
+function dsNext(choice) { if (!dsCurrent || dsCurrent.next_step || !DS_NEXT[choice]) return; dsCurrent.next_step = DS_NEXT[choice]; dsCurrent.last_stage = "done"; dsSave(); dsRender(); }
 function dsRender() {
   const total = dsAll().length;
   document.getElementById("dsTotal").textContent = dsFailed && !dsAdded.length ? "–" : total.toLocaleString();
