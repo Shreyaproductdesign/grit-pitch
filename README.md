@@ -9,4 +9,4 @@ Landing page for the pitch to GRIT (Gender Rights in Tech): a WhatsApp and SMS w
 - `demo/` is the clickable prototype (WhatsApp + SMS skins). `demo/?embed` shows only the phone.
 - Plain HTML, CSS and JS. No build step. Design brief in `.impeccable.md`.
 - Dashboard and USSD screens are illustrative, with sample data.
-- Hero avatar: drop a square photo at `assets/leonora.jpg` and it replaces the LT initials automatically.
+- Hero avatar: to use a photo, add `assets/leonora.jpg` and put `<img src="assets/leonora.jpg" alt="">` inside the `avatar lt` span in `index.html`.

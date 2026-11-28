@@ -7,9 +7,9 @@
 <meta name="description" content="A pitch to GRIT: let survivors report, on WhatsApp or any basic phone, how a clinic, police station or court treated them. Not what happened to them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23FFD43B%27/%3E%3Cpath d=%27M9 16h14M9 11h14M9 21h9%27 stroke=%27%231B4BA8%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306112E%27/%3E%3Cpath d=%27M9 16h14M9 11h14M9 21h9%27 stroke=%27%23A8C4FF%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -29,14 +29,14 @@
 
   <!-- 01 · the problem -->
   <section class="ch hero" id="c1">
-    <p class="eyebrow line" style="--i:0">What a woman was told at a police station, after she asked for help. We don’t know her name. That is the point.</p>
+    <p class="eyebrow line" style="--i:0">Told to a woman at a police station · after she asked for help</p>
     <h1 class="quote">
       <span class="line" style="--i:1">“Come back</span>
       <span class="line" style="--i:2">tomorrow,</span>
       <span class="line" style="--i:3"><mark>we’re cleaning.</mark>”</span>
     </h1>
     <p class="attrib who line" style="--i:4">
-      <span class="avatar lt" aria-hidden="true"><img src="assets/leonora.jpg" alt="" onerror="this.remove()"><span>LT</span></span>
+      <span class="avatar lt" aria-hidden="true"><span>LT</span></span>
       <span><b>Leonora Tima</b><br>Founder of GRIT, Cape Town</span>
     </p>
     <p class="lede line" style="--i:5">Most barriers to help are never recorded. The woman goes home. The station stays the same. We want to record them, one short conversation at a time.</p>
@@ -140,13 +140,22 @@ Reply:</pre>
     </div>
   </section>
 
-  <!-- 07 · next step -->
+  <!-- 07 · left out, for now -->
   <section class="ch reveal" id="c7">
-    <header class="ch-head"><span class="n">07</span><h2>Next step</h2></header>
-    <p class="statement">Co-design the barrier list.</p>
-    <p>The six kinds of barrier in the demo are our first guess. The real list has to come from two groups in one room: survivors who were turned away, and the nurses, officers and social workers who see the counter from the other side. One afternoon. We bring the prototype and leave with their words in it.</p>
+    <header class="ch-head"><span class="n">07</span><h2>What we left out, for now</h2></header>
+    <p class="statement">Things we considered and could not do in the time.</p>
+    <p>Each one is real, scoped, and waiting. None of them blocks a first pilot.</p>
+    <ol class="reasons left-out">
+      <li><span><b>Co-design the barrier list.</b> The six kinds of barrier in the demo are our first guess. The real list has to come from survivors who were turned away and the nurses, officers and social workers on the other side of the counter. One afternoon, one room.</span></li>
+      <li><span><b>Zuzi doing the understanding.</b> The demo uses a small rule-based stand-in. Plugging in GRIT’s own assistant, trained on real reports, is the step that makes voice notes in any language actually work.</span></li>
+      <li><span><b>Translations by native speakers.</b> English only today. isiZulu, isiXhosa, Afrikaans and Sesotho need people, not a machine, and every list title has to fit WhatsApp’s 24 characters in each language.</span></li>
+      <li><span><b>The dial-code version.</b> The USSD menu is a picture. A working one needs an aggregator contract and a short-code, about two weeks once the questions are final.</span></li>
+      <li><span><b>Facility or district.</b> We store the district only. Pressure works on one station, so we want to store the facility and publish at district level. That is a decision for GRIT, not for us.</span></li>
+      <li><span><b>Blurring attachments.</b> A photo of a police form carries a name. We promised to blur names and faces before storage. That needs a real pipeline or the attach step goes.</span></li>
+      <li><span><b>A phone line for basic phones.</b> A blind person without WhatsApp needs a human or a voice menu. No messaging channel covers them.</span></li>
+    </ol>
     <div class="cta">
-      <a class="btn" href="mailto:info@grit-gbv.org?subject=Co-design%20session%3A%20reporting%20barriers%20to%20help">Book the co-design session</a>
+      <a class="btn" href="mailto:info@grit-gbv.org?subject=Reporting%20barriers%20to%20help%3A%20what%20first%3F">Tell us which one matters first</a>
       <a class="textlink" href="assets/flow.png" target="_blank" rel="noopener">See the whole flow on one page</a>
     </div>
   </section>
@@ -158,6 +167,6 @@ Reply:</pre>
 
 </main>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
