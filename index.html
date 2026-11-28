@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2306112E%27/%3E%3Cpath d=%27M9 16h14M9 11h14M9 21h9%27 stroke=%27%23A8C4FF%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -49,7 +49,6 @@
       </h1>
       <div class="react" aria-hidden="true">
         <span class="bub out">Excuse me? 🤨</span>
-        <span class="bub in">Noted.</span>
       </div>
     </div>
     <p class="attrib who line" style="--i:4">
@@ -135,15 +134,11 @@
   <!-- 05 · the dashboard -->
   <section class="ch reveal wide" id="c5">
     <header class="ch-head"><h2>Where the barriers cluster</h2></header>
-    <p>Single reports are stories. Fifty reports about one station are a pattern, and a pattern is something you can take into a room. <span class="muted">Sample data, for illustration.</span></p>
-    <div class="board" role="table" aria-label="Reports per facility, sample data">
-      <div class="row head" role="row"><span>Facility</span><span>Reports, last 90 days</span></div>
-      <div class="row" role="row" style="--v:1"><span class="fac">Khayelitsha SAPS <small>City of Cape Town</small></span><span class="bar"><i></i><em>48</em></span></div>
-      <div class="row" role="row" style="--v:.73"><span class="fac">Mitchells Plain Day Hospital <small>City of Cape Town</small></span><span class="bar"><i></i><em>35</em></span></div>
-      <div class="row" role="row" style="--v:.6"><span class="fac">Soweto Magistrate’s Court <small>Johannesburg</small></span><span class="bar"><i></i><em>29</em></span></div>
-      <div class="row" role="row" style="--v:.44"><span class="fac">Umlazi SAPS <small>eThekwini</small></span><span class="bar"><i></i><em>21</em></span></div>
-      <div class="row" role="row" style="--v:.31"><span class="fac">Mdantsane Clinic <small>Buffalo City</small></span><span class="bar"><i></i><em>15</em></span></div>
-      <div class="row" role="row" style="--v:.19"><span class="fac">Paarl SASSA office <small>Cape Winelands</small></span><span class="bar"><i></i><em>9</em></span></div>
+    <p>Single reports are stories. Fifty reports about one station are a pattern, and a pattern is something you can take into a room. <span class="muted">Fictional data, 500 reports.</span></p>
+    <div class="heat-wrap">
+      <div class="heat-head"><h3>Where services are failing people</h3><p>Reports by kind of service and district, from the fictional dataset. Darker means more. Cells under five are hidden to protect people in small places.</p></div>
+      <div class="heat-scroll"><table class="heat" id="heat" aria-label="Reports by service and district, fictional data"><caption class="sr">Reports by service and district</caption></table></div>
+      <div class="heat-legend"><span class="hl-scale">Fewer <i></i> More</span><span class="hl-hidden"><i></i>Under 5, hidden</span><span class="hl-none"><i></i>None</span></div>
     </div>
     <dl class="unlocks">
       <div><dt>Training</dt><dd>Which stations and clinics get the next trauma-informed workshop, and what to put in it.</dd></div>
@@ -193,6 +188,6 @@ Reply:</pre>
 
 </main>
 
-<script src="main.js?v=12" defer></script>
+<script src="main.js?v=13" defer></script>
 </body>
 </html>
