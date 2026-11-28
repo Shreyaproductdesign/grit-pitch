@@ -50,3 +50,12 @@ if (reduce) document.documentElement.style.scrollBehavior = "auto";
   }
   table.innerHTML = html + "</tbody>";
 })();
+
+// Hero film: starts on its poster; the big button plays it, the native controls take over from there.
+const film = document.querySelector(".film"), filmVideo = film && film.querySelector("video"), playBtn = film && film.querySelector(".play");
+if (filmVideo && playBtn) {
+  playBtn.addEventListener("click", () => filmVideo.play());
+  filmVideo.addEventListener("play", () => film.classList.add("playing"));
+  filmVideo.addEventListener("pause", () => film.classList.remove("playing"));
+  filmVideo.addEventListener("ended", () => { film.classList.remove("playing"); filmVideo.currentTime = 0; });
+}
