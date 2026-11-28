@@ -18,7 +18,7 @@ One row is one report. Columns are in the order the demo flow asks for them. A b
 | `added_detail` | Add detail / Send as it is | `yes`, `no`. When `no`, every column up to `got_help` is blank |
 | `when_bucket` | When | `today`, `week`, `month`, `longer`, `not_said` |
 | `treatment_2` | Did they do anything else? | same codes as `treatment_1` |
-| `ai_tags` | Own words (typed or voice) | separated by `;`: `drinking_blamed`, `foreign_national`, `no_documents`, `arv_denied`, `maternal_care_denied`, `forensic_window`, `passed_between`, `no_interpreter`, `disability_access`. **The words themselves are never stored** |
+| `ai_tags` | Own words (typed or voice), and the few words asked after "Something else" | separated by `;`: `drinking_blamed`, `foreign_national`, `no_documents`, `arv_denied`, `maternal_care_denied`, `forensic_window`, `passed_between`, `no_interpreter`, `disability_access`. **The words themselves are never stored** |
 | `attachment_count` | Attachments | a number only, never the files. Blank on SMS |
 | `got_help` | Did you get help in the end? | `yes_there`, `elsewhere`, `not_yet` |
 | `next_step` | After Send | `places`, `zuzi`, `done` |
@@ -29,3 +29,5 @@ One row is one report. Columns are in the order the demo flow asks for them. A b
 - `CLN-JHB-01/02` (Johannesburg clinics): `refused`, tagged `foreign_national` / `no_documents` with `arv_denied` or `maternal_care_denied`.
 - `CLN-DBN-02` (eThekwini clinic): `wait_or_come_back`, tagged `forensic_window`.
 - Capricorn and Frances Baard have fewer than 5 reports each. The dashboard should hide them.
+
+No row is saved when she answers "Not yet" to "Have you already gone somewhere for help?": the chat offers help first and the report can wait.

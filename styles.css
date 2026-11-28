@@ -54,6 +54,13 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--panel-2); c
   font-family: var(--display); font-weight: 600; font-size: var(--text-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
 }
 
+/* top bar: GRIT wordmark, like their site */
+.top { max-width: 1120px; margin: 0 auto; padding: var(--s-4) var(--s-6) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.brand img { display: block; height: 52px; width: auto; }
+.top .label { color: var(--ink-3); letter-spacing: 0.16em; }
+@media (min-width: 900px) { .top { padding-left: calc(var(--rail-w) + var(--s-12)); } .brand img { height: 64px; } }
+@media (max-width: 520px) { .top .label { display: none; } }
+
 /* layout */
 .page { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-6) var(--s-24); }
 .rail { display: none; }
@@ -85,6 +92,12 @@ h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); l
 .quote .line { display: block; }
 .quote mark { color: var(--accent); background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 92% / 0% 0.06em; padding-bottom: 0.04em; animation: draw 700ms var(--ease-out) forwards; animation-delay: 620ms; }
 @keyframes draw { to { background-size: 100% 0.06em; } }
+.quote-wrap { width: fit-content; max-width: 100%; }
+.react { display: flex; flex-direction: column; gap: 6px; margin-top: var(--s-6); }
+.bub { width: fit-content; font-family: var(--display); font-weight: 600; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.2; padding: 10px 14px; border-radius: 18px; opacity: 0; animation: pop 420ms var(--ease-out) forwards; }
+.bub.out { align-self: flex-end; background: var(--accent); color: var(--bg); border-bottom-right-radius: 4px; transform-origin: bottom right; animation-delay: 1500ms; }
+.bub.in { align-self: flex-start; background: var(--panel-2); color: var(--ink); border: 1px solid var(--rule); border-bottom-left-radius: 4px; transform-origin: bottom left; animation-delay: 2300ms; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: none; } }
 .attrib { margin-top: var(--s-8); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.35; }
 .attrib b { font-weight: 600; color: var(--ink); font-family: var(--display); }
 .who { display: flex; align-items: center; gap: var(--s-3); }
@@ -208,6 +221,7 @@ h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); l
   .column .w { animation: arrive-side 240ms ease-out forwards; }
   @keyframes arrive-side { from { opacity: 0; } to { opacity: 1; } }
   .quote mark { animation: none; background-size: 100% 0.06em; }
+  .bub { animation: none; opacity: 1; }
   .reveal { transform: none; transition: opacity 240ms ease-out; }
   .bar i { transform: none; transition: none; }
   .btn:active { transform: none; }
