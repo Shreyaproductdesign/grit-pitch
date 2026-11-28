@@ -11,7 +11,7 @@ One row is one report. Columns are in the order the demo flow asks for them. A b
 | `channel` | system | `whatsapp`, `sms` |
 | `language` | Language | `en`, `zu`, `xh`, `af`, `st`, `other` |
 | `listen_mode` | Read or listen | `read`, `listen`. Blank on SMS |
-| `place_type` | Type of place (required) | `police`, `clinic`, `court`, `shelter`, `social_worker`, `other` |
+| `place_type` | Type of place (required) | `police`, `clinic`, `court`, `shelter`, `social_worker`, `ngo`, `other` |
 | `province`, `district` | Area (a town is turned into its district, the town itself isn't stored) | official names, e.g. `City of Johannesburg`. Province only if she wasn't sure of the district |
 | `facility_code` | not asked yet | demo stand-in: the busiest facility of that type in the district |
 | `treatment_1` | How they treated you | `refused`, `wait_or_come_back`, `blamed_or_disbelieved`, `money_or_favour`, `not_private`, `other` |

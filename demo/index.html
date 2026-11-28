@@ -285,12 +285,15 @@ const copy = {
     { keys: ["name", "number", "phone", "anonymous", "know me"], a: "We don't ask your name and we don't keep your number. Nobody can tell this report came from you." },
     { keys: ["happened", "abuse", "story", "tell"], a: "We won't ask what happened to you. Only how the service treated you when you went for help." } ],
   faqFallback: "I can answer questions about privacy, cost, or what happens to your report. Or tap Start.",
-  safe: { q: "Before we start: is it safe for you to chat right now?", short: "Safe to chat now?", opts: [
-    { id: "yes", label: "Yes", keys: ["yes", "yeah", "ya", "ja", "yebo", "ewe", "ee", "sure", "fine", "safe", "ok"] },
-    { id: "no", label: "Not now", keys: ["no", "not now", "later", "cha", "hayi", "nee", "busy", "not safe"] } ] },
+  safe: { q: "Have you already gone somewhere for help? A clinic, a police station, a court, a social worker.", short: "Did you already ask a service for help?", opts: [
+    { id: "yes", label: "Yes, I went for help", keys: ["yes", "went", "i went", "asked", "i did", "already", "ja", "yebo", "ewe", "ya", "yeah"] },
+    { id: "notyet", label: "Not yet", keys: ["not yet", "no", "havent", "haven't", "didnt", "didn't", "nothing yet", "cha", "hayi", "nee", "never"] },
+    { id: "no", label: "I can't chat now", keys: ["cant chat", "can't chat", "not safe", "later", "not now", "unsafe", "busy", "danger"] } ] },
+  notYet: "Then let's get you help first. Reporting can wait until you've been seen 💛",
+  notYetOpts: [ { id: "places", label: "Places near me", keys: ["places", "near", "help near", "shelter", "clinic"] }, { id: "zuzi", label: "Talk to Zuzi", keys: ["zuzi", "talk", "chat", "someone"] }, { id: "bye", label: "Not now", keys: ["not now", "later", "no", "done", "bye"] } ],
   notNow: "Okay 💛 Nothing has been saved.\n\nIf it isn't safe to chat, the GRIT app may be better right now. It has a panic button and keeps your information hidden.\n\nMessage Hi here whenever you're ready.",
   notNowOpts: [ { id: "app", label: "Get the GRIT app", type: "url", href: "https://play.google.com/store/apps/details?id=com.ads.apps.kwanele", keys: ["app", "get the app", "grit app"] }, { id: "call", label: "Call GBV helpline", type: "call", href: "0800 428 428", keys: ["call", "helpline", "phone"] } ],
-  letsGo: "Thank you. Three quick questions first. After that, you choose whether to add more detail.",
+  letsGo: "Thank you. Three quick questions about how they treated you. After that, you choose whether to add detail.",
   gate: { q: "That's the main part done. Thank you.\n\nWould you like to add a little more detail? It helps, but you don't have to.", opts: [ { id: "detail", label: "Add detail", keys: ["detail", "add", "yes", "more", "ok", "sure"] }, { id: "send", label: "Send as it is", keys: ["send", "as it is", "no", "done", "finish", "thats all", "that's all"] } ] },
   skipRow: { id: "__skip", label: "Skip this question", keys: ["skip this question", "skip"] },
   place: { q: "Where did this happen?", short: "Which kind of place was it?", ui: { button: "Choose a place", section: "Type of place" }, required: "We need this one so we know which kind of service to look at. If none fit, choose Somewhere else.", opts: [
@@ -299,11 +302,14 @@ const copy = {
     { id: "court", emoji: "🏛️", label: "Court", keys: ["court", "magistrate", "protection order", "hof", "inkantolo"] },
     { id: "shelter", emoji: "🏠", label: "Shelter", keys: ["shelter", "safe house", "safehouse", "skuiling"] },
     { id: "office", emoji: "🏢", label: "Social worker or government office", title: "Social worker/office", desc: "Social worker, SASSA, Home Affairs or another government office", keys: ["social worker", "social", "sassa", "home affairs", "government", "municipality", "office", "department", "welfare"] },
+    { id: "ngo", emoji: "🤝", label: "NGO or support organisation", title: "NGO or support org", desc: "A nonprofit, a helpline, a counselling centre or a support group", keys: ["ngo", "nonprofit", "non-profit", "organisation", "organization", "helpline", "counsellor", "counselling", "counseling", "support group", "charity", "support organisation"] },
     { id: "other", emoji: "📍", label: "Somewhere else", keys: ["somewhere else", "else", "other", "another place"] } ] },
   town: { q: "Which town or area was it in? Type the name, like Khayelitsha or Paarl. Or type Skip.", short: "Type your town or area, or Skip.", notFound: "I don't know that one yet. Let's do it the other way." },
   province: { q: "Which province?", short: "Pick a province:", ui: { button: "Choose a province", section: "Provinces" } },
   district: { q: p => `Which district in ${p}?`, short: "Pick a district:", notListed: "Not sure or not listed", ui: { button: "Choose a district", section: "Districts" } },
   gotDistrict: d => `Got it, ${d}.`,
+  placeOther: { q: "Tell us in a few words what kind of place it was.", short: "What kind of place was it? A few words is enough.", opts: [ { id: "skip", label: "Skip this", keys: ["skip this", "skip", "nothing"] } ] },
+  howOther: { q: "Tell us in a few words what they did. You can type or send a voice note.", short: "What did they do? A few words is enough.", opts: [ { id: "skip", label: "Skip this", keys: ["skip this", "skip", "nothing"] } ] },
   when: { q: "When did this happen?", short: "Roughly when?", ui: { button: "Choose a time", section: "When" }, opts: [
     { id: "today", label: "Today", keys: ["today", "now", "this morning", "just now", "namhlanje"] },
     { id: "week", label: "This week", keys: ["this week", "yesterday", "last week", "days ago", "few days", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "week"] },
@@ -324,6 +330,8 @@ const copy = {
     { id: "there", label: "Yes, there", keys: ["yes there", "there", "eventually", "yes"] },
     { id: "elsewhere", label: "Yes, somewhere else", keys: ["somewhere else", "elsewhere", "another", "other place", "different"] },
     { id: "no", label: "No, not yet", keys: ["no", "not yet", "nothing", "still", "never"] } ] },
+  helpNow: { q: "I'm sorry you haven't been helped yet 💛 Do you want help now, before we finish?", opts: [ { id: "places", label: "Places near me", keys: ["places", "near", "where", "shelter", "clinic"] }, { id: "zuzi", label: "Talk to Zuzi", keys: ["zuzi", "talk", "someone", "chat"] }, { id: "continue", label: "Continue report", keys: ["continue", "report", "finish", "no", "later", "not now", "skip"] } ] },
+  backToReport: "When you're ready, here's what we have:",
   summary: { intro: "Here's what I have:", q: "Send it like this?", labels: { place: "Place", area: "Area", when: "When", how: "What happened", help: "Got help", attach: "Attachments" }, opts: [ { id: "send", label: "Send", keys: ["send", "yes", "ok", "okay", "correct", "right", "fine", "go"] }, { id: "change", label: "Change something", keys: ["change", "no", "wrong", "fix", "edit", "not right"] } ] },
   change: { q: "What should I change?", ui: { button: "Choose what to change", section: "Change" }, opts: [
     { id: "place", label: "Place", keys: ["place", "where", "type"] },
@@ -336,7 +344,7 @@ const copy = {
   extractedOpts: [ { id: "yes", label: "Yes, that's right", keys: ["yes", "right", "correct", "ok", "okay", "ja", "yebo", "ewe"] }, { id: "no", label: "Change", keys: ["no", "change", "wrong", "not right"] } ],
   done: d => `Thank you 🙏 Your report has been added to the others from ${d || "your area"}. We won't message you again.`,
   doneOpts: [ { id: "places", label: "Places near me", keys: ["places", "near", "help near", "shelter"] }, { id: "zuzi", label: "Talk to Zuzi", keys: ["zuzi", "talk", "chat"] }, { id: "bye", label: "I'm done", keys: ["done", "bye", "finish", "finished", "no", "thanks"] } ],
-  places: d => `Near ${d || "you"} (sample data):\n• Thuthuzela Care Centre, 24 hours, 021 000 0000\n• Saartjie Baartman Centre, shelter, 021 000 0001\n• Legal Aid SA office, weekdays, 0800 110 110`,
+  places: d => `GBV Command Centre, 24 hours, free: 0800 428 428\n\nNear ${d || "you"} (sample data):\n• Thuthuzela Care Centre, 24 hours, 021 000 0000\n• Saartjie Baartman Centre, shelter, 021 000 0001\n• Legal Aid SA office, weekdays, 0800 110 110`,
   zuzi: "Zuzi here. I'm with you. What do you need right now?",
   bye: "Take care 💛 You did something brave today.\n\nThis chat disappears in 24 hours. To delete it now: hold the chat, tap Delete 🔒",
   stopped: "Stopped. Nothing was saved. Message Hi if you want to start again.",
@@ -415,11 +423,11 @@ function extract(text) {
    STATE + ENGINE
    ========================================================= */
 const FIELDS = ["placeType", "district", "when", "how", "words", "gotHelp"];
-let data, stage, pending, tries, history, lastBot, mode = "wa", fast = false, ended, listenMode = false, voiceReply = false, awaitingHeard = null, howDone, askingMore, townAsked, chosenProvince, awaitingExtractConfirm;
+let data, stage, pending, tries, history, lastBot, mode = "wa", fast = false, ended, listenMode = false, voiceReply = false, awaitingHeard = null, afterHowOther = null, howDone, askingMore, townAsked, chosenProvince, awaitingExtractConfirm;
 const label = (opts, id) => (opts.find(o => o.id === id) || {}).label || id;
 
 function fresh() {
-  data = { lang: null, placeType: null, district: null, when: null, how: [], words: null, attachments: [], gotHelp: null };
+  data = { lang: null, placeType: null, placeOther: null, district: null, when: null, how: [], howOther: null, words: null, attachments: [], gotHelp: null };
   if (typeof dsCurrent !== "undefined") dsCurrent = null; // a new chat never edits the last report
   stage = "lang"; pending = null; tries = {}; history = []; lastBot = ""; ended = false; listenMode = false; awaitingHeard = null; howDone = false; askingMore = false; townAsked = false; chosenProvince = null; awaitingExtractConfirm = null;
 }
@@ -539,6 +547,8 @@ function ask(variant) {
     case "faq": return bot(v ? copy.faqFallback : copy.faq, copy.startOpts);
     case "safe": return bot(v ? copy.safe.short : copy.safe.q, copy.safe.opts);
     case "place": if (data.placeType) return advance(); return bot(v === 2 ? copy.place.required : v ? copy.place.short : copy.place.q, copy.place.opts, copy.place.ui);
+    case "placeOther": if (data.placeType !== "other" || data.placeOther !== null) return advance(); return bot(v ? copy.placeOther.short : copy.placeOther.q, copy.placeOther.opts);
+    case "howOther": if (!data.how.includes("other") || data.howOther !== null) return advance(); return bot(v ? copy.howOther.short : copy.howOther.q, copy.howOther.opts);
     case "district": {
       if (data.district) return advance();
       if (!townAsked) return bot(v ? copy.town.short : copy.town.q);
@@ -552,12 +562,13 @@ function ask(variant) {
     case "words": if (data.words !== null) return advance(); return bot(v ? copy.words.short : copy.words.q, copy.words.opts);
     case "attach": if (mode === "sms") return bot(copy.attach.sms, copy.attach.opts); return bot(v ? copy.attach.short : copy.attach.q, data.attachments.length ? copy.attach.doneOpts : copy.attach.opts);
     case "help": if (data.gotHelp) return advance(); return bot(v ? copy.help.short : copy.help.q, copy.help.opts);
-    case "summary": { const L = copy.summary.labels; const lines = [`${L.place}: ${label(copy.place.opts, data.placeType)}`, `${L.area}: ${data.district || "not given"}`, `${L.when}: ${data.when && data.when !== "skip" ? label(copy.when.opts, data.when) : "not given"}`, `${L.how}: ${data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") : "not given"}`, `${L.help}: ${data.gotHelp && data.gotHelp !== "unknown" ? label(copy.help.opts, data.gotHelp) : "not given"}`]; if (data.attachments.length) lines.push(`${L.attach}: ${data.attachments.length}`); return bot(`${copy.summary.intro}\n${lines.join("\n")}\n\n${copy.summary.q}`, copy.summary.opts); }
+    case "helpNow": if (data.gotHelp !== "no") return advance(); return bot(copy.helpNow.q, copy.helpNow.opts);
+    case "summary": { const L = copy.summary.labels; const lines = [`${L.place}: ${label(copy.place.opts, data.placeType)}${data.placeOther ? " (" + data.placeOther + ")" : ""}`, `${L.area}: ${data.district || "not given"}`, `${L.when}: ${data.when && data.when !== "skip" ? label(copy.when.opts, data.when) : "not given"}`, `${L.how}: ${data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") + (data.howOther ? " (" + data.howOther + ")" : "") : "not given"}`, `${L.help}: ${data.gotHelp && data.gotHelp !== "unknown" ? label(copy.help.opts, data.gotHelp) : "not given"}`]; if (data.attachments.length) lines.push(`${L.attach}: ${data.attachments.length}`); return bot(`${copy.summary.intro}\n${lines.join("\n")}\n\n${copy.summary.q}`, copy.summary.opts); }
     case "change": return bot(copy.change.q, copy.change.opts, copy.change.ui);
     case "done": return bot(copy.done(data.district), copy.doneOpts);
   }
 }
-const ORDER = ["lang", "listen", "intro", "safe", "place", "district", "how", "gate", "when", "more", "words", "attach", "help", "summary", "done"];
+const ORDER = ["lang", "listen", "intro", "safe", "place", "placeOther", "district", "how", "howOther", "gate", "when", "more", "words", "attach", "help", "helpNow", "summary", "done"];
 const provinceOpts = () => PROVINCES.map(p => ({ id: p, label: p, keys: [p.toLowerCase(), p.toLowerCase() === "kwazulu-natal" ? "kzn" : p.toLowerCase()] }));
 const districtOpts = () => [...DISTRICTS[chosenProvince].map(d => ({ id: d, label: d, keys: [d.toLowerCase()] })), { id: "__unsure", label: copy.district.notListed, keys: ["not sure", "unsure", "not listed", "dont know", "don't know"] }];
 function advance() { const i = ORDER.indexOf(stage); stage = ORDER[Math.min(i + 1, ORDER.length - 1)]; tries = {}; ask(); }
@@ -587,7 +598,7 @@ function send(raw, voice, silent) {
     case "lang": { const o = matchOption(text, copy.lang.opts); if (!o) return fallback(); data.lang = o.id; if (o.id !== "en") sysNote(copy.langNote(o.label)); stage = "listen"; return ask(); }
     case "listen": { const o = matchOption(text, copy.listen.opts); if (!o) return fallback(); listenMode = o.id === "listen"; if (listenMode) bot(copy.listenOn); stage = "intro"; return ask(); }
     case "intro": case "faq": { const o = matchOption(text, copy.startOpts); if (o && o.id === "start") { stage = "safe"; return ask(); } if (o && o.id === "question") { stage = "faq"; return ask(); } if (stage === "faq") { const hit = copy.faqAnswers.find(f => f.keys.some(k => hasPhrase(text, k))); return bot(hit ? hit.a : copy.faqFallback, copy.startOpts); } return fallback(); }
-    case "safe": { const o = matchOption(text, copy.safe.opts); if (!o) return tryExtractThen(text, fallback); if (o.id === "no") { fresh(); bot(copy.notNow, copy.notNowOpts); ended = true; renderKept(); return; } bot(copy.letsGo); stage = "place"; return ask(); }
+    case "safe": { const o = matchOption(text, copy.safe.opts); if (!o) return tryExtractThen(text, fallback); if (o.id === "no") { fresh(); bot(copy.notNow, copy.notNowOpts); ended = true; renderKept(); return; } if (o.id === "notyet") { stage = "done"; return bot(copy.notYet, copy.notYetOpts); } bot(copy.letsGo); stage = "place"; return ask(); }
     case "place": { const o = matchOption(text, copy.place.opts); const ex = extract(text); if (Object.keys(ex).length > 1 || (Object.keys(ex).length === 1 && !ex.placeType)) return offerExtract(ex); if (!o) return fallback(); setField("placeType", o.id); return advance(); }
     case "district": {
       const t = norm(text); const town = Object.keys(TOWNS).find(k => hasPhrase(t, k)); if (town) { setField("district", TOWNS[town]); bot(copy.gotDistrict(TOWNS[town])); return advance(); }
@@ -597,28 +608,31 @@ function send(raw, voice, silent) {
       const o = matchOption(text, districtOpts()); if (!o) return tryExtractThen(text, fallback); if (o.id === "__unsure") { setField("district", chosenProvince + " (district unknown)"); return advance(); } setField("district", o.id); return advance();
     }
     case "when": { const o = matchOption(text, copy.when.opts); if (!o) return tryExtractThen(text, fallback); setField("when", o.id === "skip" ? "skip" : o.id); return advance(); }
-    case "how": { const opts = [...copy.how.opts.filter(o => !data.how.includes(o.id)), copy.skipRow]; const o = matchOption(text, opts); if (o && o.id === "__skip") return skip(); const ex = extract(text); if (!o && ex.how) { ex.how.filter(h => !data.how.includes(h)).forEach(h => pushHow(h)); if (Object.keys(ex).length > 1) return offerExtract(ex); } else if (!o) return fallback(); else pushHow(o.id); howDone = true; askingMore = false; return advance(); }
+    case "how": { const opts = [...copy.how.opts.filter(o => !data.how.includes(o.id)), copy.skipRow]; const o = matchOption(text, opts); if (o && o.id === "__skip") return skip(); const ex = extract(text); if (!o && ex.how) { ex.how.filter(h => !data.how.includes(h)).forEach(h => pushHow(h)); if (Object.keys(ex).length > 1) return offerExtract(ex); } else if (!o) return fallback(); else pushHow(o.id); howDone = true; const next = askingMore ? "words" : "gate"; askingMore = false; if (data.how.includes("other") && data.howOther === null) { afterHowOther = next; stage = "howOther"; return ask(); } if (returnToSummary) return advance(); stage = next; tries = {}; return ask(); }
+    case "placeOther": { if (matchOption(text, copy.placeOther.opts)) { data.placeOther = ""; return advance(); } setField("placeOther", text); return advance(); }
+    case "howOther": { if (matchOption(text, copy.howOther.opts)) data.howOther = ""; else setField("howOther", text); if (returnToSummary) return advance(); stage = afterHowOther || "gate"; afterHowOther = null; tries = {}; return ask(); }
     case "gate": { const o = matchOption(text, copy.gate.opts); if (!o) return fallback(); if (data.addedDetail !== true) data.addedDetail = o.id === "detail"; if (o.id === "send") { stage = "summary"; tries = {}; return ask(); } return advance(); }
     case "more": { const o = matchOption(text, copy.how.moreOpts); if (!o) { const ex = extract(text); if (ex.how && ex.how.some(h => !data.how.includes(h))) { ex.how.forEach(h => pushHow(h)); return advance(); } return fallback(); } if (o.id === "yes") { askingMore = true; stage = "how"; return ask(); } return advance(); }
     case "words": { if (matchOption(text, copy.words.opts)) return skip(); setField("words", text); bot(copy.ack); return advance(); }
     case "attach": { if (matchOption(text, copy.attach.opts) || matchOption(text, copy.attach.doneOpts)) return advance(); return fallback(); }
     case "help": { const o = matchOption(text, copy.help.opts); if (!o) return fallback(); setField("gotHelp", o.id); return advance(); }
+    case "helpNow": { const o = matchOption(text, copy.helpNow.opts); if (!o) return fallback(); if (o.id === "places") bot(copy.places(data.district)); if (o.id === "zuzi") bot(copy.zuzi); if (o.id !== "continue") bot(copy.backToReport); stage = "summary"; tries = {}; return ask(); }
     case "summary": { const o = matchOption(text, copy.summary.opts); if (!o) { const c = matchOption(text, copy.change.opts); if (c) return doChange(c.id); return fallback(); } if (o.id === "send") { recordReport(); stage = "done"; return ask(); } stage = "change"; return ask(); }
     case "change": { const c = matchOption(text, copy.change.opts); if (!c) return fallback(); return doChange(c.id); }
     case "done": return handleDone(text);
   }
 }
-function handleDone(text) { const o = matchOption(text, copy.doneOpts); if (o) dsNext(o.id); if (!o) return bot(copy.bye), ended = true; if (o.id === "places") return bot(copy.places(data.district), copy.doneOpts.filter(x => x.id !== "places")); if (o.id === "zuzi") { ended = true; return bot(copy.zuzi); } ended = true; return bot(copy.bye); }
+function handleDone(text) { const o = matchOption(text, copy.doneOpts) || matchOption(text, copy.notYetOpts); if (o) dsNext(o.id); if (!o) return bot(copy.bye), ended = true; if (o.id === "places") return bot(copy.places(data.district), copy.doneOpts.filter(x => x.id !== "places")); if (o.id === "zuzi") { ended = true; return bot(copy.zuzi); } ended = true; return bot(copy.bye); }
 function pushHow(id) { if (!data.how.includes(id)) { data.how.push(id); history.push({ field: "how", pushed: id }); } }
 function setField(f, v) { history.push({ field: f, prev: data[f] }); data[f] = v; renderKept(); }
 function doChange(id) {
   const map = { place: "placeType", district: "district", when: "when", how: "how", help: "gotHelp" };
-  const f = map[id]; if (f === "how") { data.how = []; howDone = false; askingMore = false; } else data[f] = null; if (f === "district") { chosenProvince = null; townAsked = false; }
+  const f = map[id]; if (f === "how") { data.how = []; data.howOther = null; howDone = false; askingMore = false; } else data[f] = null; if (f === "placeType") data.placeOther = null; if (f === "district") { chosenProvince = null; townAsked = false; }
   stage = id === "place" ? "place" : id === "help" ? "help" : id; tries = {}; returnToSummary = true; ask();
 }
 let returnToSummary = false;
 const _advance = advance;
-advance = function () { if (returnToSummary && ["place", "district", "when", "how", "gate", "more", "help"].includes(stage)) { returnToSummary = false; stage = "summary"; tries = {}; return ask(); } _advance(); };
+advance = function () { if (returnToSummary && ["place", "district", "when", "how", "gate", "more", "help", "helpNow"].includes(stage) && !(stage === "place" && data.placeType === "other" && data.placeOther === null) && !(stage === "how" && data.how.includes("other") && data.howOther === null)) { returnToSummary = false; stage = "summary"; tries = {}; return ask(); } _advance(); };
 
 function skip() {
   if (stage === "place") { tries.skip = (tries.skip || 0) + 1; if (tries.skip === 1) return bot(copy.skippedRequired, copy.place.opts, copy.place.ui); setField("placeType", "other"); return advance(); }
@@ -629,12 +643,15 @@ function skip() {
   if (stage === "how" || stage === "more") { howDone = true; askingMore = false; stage = stage === "more" ? "more" : "how"; return advance(); }
   if (stage === "words") { setField("words", ""); return advance(); }
   if (stage === "attach") return advance();
+  if (stage === "helpNow") return advance();
+  if (stage === "placeOther") { data.placeOther = ""; return advance(); }
+  if (stage === "howOther") { data.howOther = ""; if (returnToSummary) return advance(); stage = afterHowOther || "gate"; afterHowOther = null; return ask(); }
   if (stage === "help") { setField("gotHelp", null); data.gotHelp = "unknown"; return advance(); }
 }
 function back() {
   const h = history.pop(); if (!h) { bot(copy.backMsg); stage = ORDER[Math.max(0, ORDER.indexOf(stage) - 1)]; if (stage === "intro") stage = "lang"; return ask(1); }
   if (h.pushed && h.field === "attachments") data.attachments.pop(); else if (h.pushed) data.how = data.how.filter(x => x !== h.pushed); else data[h.field] = h.prev;
-  const stageOf = { placeType: "place", district: "district", when: "when", how: "how", words: "words", attachments: "attach", gotHelp: "help" }; stage = stageOf[h.field]; if (stage === "how") { howDone = false; askingMore = false; } if (stage === "district") { chosenProvince = null; townAsked = false; }
+  const stageOf = { placeType: "place", placeOther: "placeOther", howOther: "howOther", district: "district", when: "when", how: "how", words: "words", attachments: "attach", gotHelp: "help" }; stage = stageOf[h.field]; if (stage === "how") { howDone = false; askingMore = false; } if (stage === "district") { chosenProvince = null; townAsked = false; }
   tries = {}; bot(copy.backMsg); renderKept(); ask(1);
 }
 function fallback() {
@@ -666,10 +683,10 @@ function confirmExtract(text) {
 /* Side panel */
 function renderKept() {
   const el = document.getElementById("kept"); const rows = [
-    ["Type of place", data.placeType ? label(copy.place.opts, data.placeType) : ""],
+    ["Type of place", data.placeType ? label(copy.place.opts, data.placeType) + (data.placeOther ? ": " + data.placeOther : "") : ""],
     ["District", data.district || ""],
     ["When", data.when ? label(copy.when.opts, data.when) : ""],
-    ["Treatment", data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") : ""],
+    ["Treatment", data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") + (data.howOther ? ": " + data.howOther : "") : ""],
     ["Own words", data.words === "" ? "skipped" : data.words || ""],
     ["Attachments", data.attachments.length ? `${data.attachments.length} (names and faces blurred)` : ""],
     ["Got help", data.gotHelp ? label(copy.help.opts, data.gotHelp) : ""] ];
@@ -713,7 +730,7 @@ input.addEventListener("input", sendIcon); sendIcon();
    ========================================================= */
 const DS_COLS = ["report_id", "month", "channel", "language", "listen_mode", "place_type", "province", "district", "facility_code", "treatment_1", "added_detail", "when_bucket", "treatment_2", "ai_tags", "attachment_count", "got_help", "next_step", "last_stage"];
 const DS_KEY = "grit_demo_rows";
-const DS_PLACE = { police: "police", clinic: "clinic", court: "court", shelter: "shelter", office: "social_worker", other: "other" };
+const DS_PLACE = { police: "police", clinic: "clinic", court: "court", shelter: "shelter", office: "social_worker", ngo: "ngo", other: "other" };
 const DS_HOW = { refused: "refused", wait: "wait_or_come_back", blame: "blamed_or_disbelieved", money: "money_or_favour", privacy: "not_private", other: "other" };
 const DS_WHEN = { today: "today", week: "week", month: "month", longer: "longer", skip: "not_said" };
 const DS_HELP = { there: "yes_there", elsewhere: "elsewhere", no: "not_yet" };
@@ -767,7 +784,7 @@ function recordReport() {
     added_detail: detail ? "yes" : "no",
     when_bucket: DS_WHEN[data.when] || "",
     treatment_2: DS_HOW[data.how[1]] || "",
-    ai_tags: dsTags(data.words),
+    ai_tags: dsTags([data.words, data.howOther, data.placeOther].filter(Boolean).join(" ")), // tags only; the words themselves are never stored
     attachment_count: detail && !sms ? String(data.attachments.length) : "", // the count only, never the files
     got_help: DS_HELP[data.gotHelp] || "", next_step: "", last_stage: "sent" };
   dsAdded.push(row); dsCurrent = row; dsSave(); dsRender();
