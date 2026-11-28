@@ -1,0 +1,501 @@
+report_id,month,channel,language,place_type,province,district,facility_code,when_bucket,treatment_1,treatment_2,ai_tags,got_help,next_step,last_step_reached
+4951d22ee2,2026-06,whatsapp,zu,other,Western Cape,City of Cape Town,,week,blamed_or_disbelieved,,passed_between,yes_there,done,12
+6a4d52c7a9,2026-06,whatsapp,zu,police,Gauteng,City of Johannesburg,POL-JHB-01,longer,refused,wait_or_come_back,drinking_blamed,not_yet,done,12
+dcbc54e540,2026-06,whatsapp,en,police,North West,Bojanala,POL-BOJ-01,longer,refused,,,yes_there,zuzi,12
+6ea7b918ae,2026-06,whatsapp,en,court,Free State,Mangaung,CRT-MAN-01,week,wait_or_come_back,,,elsewhere,done,12
+5e27d4bb06,2026-06,whatsapp,en,court,KwaZulu-Natal,eThekwini,CRT-DBN-01,week,money_or_favour,,,yes_there,places,12
+7fcbf841de,2026-06,whatsapp,en,clinic,Eastern Cape,Nelson Mandela Bay,CLN-NMB-03,today,wait_or_come_back,not_private,,not_yet,places,12
+52f202ea29,2026-06,whatsapp,other,ngo,Western Cape,City of Cape Town,NGO-CPT-01,not_said,refused,,passed_between,yes_there,places,12
+ee16fcc4b1,2026-06,whatsapp,st,ngo,Eastern Cape,Nelson Mandela Bay,NGO-NMB-01,month,refused,,,yes_there,places,12
+ab1102291b,2026-06,whatsapp,xh,police,Gauteng,City of Tshwane,POL-TSH-03,month,not_private,,drinking_blamed,elsewhere,zuzi,12
+eb54bf35b4,2026-06,whatsapp,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,money_or_favour,,foreign_national;maternal_care_denied,elsewhere,zuzi,12
+c1c7ce4f73,2026-06,whatsapp,xh,shelter,North West,Bojanala,SHL-BOJ-01,month,refused,money_or_favour,passed_between,,,9
+ca59d7853b,2026-06,whatsapp,en,clinic,Western Cape,City of Cape Town,CLN-CPT-01,week,not_private,,,elsewhere,zuzi,12
+f19fadbd92,2026-06,whatsapp,zu,other,Gauteng,Ekurhuleni,,week,wait_or_come_back,,passed_between,yes_there,places,12
+e96930415d,2026-06,whatsapp,xh,court,Mpumalanga,Ehlanzeni,CRT-EHL-01,month,wait_or_come_back,,,yes_there,places,12
+fc5253863f,2026-06,whatsapp,en,police,KwaZulu-Natal,uMgungundlovu,POL-PMB-02,month,blamed_or_disbelieved,,no_interpreter,,,9
+05c254a0c7,2026-06,whatsapp,en,social_worker,Gauteng,Ekurhuleni,SOC-EKU-01,month,wait_or_come_back,money_or_favour,,not_yet,zuzi,12
+f9f9a3e1e0,2026-06,whatsapp,en,clinic,Eastern Cape,Buffalo City,CLN-BUF-02,month,blamed_or_disbelieved,,,not_yet,zuzi,12
+7efa89d948,2026-06,ussd,other,ngo,Gauteng,Ekurhuleni,NGO-EKU-01,week,refused,blamed_or_disbelieved,,elsewhere,places,12
+35cdd1ab98,2026-06,ussd,zu,police,Mpumalanga,Ehlanzeni,POL-EHL-04,longer,refused,money_or_favour,,not_yet,places,12
+3add398702,2026-06,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,today,refused,wait_or_come_back,,not_yet,done,12
+66fd8556e4,2026-06,whatsapp,en,police,North West,Bojanala,POL-BOJ-04,longer,wait_or_come_back,,drinking_blamed,not_yet,places,12
+3d6759f4ff,2026-06,whatsapp,af,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,,,elsewhere,places,12
+7b5ca87e1d,2026-06,ussd,st,clinic,Western Cape,City of Cape Town,CLN-CPT-02,month,refused,,,not_yet,done,12
+cfa9c5254d,2026-06,whatsapp,other,clinic,Eastern Cape,Buffalo City,CLN-BUF-02,month,not_private,refused,,elsewhere,,10
+7243448b9d,2026-06,whatsapp,en,police,Eastern Cape,Buffalo City,POL-BUF-02,month,wait_or_come_back,,,not_yet,places,12
+a106954c48,2026-06,ussd,en,police,Gauteng,Ekurhuleni,POL-EKU-04,today,refused,,,not_yet,places,12
+8fdeea8779,2026-06,whatsapp,en,clinic,Gauteng,City of Tshwane,CLN-TSH-02,not_said,other,,,elsewhere,zuzi,12
+24c9754b7f,2026-06,whatsapp,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,longer,wait_or_come_back,,foreign_national;maternal_care_denied,elsewhere,done,12
+99286f4e8b,2026-06,whatsapp,en,court,Free State,Mangaung,CRT-MAN-01,week,blamed_or_disbelieved,,,yes_there,done,12
+12ada08cd1,2026-06,whatsapp,st,court,Mpumalanga,Ehlanzeni,CRT-EHL-01,month,blamed_or_disbelieved,,,yes_there,places,12
+e789b2d852,2026-06,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,week,refused,,foreign_national;arv_denied,not_yet,places,12
+06940d1b7d,2026-06,ussd,en,police,Mpumalanga,Ehlanzeni,POL-EHL-01,longer,blamed_or_disbelieved,,,not_yet,zuzi,12
+4703d4267b,2026-06,ussd,other,clinic,Gauteng,Ekurhuleni,CLN-EKU-01,week,wait_or_come_back,not_private,,not_yet,zuzi,12
+999871c9dd,2026-06,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-01,not_said,blamed_or_disbelieved,wait_or_come_back,,not_yet,done,12
+d2d028a5dc,2026-06,whatsapp,en,clinic,Gauteng,Ekurhuleni,CLN-EKU-02,week,wait_or_come_back,blamed_or_disbelieved,,elsewhere,places,12
+bad4425fa8,2026-06,ussd,zu,police,Gauteng,City of Johannesburg,POL-JHB-04,today,wait_or_come_back,,,,,8
+8996922c68,2026-06,whatsapp,en,police,Free State,Mangaung,POL-MAN-01,not_said,refused,,,elsewhere,,10
+7e2adafa03,2026-06,whatsapp,af,police,KwaZulu-Natal,eThekwini,POL-DBN-03,month,other,,passed_between,not_yet,places,12
+1ed215b3af,2026-06,whatsapp,en,police,Gauteng,Ekurhuleni,POL-EKU-04,month,refused,,,not_yet,places,12
+264293465a,2026-06,whatsapp,en,clinic,Gauteng,City of Tshwane,CLN-TSH-03,month,not_private,,,elsewhere,zuzi,12
+2a7bc4fe63,2026-06,whatsapp,en,clinic,Eastern Cape,Nelson Mandela Bay,CLN-NMB-03,week,wait_or_come_back,,,not_yet,zuzi,12
+5d47e3cc36,2026-06,whatsapp,en,police,Gauteng,City of Johannesburg,POL-JHB-04,today,refused,,,not_yet,done,12
+fcc03c423e,2026-06,whatsapp,af,police,Gauteng,Ekurhuleni,POL-EKU-02,month,wait_or_come_back,,,not_yet,zuzi,12
+3acc3ad5a5,2026-06,whatsapp,xh,clinic,Eastern Cape,Nelson Mandela Bay,CLN-NMB-02,week,blamed_or_disbelieved,,,not_yet,zuzi,12
+4c15b70245,2026-06,whatsapp,xh,clinic,Western Cape,City of Cape Town,CLN-CPT-01,week,refused,other,,yes_there,places,12
+cbef8ac5b4,2026-06,ussd,en,clinic,Western Cape,City of Cape Town,CLN-CPT-03,week,wait_or_come_back,,,not_yet,zuzi,12
+633b212ebc,2026-06,whatsapp,xh,police,Western Cape,City of Cape Town,POL-CPT-03,not_said,wait_or_come_back,money_or_favour,drinking_blamed,not_yet,zuzi,12
+023170bd0d,2026-06,whatsapp,st,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,week,refused,,foreign_national,not_yet,done,12
+692429233c,2026-06,ussd,zu,ngo,Gauteng,Ekurhuleni,NGO-EKU-01,month,not_private,,,yes_there,places,12
+e554534305,2026-06,whatsapp,af,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,week,blamed_or_disbelieved,,,not_yet,places,12
+49f23290e2,2026-06,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,refused,,forensic_window,not_yet,places,12
+5de4dff7ae,2026-06,whatsapp,zu,clinic,Western Cape,City of Cape Town,CLN-CPT-01,week,wait_or_come_back,,,not_yet,done,12
+2da2324cf9,2026-06,whatsapp,en,police,Mpumalanga,Ehlanzeni,POL-EHL-02,longer,wait_or_come_back,,,elsewhere,places,12
+093443793c,2026-06,ussd,en,police,Limpopo,Capricorn,POL-CAP-02,month,refused,blamed_or_disbelieved,,elsewhere,places,12
+5fe1b98cdf,2026-07,whatsapp,en,police,Gauteng,City of Johannesburg,POL-JHB-02,week,blamed_or_disbelieved,,,elsewhere,done,12
+df0be1fd7b,2026-07,whatsapp,st,police,Mpumalanga,Ehlanzeni,POL-EHL-02,week,blamed_or_disbelieved,,,yes_there,places,12
+f49a9b78c8,2026-07,whatsapp,xh,ngo,Eastern Cape,Buffalo City,NGO-BUF-01,week,,,,,,7
+14a8a2e29f,2026-07,ussd,zu,police,Gauteng,City of Johannesburg,POL-JHB-03,not_said,blamed_or_disbelieved,,,not_yet,places,12
+d5899a190d,2026-07,whatsapp,en,clinic,KwaZulu-Natal,uMgungundlovu,CLN-PMB-03,longer,refused,,passed_between,not_yet,zuzi,12
+e3419b4a24,2026-07,whatsapp,zu,social_worker,Western Cape,City of Cape Town,SOC-CPT-01,longer,blamed_or_disbelieved,,passed_between,elsewhere,places,12
+37d1f6a7a5,2026-07,whatsapp,af,court,Eastern Cape,Buffalo City,CRT-BUF-01,week,not_private,other,,elsewhere,zuzi,12
+df6c8057bb,2026-07,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,,,,,,,6
+e96ea870de,2026-07,whatsapp,st,court,North West,Bojanala,CRT-BOJ-01,today,blamed_or_disbelieved,,passed_between,not_yet,places,12
+f7722406c3,2026-07,whatsapp,zu,clinic,Eastern Cape,Nelson Mandela Bay,CLN-NMB-02,week,money_or_favour,,disability_access,not_yet,places,12
+58be2027e4,2026-07,ussd,other,clinic,North West,Bojanala,CLN-BOJ-01,month,refused,money_or_favour,,not_yet,places,12
+1a3886bf83,2026-07,whatsapp,af,clinic,Northern Cape,Frances Baard,CLN-FRB-02,month,money_or_favour,,,not_yet,places,12
+6c443f1c6f,2026-07,ussd,af,court,Mpumalanga,Ehlanzeni,CRT-EHL-01,longer,blamed_or_disbelieved,,,not_yet,done,12
+884da2ec88,2026-07,whatsapp,en,other,Eastern Cape,Nelson Mandela Bay,,today,wait_or_come_back,other,passed_between,not_yet,done,12
+92632bfd8f,2026-07,whatsapp,zu,police,Gauteng,City of Tshwane,POL-TSH-01,month,wait_or_come_back,other,drinking_blamed,elsewhere,done,12
+4686aed343,2026-07,whatsapp,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,refused,,foreign_national,elsewhere,done,12
+688468e5f3,2026-07,whatsapp,xh,other,KwaZulu-Natal,eThekwini,,longer,wait_or_come_back,,,elsewhere,done,12
+0ec847c047,2026-07,whatsapp,zu,ngo,Western Cape,City of Cape Town,NGO-CPT-01,month,refused,not_private,,not_yet,done,12
+ba863ad15a,2026-07,ussd,en,ngo,Gauteng,City of Johannesburg,NGO-JHB-01,week,blamed_or_disbelieved,other,,elsewhere,zuzi,12
+b8ec97b706,2026-07,whatsapp,xh,police,Gauteng,City of Tshwane,POL-TSH-04,not_said,wait_or_come_back,,,not_yet,places,12
+858ca51f2f,2026-07,ussd,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-03,longer,wait_or_come_back,money_or_favour,,not_yet,places,12
+dbe0c54a0f,2026-07,whatsapp,xh,police,Gauteng,City of Tshwane,POL-TSH-04,month,wait_or_come_back,,,elsewhere,done,12
+49361f900d,2026-07,whatsapp,zu,clinic,Gauteng,City of Tshwane,CLN-TSH-01,month,not_private,,disability_access,yes_there,zuzi,12
+80490db4f0,2026-07,whatsapp,xh,social_worker,Eastern Cape,Buffalo City,SOC-BUF-01,not_said,wait_or_come_back,refused,,not_yet,places,12
+be2691628c,2026-07,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,refused,,foreign_national;arv_denied,not_yet,places,12
+0c20c26791,2026-07,ussd,zu,clinic,Gauteng,Ekurhuleni,CLN-EKU-02,month,not_private,,,not_yet,zuzi,12
+f2f276c518,2026-07,whatsapp,en,police,KwaZulu-Natal,eThekwini,POL-DBN-03,longer,refused,,,not_yet,done,12
+87ca4fb55f,2026-07,whatsapp,zu,police,North West,Bojanala,POL-BOJ-01,not_said,,,,,,7
+a9da3090b7,2026-07,whatsapp,st,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,,,,,,7
+15ae2f9fbb,2026-07,whatsapp,en,clinic,Eastern Cape,Nelson Mandela Bay,CLN-NMB-03,week,other,,no_documents,not_yet,places,12
+4cff4e04fb,2026-07,ussd,xh,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-01,longer,wait_or_come_back,,,elsewhere,places,12
+a182c1d8c1,2026-07,whatsapp,af,court,KwaZulu-Natal,eThekwini,CRT-DBN-01,month,blamed_or_disbelieved,wait_or_come_back,,,,9
+bdedc3987c,2026-07,ussd,xh,social_worker,Western Cape,City of Cape Town,SOC-CPT-01,month,not_private,,,not_yet,done,12
+b75b8e3ac8,2026-07,whatsapp,en,ngo,Gauteng,Ekurhuleni,NGO-EKU-01,week,blamed_or_disbelieved,,passed_between,not_yet,done,12
+e64dad93b9,2026-07,whatsapp,xh,ngo,Free State,Mangaung,NGO-MAN-01,month,not_private,,passed_between,not_yet,done,12
+5bab2d14a5,2026-07,ussd,en,clinic,Gauteng,Ekurhuleni,CLN-EKU-01,week,wait_or_come_back,,,elsewhere,zuzi,12
+8d682e2a96,2026-07,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,not_said,wait_or_come_back,,drinking_blamed,elsewhere,done,12
+dd3bd07e64,2026-07,whatsapp,en,court,Western Cape,City of Cape Town,CRT-CPT-01,not_said,not_private,,no_interpreter,not_yet,zuzi,12
+6212ddb6a9,2026-07,ussd,zu,clinic,Gauteng,City of Tshwane,CLN-TSH-03,today,not_private,,,yes_there,zuzi,12
+acae547d1a,2026-07,ussd,xh,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,wait_or_come_back,,,elsewhere,done,12
+2e0cd9dd84,2026-07,ussd,en,police,Mpumalanga,Ehlanzeni,POL-EHL-02,not_said,refused,,,yes_there,done,12
+764313cba6,2026-07,whatsapp,zu,clinic,North West,Bojanala,CLN-BOJ-03,longer,refused,,,not_yet,zuzi,12
+2e97875b6f,2026-07,whatsapp,zu,ngo,Gauteng,City of Tshwane,NGO-TSH-01,month,other,,,yes_there,places,12
+4575cc7f79,2026-07,whatsapp,st,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,week,refused,,,not_yet,zuzi,12
+fe1155d8b9,2026-07,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,month,refused,,,elsewhere,places,12
+eca1a2f02c,2026-07,whatsapp,xh,police,Eastern Cape,Buffalo City,POL-BUF-04,longer,wait_or_come_back,,,not_yet,places,12
+f670227402,2026-07,whatsapp,en,police,KwaZulu-Natal,eThekwini,POL-DBN-02,not_said,wait_or_come_back,,passed_between,elsewhere,zuzi,12
+7cb5ee5006,2026-07,whatsapp,en,clinic,Free State,Mangaung,CLN-MAN-01,today,blamed_or_disbelieved,,,not_yet,places,12
+af3221c0d5,2026-07,whatsapp,xh,police,Gauteng,City of Tshwane,POL-TSH-03,not_said,wait_or_come_back,,,yes_there,places,12
+b18f654cea,2026-07,ussd,xh,police,Gauteng,City of Tshwane,POL-TSH-02,month,blamed_or_disbelieved,,,yes_there,places,12
+2dc83feb03,2026-08,ussd,other,social_worker,Gauteng,City of Johannesburg,SOC-JHB-01,today,blamed_or_disbelieved,money_or_favour,,not_yet,done,12
+7cbcc3b887,2026-08,whatsapp,en,police,Gauteng,City of Johannesburg,POL-JHB-04,not_said,refused,,,elsewhere,zuzi,12
+eae876d33e,2026-08,whatsapp,en,clinic,Eastern Cape,Buffalo City,CLN-BUF-03,longer,wait_or_come_back,,,not_yet,places,12
+cc04072e62,2026-08,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,longer,wait_or_come_back,,,not_yet,zuzi,12
+0e9f014088,2026-08,whatsapp,xh,clinic,Gauteng,City of Tshwane,CLN-TSH-01,month,wait_or_come_back,money_or_favour,,elsewhere,places,12
+670c36703b,2026-08,ussd,zu,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-01,longer,wait_or_come_back,,,elsewhere,zuzi,12
+9002459b0d,2026-08,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-01,today,wait_or_come_back,,,elsewhere,zuzi,12
+fa6ab51b92,2026-08,whatsapp,en,social_worker,Free State,Mangaung,SOC-MAN-01,month,wait_or_come_back,,,elsewhere,done,12
+e59554458b,2026-08,whatsapp,en,clinic,Limpopo,Capricorn,CLN-CAP-01,month,refused,blamed_or_disbelieved,disability_access,yes_there,places,12
+a287ba2212,2026-08,whatsapp,zu,social_worker,Gauteng,City of Tshwane,SOC-TSH-01,today,refused,,,yes_there,,10
+7e0954a11e,2026-08,whatsapp,st,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,,drinking_blamed,not_yet,places,12
+8e8568bf66,2026-08,ussd,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,month,wait_or_come_back,,,elsewhere,places,12
+e951394737,2026-08,ussd,zu,police,Gauteng,City of Johannesburg,POL-JHB-01,,,,,,,6
+e1782f9c26,2026-08,whatsapp,en,clinic,Western Cape,City of Cape Town,CLN-CPT-03,week,wait_or_come_back,,,not_yet,done,12
+0011657209,2026-08,whatsapp,zu,court,Gauteng,City of Tshwane,CRT-TSH-01,longer,wait_or_come_back,,passed_between,not_yet,places,12
+bf167b1f5f,2026-08,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,today,wait_or_come_back,,forensic_window,not_yet,places,12
+997cff26ed,2026-08,whatsapp,en,court,Gauteng,City of Johannesburg,CRT-JHB-01,month,blamed_or_disbelieved,not_private,,yes_there,places,12
+9e15766056,2026-08,whatsapp,en,court,KwaZulu-Natal,uMgungundlovu,CRT-PMB-01,today,not_private,,,elsewhere,zuzi,12
+25967f5b9a,2026-08,ussd,other,police,KwaZulu-Natal,uMgungundlovu,POL-PMB-03,week,not_private,refused,,yes_there,done,12
+cfcd2d1422,2026-08,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-03,longer,wait_or_come_back,,,not_yet,zuzi,12
+e3e585de5c,2026-08,whatsapp,en,police,North West,Bojanala,POL-BOJ-01,today,blamed_or_disbelieved,,,yes_there,places,12
+6c485c12e8,2026-08,whatsapp,zu,clinic,Western Cape,City of Cape Town,CLN-CPT-01,not_said,wait_or_come_back,,disability_access,not_yet,zuzi,12
+fee5399d7d,2026-08,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,longer,refused,,drinking_blamed,not_yet,places,12
+d20e24d111,2026-08,whatsapp,en,clinic,Gauteng,City of Tshwane,CLN-TSH-03,today,not_private,,,not_yet,places,12
+d580c664fc,2026-08,whatsapp,af,clinic,Eastern Cape,Nelson Mandela Bay,CLN-NMB-01,week,money_or_favour,,,not_yet,places,12
+33ee8c75be,2026-08,whatsapp,st,court,Western Cape,City of Cape Town,CRT-CPT-01,today,wait_or_come_back,refused,,not_yet,places,12
+1fe4380832,2026-08,whatsapp,zu,clinic,Eastern Cape,Buffalo City,CLN-BUF-02,longer,wait_or_come_back,,,yes_there,zuzi,12
+bd0b70bc04,2026-08,ussd,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,longer,refused,not_private,,not_yet,places,12
+d28cd599b2,2026-08,whatsapp,af,court,Eastern Cape,Nelson Mandela Bay,CRT-NMB-01,week,wait_or_come_back,,,yes_there,done,12
+f6dd843751,2026-08,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,month,other,wait_or_come_back,,elsewhere,places,12
+43a25afe3d,2026-08,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,longer,wait_or_come_back,,forensic_window,elsewhere,places,12
+a0ce6f9e6b,2026-08,whatsapp,zu,police,Mpumalanga,Ehlanzeni,POL-EHL-03,week,refused,,,elsewhere,done,12
+7b8485820a,2026-08,whatsapp,en,police,Eastern Cape,Nelson Mandela Bay,POL-NMB-02,not_said,wait_or_come_back,,drinking_blamed,not_yet,zuzi,12
+e0ee9f731e,2026-08,whatsapp,af,court,KwaZulu-Natal,uMgungundlovu,CRT-PMB-01,week,blamed_or_disbelieved,,,elsewhere,zuzi,12
+3105311d1f,2026-08,ussd,af,police,Gauteng,City of Johannesburg,POL-JHB-02,month,blamed_or_disbelieved,,,elsewhere,places,12
+341052d402,2026-08,whatsapp,en,other,Mpumalanga,Ehlanzeni,,month,wait_or_come_back,,,elsewhere,zuzi,12
+8f890692f3,2026-08,ussd,other,police,Gauteng,City of Tshwane,POL-TSH-03,longer,refused,,,elsewhere,places,12
+39bd66f066,2026-08,whatsapp,st,court,KwaZulu-Natal,eThekwini,CRT-DBN-01,month,not_private,other,,not_yet,places,12
+8000aa8f0d,2026-08,whatsapp,en,clinic,North West,Bojanala,CLN-BOJ-01,month,wait_or_come_back,,,not_yet,places,12
+ae40c7d947,2026-08,ussd,en,police,Western Cape,City of Cape Town,POL-CPT-03,month,blamed_or_disbelieved,,,yes_there,places,12
+ab08e32507,2026-08,whatsapp,xh,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,,drinking_blamed,elsewhere,places,12
+5c57562cd9,2026-08,whatsapp,en,police,KwaZulu-Natal,eThekwini,POL-DBN-01,month,wait_or_come_back,,,elsewhere,zuzi,12
+f0fc4e0037,2026-08,whatsapp,en,police,KwaZulu-Natal,eThekwini,POL-DBN-02,today,wait_or_come_back,refused,,elsewhere,done,12
+20d83b1168,2026-08,whatsapp,other,clinic,Western Cape,City of Cape Town,CLN-CPT-01,longer,not_private,blamed_or_disbelieved,,not_yet,places,12
+95313d8b1b,2026-08,whatsapp,xh,clinic,Gauteng,Ekurhuleni,CLN-EKU-01,longer,wait_or_come_back,,,elsewhere,done,12
+4711123e05,2026-08,whatsapp,af,shelter,Eastern Cape,Buffalo City,SHL-BUF-01,month,refused,,,not_yet,zuzi,12
+89fa428318,2026-08,ussd,xh,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,longer,refused,,,elsewhere,zuzi,12
+0516640889,2026-08,whatsapp,st,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-03,not_said,not_private,other,,not_yet,places,12
+06d3c8f0d3,2026-08,whatsapp,other,court,KwaZulu-Natal,eThekwini,CRT-DBN-01,week,wait_or_come_back,,,not_yet,zuzi,12
+3734bb02d0,2026-08,ussd,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,not_said,money_or_favour,,,elsewhere,places,12
+9cfe25a986,2026-08,whatsapp,zu,clinic,Gauteng,Ekurhuleni,CLN-EKU-01,week,refused,wait_or_come_back,,not_yet,zuzi,12
+8979a268c3,2026-08,whatsapp,xh,police,Gauteng,City of Tshwane,POL-TSH-03,week,refused,other,,not_yet,places,12
+827ddf770f,2026-08,whatsapp,en,police,Gauteng,Ekurhuleni,POL-EKU-02,longer,wait_or_come_back,,,not_yet,places,12
+4170ebaa59,2026-08,whatsapp,other,clinic,Gauteng,City of Tshwane,CLN-TSH-03,today,wait_or_come_back,,,not_yet,places,12
+67a4dfb51d,2026-08,whatsapp,en,police,KwaZulu-Natal,uMgungundlovu,POL-PMB-02,week,refused,,,yes_there,zuzi,12
+cfde771f00,2026-08,whatsapp,other,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,longer,wait_or_come_back,,,elsewhere,done,12
+cc202ada3d,2026-08,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,longer,wait_or_come_back,,forensic_window,elsewhere,zuzi,12
+1d178940db,2026-08,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-02,longer,blamed_or_disbelieved,other,,yes_there,done,12
+d617a50652,2026-08,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,blamed_or_disbelieved,,foreign_national;maternal_care_denied,not_yet,done,12
+eead02da7d,2026-08,whatsapp,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,refused,,foreign_national;maternal_care_denied,not_yet,zuzi,12
+256eef3c4a,2026-08,whatsapp,st,shelter,Free State,Mangaung,SHL-MAN-01,month,not_private,,,yes_there,places,12
+54a86754dc,2026-08,whatsapp,af,shelter,North West,Bojanala,SHL-BOJ-01,today,wait_or_come_back,,,not_yet,done,12
+66bf0f83cf,2026-08,whatsapp,en,clinic,Northern Cape,Frances Baard,CLN-FRB-03,month,not_private,,,not_yet,done,12
+4ddb014b1d,2026-08,ussd,zu,police,KwaZulu-Natal,eThekwini,POL-DBN-01,week,not_private,,,yes_there,places,12
+0ab2ecb7a0,2026-08,ussd,st,police,Gauteng,Ekurhuleni,POL-EKU-02,today,blamed_or_disbelieved,,,not_yet,zuzi,12
+24aa422a89,2026-09,whatsapp,zu,clinic,Gauteng,Ekurhuleni,CLN-EKU-03,week,not_private,,,elsewhere,zuzi,12
+9bc9530b46,2026-09,ussd,en,clinic,Free State,Mangaung,CLN-MAN-02,longer,blamed_or_disbelieved,,,yes_there,done,12
+bd6a1b30b5,2026-09,whatsapp,xh,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,refused,,foreign_national;arv_denied,elsewhere,done,12
+59983a1894,2026-09,whatsapp,en,shelter,KwaZulu-Natal,eThekwini,SHL-DBN-01,not_said,refused,,passed_between,yes_there,done,12
+8bffa791d9,2026-09,whatsapp,st,clinic,Gauteng,City of Tshwane,CLN-TSH-02,month,other,,,not_yet,places,12
+7575ee4076,2026-09,ussd,zu,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-01,not_said,blamed_or_disbelieved,,,not_yet,zuzi,12
+bef6e367c9,2026-09,whatsapp,zu,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,week,wait_or_come_back,not_private,,elsewhere,places,12
+32a16e877f,2026-09,whatsapp,xh,shelter,Mpumalanga,Ehlanzeni,SHL-EHL-01,today,wait_or_come_back,,,not_yet,places,12
+7afa57f83f,2026-09,ussd,zu,police,Gauteng,Ekurhuleni,POL-EKU-02,longer,blamed_or_disbelieved,,,elsewhere,done,12
+1321f4fde3,2026-09,whatsapp,zu,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-03,not_said,wait_or_come_back,blamed_or_disbelieved,,elsewhere,done,12
+148cfe48d0,2026-09,whatsapp,st,clinic,Gauteng,City of Tshwane,CLN-TSH-03,longer,not_private,,,elsewhere,done,12
+03c1c3dfae,2026-09,whatsapp,en,court,KwaZulu-Natal,uMgungundlovu,CRT-PMB-01,week,blamed_or_disbelieved,other,,elsewhere,places,12
+67fc99cd4e,2026-09,whatsapp,en,shelter,KwaZulu-Natal,uMgungundlovu,SHL-PMB-01,month,wait_or_come_back,,,not_yet,zuzi,12
+0eae492232,2026-09,whatsapp,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,month,refused,other,foreign_national;maternal_care_denied,not_yet,done,12
+d1e1af64b8,2026-09,ussd,en,clinic,Western Cape,City of Cape Town,CLN-CPT-02,week,wait_or_come_back,,,not_yet,done,12
+3f42587fd0,2026-09,whatsapp,en,police,Free State,Mangaung,POL-MAN-02,longer,wait_or_come_back,,,elsewhere,places,12
+74cc7a40da,2026-09,whatsapp,zu,other,Gauteng,City of Tshwane,,week,refused,money_or_favour,,not_yet,zuzi,12
+fcc4e0f4f4,2026-09,whatsapp,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,month,not_private,,no_documents,not_yet,done,12
+bf237cfa64,2026-09,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,longer,wait_or_come_back,,drinking_blamed,not_yet,places,12
+5a444185b2,2026-09,whatsapp,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,money_or_favour,,foreign_national,yes_there,zuzi,12
+50fad23a2d,2026-09,whatsapp,zu,court,Western Cape,City of Cape Town,CRT-CPT-01,week,money_or_favour,wait_or_come_back,,elsewhere,zuzi,12
+d281a6e97b,2026-09,whatsapp,af,police,Western Cape,City of Cape Town,POL-CPT-02,today,blamed_or_disbelieved,,drinking_blamed,not_yet,places,12
+2e17ccb105,2026-09,whatsapp,en,police,Gauteng,City of Johannesburg,POL-JHB-01,week,wait_or_come_back,,,elsewhere,zuzi,12
+47ef2d6623,2026-09,ussd,zu,police,Gauteng,City of Johannesburg,POL-JHB-02,today,not_private,other,,yes_there,places,12
+d6ff4ffbe9,2026-09,ussd,en,police,Western Cape,City of Cape Town,POL-CPT-02,month,wait_or_come_back,,,,,9
+e643926a3b,2026-09,whatsapp,en,police,Gauteng,City of Tshwane,POL-TSH-03,week,blamed_or_disbelieved,,,not_yet,zuzi,12
+29d5c9a7bf,2026-09,whatsapp,af,police,Gauteng,City of Tshwane,POL-TSH-01,week,refused,,,,,8
+4601b9c431,2026-09,whatsapp,af,clinic,North West,Bojanala,CLN-BOJ-02,today,wait_or_come_back,,,elsewhere,done,12
+a93cbd862c,2026-09,whatsapp,en,clinic,Western Cape,City of Cape Town,CLN-CPT-03,month,blamed_or_disbelieved,not_private,,not_yet,zuzi,12
+9a33259d85,2026-09,ussd,zu,police,Western Cape,City of Cape Town,POL-CPT-03,month,wait_or_come_back,money_or_favour,,not_yet,places,12
+4054608ebb,2026-09,whatsapp,zu,police,Gauteng,City of Johannesburg,POL-JHB-03,month,wait_or_come_back,,,elsewhere,places,12
+8f6e44994b,2026-09,whatsapp,zu,court,KwaZulu-Natal,eThekwini,CRT-DBN-01,longer,blamed_or_disbelieved,,,not_yet,places,12
+4060dc922b,2026-09,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,refused,,forensic_window,elsewhere,places,12
+90847c73fc,2026-09,whatsapp,zu,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-01,not_said,wait_or_come_back,,,not_yet,places,12
+3767db5c60,2026-09,whatsapp,en,social_worker,Mpumalanga,Ehlanzeni,SOC-EHL-01,month,wait_or_come_back,,,not_yet,done,12
+97ed56d75e,2026-09,ussd,en,police,KwaZulu-Natal,uMgungundlovu,POL-PMB-02,longer,refused,money_or_favour,,yes_there,done,12
+9d74c1f7f3,2026-09,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,longer,refused,money_or_favour,foreign_national;maternal_care_denied,elsewhere,done,12
+f2b99476d0,2026-09,whatsapp,en,court,Eastern Cape,Nelson Mandela Bay,CRT-NMB-01,longer,blamed_or_disbelieved,other,,elsewhere,places,12
+215b3eb297,2026-09,ussd,af,police,Gauteng,City of Johannesburg,POL-JHB-01,longer,blamed_or_disbelieved,,,elsewhere,zuzi,12
+c8213bf889,2026-09,whatsapp,zu,clinic,Eastern Cape,Buffalo City,CLN-BUF-03,month,wait_or_come_back,,,not_yet,done,12
+f4d88bd8d2,2026-09,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,wait_or_come_back,drinking_blamed,elsewhere,zuzi,12
+95704efe84,2026-09,whatsapp,xh,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,refused,,foreign_national;arv_denied,not_yet,places,12
+258bf46f32,2026-09,whatsapp,en,other,Gauteng,City of Tshwane,,not_said,not_private,,,not_yet,zuzi,12
+9e6ed73ebe,2026-09,whatsapp,xh,court,Gauteng,City of Johannesburg,CRT-JHB-01,not_said,money_or_favour,,,elsewhere,places,12
+4697bc06b7,2026-09,whatsapp,st,clinic,Western Cape,City of Cape Town,CLN-CPT-02,week,refused,,,elsewhere,zuzi,12
+e67ed4168c,2026-09,whatsapp,xh,clinic,North West,Bojanala,CLN-BOJ-02,week,wait_or_come_back,,,not_yet,done,12
+5e8fcaf277,2026-09,whatsapp,xh,ngo,Gauteng,City of Tshwane,NGO-TSH-01,today,wait_or_come_back,,,not_yet,zuzi,12
+b6ba7dd3b8,2026-09,whatsapp,xh,police,Western Cape,City of Cape Town,POL-CPT-03,month,wait_or_come_back,,drinking_blamed,not_yet,done,12
+cef4e985ee,2026-09,whatsapp,xh,police,Eastern Cape,Buffalo City,POL-BUF-01,today,wait_or_come_back,,no_interpreter,elsewhere,done,12
+bfa5d4afff,2026-09,ussd,en,court,Western Cape,City of Cape Town,CRT-CPT-01,today,not_private,,,not_yet,places,12
+a49578da04,2026-09,whatsapp,xh,ngo,Western Cape,City of Cape Town,NGO-CPT-01,longer,refused,,,elsewhere,done,12
+0d2c233b4b,2026-09,whatsapp,zu,police,Gauteng,City of Tshwane,POL-TSH-02,month,blamed_or_disbelieved,,,yes_there,places,12
+7efe986c79,2026-09,whatsapp,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,refused,,no_documents;arv_denied,elsewhere,done,12
+3a5be0381d,2026-09,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,month,wait_or_come_back,,drinking_blamed,not_yet,places,12
+469646da5e,2026-09,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,today,wait_or_come_back,money_or_favour,,not_yet,done,12
+4f3b23b60c,2026-09,whatsapp,en,clinic,Gauteng,City of Tshwane,CLN-TSH-01,week,,,,,,7
+bb3c9bacc7,2026-09,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,wait_or_come_back,,forensic_window,not_yet,places,12
+198bbcda06,2026-09,whatsapp,xh,police,North West,Bojanala,POL-BOJ-01,not_said,not_private,other,no_interpreter,not_yet,places,12
+29b3871a01,2026-09,whatsapp,en,social_worker,Gauteng,City of Tshwane,SOC-TSH-01,today,blamed_or_disbelieved,not_private,,not_yet,places,12
+efca3ab38c,2026-09,ussd,en,police,Eastern Cape,Buffalo City,POL-BUF-02,longer,wait_or_come_back,not_private,,not_yet,zuzi,12
+219e314696,2026-09,whatsapp,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,blamed_or_disbelieved,,foreign_national;arv_denied,not_yet,zuzi,12
+ad611b05fd,2026-09,whatsapp,af,ngo,Eastern Cape,Nelson Mandela Bay,NGO-NMB-01,week,wait_or_come_back,refused,,not_yet,places,12
+98d0b448ed,2026-09,whatsapp,zu,shelter,Western Cape,City of Cape Town,SHL-CPT-01,month,refused,,passed_between,not_yet,,10
+8e805ecd6c,2026-09,whatsapp,st,court,Gauteng,Ekurhuleni,CRT-EKU-01,longer,refused,,,not_yet,done,12
+0480810a2b,2026-09,whatsapp,en,shelter,North West,Bojanala,SHL-BOJ-01,longer,refused,,passed_between,yes_there,done,12
+eb7fce995a,2026-09,whatsapp,zu,ngo,Western Cape,City of Cape Town,NGO-CPT-01,week,refused,,,not_yet,places,12
+fb6acc76f8,2026-09,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,week,refused,other,forensic_window,not_yet,done,12
+b90c12ed0c,2026-09,whatsapp,st,police,Western Cape,City of Cape Town,POL-CPT-01,longer,refused,,,yes_there,zuzi,12
+c5df47506d,2026-09,whatsapp,st,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,longer,wait_or_come_back,,passed_between,elsewhere,places,12
+109cb00250,2026-09,ussd,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,longer,refused,,,not_yet,zuzi,12
+ad841604a0,2026-09,ussd,zu,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,,,elsewhere,zuzi,12
+d96e0367c1,2026-09,whatsapp,zu,court,North West,Bojanala,CRT-BOJ-01,longer,refused,,,not_yet,zuzi,12
+befbf6bb9a,2026-09,whatsapp,zu,social_worker,North West,Bojanala,SOC-BOJ-01,week,blamed_or_disbelieved,,,not_yet,done,12
+9c4019a8e9,2026-09,whatsapp,en,police,Gauteng,City of Johannesburg,POL-JHB-03,today,refused,money_or_favour,,not_yet,places,12
+a831953ae7,2026-09,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,refused,,foreign_national;arv_denied,not_yet,places,12
+bb9857ad19,2026-09,whatsapp,other,clinic,Gauteng,City of Tshwane,CLN-TSH-02,longer,refused,not_private,,not_yet,places,12
+0de401408e,2026-09,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,month,refused,wait_or_come_back,drinking_blamed,elsewhere,done,12
+0f4de2bc0a,2026-09,whatsapp,en,clinic,Gauteng,Ekurhuleni,CLN-EKU-02,longer,not_private,refused,,not_yet,zuzi,12
+8eb7e57477,2026-09,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-01,month,refused,,,not_yet,zuzi,12
+100742a296,2026-09,whatsapp,en,police,Free State,Mangaung,POL-MAN-03,not_said,blamed_or_disbelieved,,,elsewhere,places,12
+cc3c8956de,2026-09,whatsapp,en,police,Gauteng,City of Tshwane,POL-TSH-04,month,blamed_or_disbelieved,other,,elsewhere,done,12
+1dd041c19f,2026-09,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,blamed_or_disbelieved,refused,forensic_window,not_yet,places,12
+b0124885a9,2026-09,whatsapp,en,shelter,KwaZulu-Natal,eThekwini,SHL-DBN-01,month,blamed_or_disbelieved,,,elsewhere,zuzi,12
+7f6eb22ce7,2026-09,whatsapp,xh,clinic,Gauteng,City of Tshwane,CLN-TSH-01,today,not_private,,,not_yet,places,12
+939db16a22,2026-09,whatsapp,af,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,wait_or_come_back,refused,forensic_window,yes_there,places,12
+4d0a8dcb32,2026-09,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-04,month,wait_or_come_back,,,not_yet,places,12
+fbc66cee7a,2026-09,whatsapp,af,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,refused,,foreign_national,not_yet,done,12
+1a8974167b,2026-09,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,wait_or_come_back,,forensic_window,not_yet,places,12
+cbe984f1e8,2026-09,whatsapp,en,police,Gauteng,Ekurhuleni,POL-EKU-03,not_said,blamed_or_disbelieved,,,not_yet,zuzi,12
+3d18925e4f,2026-09,whatsapp,xh,ngo,KwaZulu-Natal,eThekwini,NGO-DBN-01,longer,not_private,,,not_yet,done,12
+92d1f4cb3d,2026-09,whatsapp,en,police,Gauteng,City of Johannesburg,POL-JHB-04,week,blamed_or_disbelieved,,,not_yet,zuzi,12
+dd9e509189,2026-09,ussd,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,wait_or_come_back,other,,elsewhere,places,12
+2e7fe10ad9,2026-09,whatsapp,en,police,Gauteng,Ekurhuleni,POL-EKU-04,week,not_private,,,yes_there,zuzi,12
+f4ebd8b248,2026-09,ussd,en,clinic,Eastern Cape,Buffalo City,CLN-BUF-03,not_said,wait_or_come_back,,,not_yet,done,12
+29f2fbb87b,2026-09,ussd,en,police,Western Cape,City of Cape Town,POL-CPT-03,not_said,refused,,,elsewhere,zuzi,12
+fe5024aa0d,2026-09,whatsapp,en,police,KwaZulu-Natal,eThekwini,POL-DBN-03,month,refused,,,not_yet,places,12
+e501ef6858,2026-09,whatsapp,xh,police,Gauteng,Ekurhuleni,POL-EKU-01,week,refused,blamed_or_disbelieved,,not_yet,,10
+5e247627e3,2026-09,whatsapp,st,police,Western Cape,City of Cape Town,POL-CPT-03,month,refused,,drinking_blamed,elsewhere,zuzi,12
+17a1e79323,2026-09,whatsapp,zu,court,KwaZulu-Natal,uMgungundlovu,CRT-PMB-01,month,blamed_or_disbelieved,,passed_between,not_yet,places,12
+8ad6d2534d,2026-09,whatsapp,zu,police,North West,Bojanala,POL-BOJ-02,week,refused,wait_or_come_back,,not_yet,places,12
+d26aef8087,2026-09,whatsapp,af,ngo,KwaZulu-Natal,uMgungundlovu,NGO-PMB-01,not_said,wait_or_come_back,,,elsewhere,done,12
+d75f43f748,2026-09,whatsapp,af,police,Gauteng,City of Tshwane,POL-TSH-01,not_said,blamed_or_disbelieved,money_or_favour,,yes_there,zuzi,12
+5d708c2cfb,2026-10,whatsapp,en,shelter,Gauteng,City of Johannesburg,SHL-JHB-01,not_said,blamed_or_disbelieved,,,elsewhere,done,12
+ffb2613ada,2026-10,whatsapp,en,clinic,North West,Bojanala,CLN-BOJ-03,month,not_private,other,,elsewhere,zuzi,12
+05a7b2f89c,2026-10,ussd,en,police,Gauteng,City of Johannesburg,POL-JHB-01,week,refused,money_or_favour,,not_yet,done,12
+35f6af7ad3,2026-10,ussd,st,clinic,Western Cape,City of Cape Town,CLN-CPT-03,month,not_private,,,yes_there,zuzi,12
+6236ca5621,2026-10,whatsapp,other,police,Gauteng,Ekurhuleni,POL-EKU-02,today,blamed_or_disbelieved,refused,,not_yet,zuzi,12
+5fb0612dae,2026-10,ussd,en,ngo,KwaZulu-Natal,eThekwini,NGO-DBN-01,week,wait_or_come_back,,,not_yet,,11
+32bee46a78,2026-10,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,not_said,wait_or_come_back,other,,not_yet,places,12
+cb8344b18f,2026-10,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,,,not_yet,places,12
+59b91300f9,2026-10,whatsapp,af,police,Western Cape,City of Cape Town,POL-CPT-03,longer,wait_or_come_back,,drinking_blamed,not_yet,done,12
+f154ee4d1b,2026-10,whatsapp,en,ngo,KwaZulu-Natal,uMgungundlovu,NGO-PMB-01,month,other,,,not_yet,places,12
+e7db8e6ad2,2026-10,whatsapp,zu,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,wait_or_come_back,,forensic_window,not_yet,done,12
+980f84ebd9,2026-10,ussd,st,clinic,Eastern Cape,Buffalo City,CLN-BUF-01,week,money_or_favour,not_private,,yes_there,zuzi,12
+4567b598db,2026-10,ussd,other,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-02,longer,not_private,other,,not_yet,places,12
+66c242bbbc,2026-10,whatsapp,en,clinic,KwaZulu-Natal,uMgungundlovu,CLN-PMB-02,longer,wait_or_come_back,,,not_yet,places,12
+fc9e02eb57,2026-10,ussd,xh,police,Western Cape,City of Cape Town,POL-CPT-03,not_said,wait_or_come_back,,,not_yet,zuzi,12
+cdbf13790a,2026-10,ussd,other,shelter,KwaZulu-Natal,uMgungundlovu,SHL-PMB-01,,,,,,,6
+d69ce168c5,2026-10,whatsapp,en,social_worker,Gauteng,City of Johannesburg,SOC-JHB-01,longer,wait_or_come_back,money_or_favour,,elsewhere,zuzi,12
+bf2ce00d98,2026-10,whatsapp,xh,shelter,Gauteng,Ekurhuleni,SHL-EKU-01,longer,refused,blamed_or_disbelieved,passed_between,not_yet,places,12
+44efaaa4e1,2026-10,whatsapp,en,clinic,Western Cape,City of Cape Town,CLN-CPT-01,week,wait_or_come_back,,,not_yet,done,12
+2fe82b1fa8,2026-10,whatsapp,st,police,Eastern Cape,Buffalo City,POL-BUF-01,longer,refused,not_private,,yes_there,,11
+34e75784a3,2026-10,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,longer,other,money_or_favour,,not_yet,zuzi,12
+29535c92ee,2026-10,whatsapp,xh,social_worker,Gauteng,City of Tshwane,SOC-TSH-01,today,wait_or_come_back,money_or_favour,,not_yet,places,12
+bcddb699c3,2026-10,whatsapp,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,not_said,refused,,foreign_national;arv_denied,,,9
+487969485a,2026-10,whatsapp,af,police,Western Cape,City of Cape Town,POL-CPT-03,longer,wait_or_come_back,blamed_or_disbelieved,,elsewhere,done,12
+97ee74f24d,2026-10,ussd,en,police,Mpumalanga,Ehlanzeni,POL-EHL-03,week,wait_or_come_back,refused,,elsewhere,places,12
+6bbf3bdd42,2026-10,whatsapp,en,police,KwaZulu-Natal,eThekwini,POL-DBN-02,longer,refused,wait_or_come_back,,not_yet,places,12
+d61933b5bc,2026-10,whatsapp,st,other,Gauteng,City of Johannesburg,,today,wait_or_come_back,,passed_between,not_yet,zuzi,12
+f53d28e5c0,2026-10,whatsapp,st,clinic,Gauteng,Ekurhuleni,CLN-EKU-02,month,not_private,other,,not_yet,zuzi,12
+d0269c39c3,2026-10,whatsapp,zu,police,Gauteng,City of Johannesburg,POL-JHB-04,month,refused,,,yes_there,done,12
+d43d655480,2026-10,whatsapp,af,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-03,week,refused,,,yes_there,zuzi,12
+8e78d61f1c,2026-10,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,month,refused,,drinking_blamed,not_yet,done,12
+69fd5848de,2026-10,whatsapp,st,ngo,Eastern Cape,Buffalo City,NGO-BUF-01,today,refused,,passed_between,elsewhere,done,12
+1e66cba33c,2026-10,whatsapp,zu,police,KwaZulu-Natal,uMgungundlovu,POL-PMB-01,longer,blamed_or_disbelieved,other,,not_yet,zuzi,12
+78b2d1ecb4,2026-10,whatsapp,af,court,KwaZulu-Natal,eThekwini,CRT-DBN-01,longer,wait_or_come_back,,,not_yet,done,12
+ac3f71f08f,2026-10,whatsapp,af,shelter,KwaZulu-Natal,eThekwini,SHL-DBN-01,longer,refused,,,not_yet,done,12
+781334c29f,2026-10,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-01,month,wait_or_come_back,,,not_yet,places,12
+a23e6858cb,2026-10,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,not_said,refused,wait_or_come_back,forensic_window,not_yet,places,12
+5793100f3f,2026-10,whatsapp,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,not_said,wait_or_come_back,not_private,foreign_national,not_yet,places,12
+ddae589a8e,2026-10,whatsapp,zu,ngo,Gauteng,City of Tshwane,NGO-TSH-01,month,other,wait_or_come_back,,yes_there,zuzi,12
+21e938ee76,2026-10,whatsapp,zu,police,Free State,Mangaung,POL-MAN-01,not_said,refused,,no_interpreter,elsewhere,done,12
+a47718db11,2026-10,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,not_said,money_or_favour,,,elsewhere,zuzi,12
+5b7712cd55,2026-10,whatsapp,en,clinic,Western Cape,City of Cape Town,CLN-CPT-03,longer,refused,,,elsewhere,places,12
+3733710c5e,2026-10,whatsapp,zu,court,Gauteng,City of Tshwane,CRT-TSH-01,longer,not_private,money_or_favour,,,,9
+83acd34155,2026-10,whatsapp,af,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,week,refused,,foreign_national;arv_denied,not_yet,done,12
+66a2dfeecc,2026-10,whatsapp,xh,police,KwaZulu-Natal,eThekwini,POL-DBN-03,today,refused,,,yes_there,zuzi,12
+0908e665a6,2026-10,whatsapp,en,clinic,Western Cape,City of Cape Town,CLN-CPT-01,not_said,money_or_favour,,disability_access,elsewhere,places,12
+7bd0fb805b,2026-10,whatsapp,zu,police,KwaZulu-Natal,eThekwini,POL-DBN-02,longer,blamed_or_disbelieved,,,not_yet,zuzi,12
+ddc5821a04,2026-10,whatsapp,st,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,today,refused,,foreign_national,elsewhere,places,12
+3d462f8303,2026-10,ussd,zu,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-01,month,wait_or_come_back,,,yes_there,places,12
+a8a43e5900,2026-10,whatsapp,st,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-03,today,refused,,,elsewhere,zuzi,12
+a1a926e46a,2026-10,ussd,en,court,Free State,Mangaung,CRT-MAN-01,today,wait_or_come_back,refused,,not_yet,done,12
+df5f67af29,2026-10,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,wait_or_come_back,,not_yet,places,12
+67aa60c4bf,2026-10,whatsapp,zu,police,Mpumalanga,Ehlanzeni,POL-EHL-02,week,wait_or_come_back,,,not_yet,done,12
+cb35a57535,2026-10,whatsapp,af,police,Gauteng,City of Johannesburg,POL-JHB-01,month,other,,,not_yet,places,12
+829c78207f,2026-10,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,longer,wait_or_come_back,not_private,,not_yet,zuzi,12
+f16ac9f089,2026-10,whatsapp,st,ngo,KwaZulu-Natal,eThekwini,NGO-DBN-01,week,wait_or_come_back,,,elsewhere,zuzi,12
+c4ab2ff588,2026-10,whatsapp,other,court,Eastern Cape,Nelson Mandela Bay,CRT-NMB-01,week,wait_or_come_back,,,not_yet,places,12
+0414365267,2026-10,whatsapp,xh,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,today,money_or_favour,,foreign_national;maternal_care_denied,yes_there,done,12
+397cc1d129,2026-10,whatsapp,st,police,North West,Bojanala,POL-BOJ-04,not_said,wait_or_come_back,,,elsewhere,places,12
+7d59939d42,2026-10,whatsapp,en,police,KwaZulu-Natal,eThekwini,POL-DBN-01,today,refused,,,,,9
+cd7fd3661f,2026-10,whatsapp,zu,clinic,Gauteng,Ekurhuleni,CLN-EKU-02,month,blamed_or_disbelieved,money_or_favour,,elsewhere,places,12
+3bd73d9292,2026-10,whatsapp,zu,ngo,Gauteng,Ekurhuleni,NGO-EKU-01,today,refused,,,yes_there,done,12
+b36ad827ef,2026-10,ussd,en,clinic,Limpopo,Capricorn,CLN-CAP-01,today,wait_or_come_back,,,not_yet,done,12
+1202b4de3b,2026-10,ussd,st,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,longer,wait_or_come_back,,,not_yet,zuzi,12
+3e7f620088,2026-10,whatsapp,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,refused,money_or_favour,foreign_national;arv_denied,elsewhere,places,12
+62b04bf9ec,2026-10,whatsapp,st,police,Western Cape,City of Cape Town,POL-CPT-03,longer,,,,,,7
+268506c7af,2026-10,whatsapp,zu,police,Gauteng,City of Tshwane,POL-TSH-04,month,wait_or_come_back,,,yes_there,zuzi,12
+f44179f0d2,2026-10,ussd,other,police,Western Cape,City of Cape Town,POL-CPT-03,month,refused,,,elsewhere,places,12
+dbde98b58b,2026-10,ussd,en,shelter,Gauteng,City of Tshwane,SHL-TSH-01,longer,wait_or_come_back,not_private,,not_yet,done,12
+596705af62,2026-10,ussd,zu,police,Western Cape,City of Cape Town,POL-CPT-03,longer,blamed_or_disbelieved,not_private,,elsewhere,zuzi,12
+6ff8659a68,2026-10,ussd,af,police,Free State,Mangaung,POL-MAN-02,month,wait_or_come_back,refused,,not_yet,places,12
+0f4d45e9a6,2026-10,whatsapp,zu,shelter,Gauteng,City of Tshwane,SHL-TSH-01,week,refused,,passed_between,elsewhere,places,12
+80f7a8d6ae,2026-10,ussd,other,court,Western Cape,City of Cape Town,CRT-CPT-01,today,wait_or_come_back,,,yes_there,zuzi,12
+530175688c,2026-10,whatsapp,en,clinic,Western Cape,City of Cape Town,CLN-CPT-02,longer,blamed_or_disbelieved,,no_interpreter,elsewhere,zuzi,12
+33e9b219e6,2026-10,ussd,st,court,North West,Bojanala,CRT-BOJ-01,week,refused,not_private,,elsewhere,done,12
+5d7e5c6a88,2026-10,whatsapp,other,social_worker,KwaZulu-Natal,eThekwini,SOC-DBN-01,longer,blamed_or_disbelieved,other,passed_between,elsewhere,places,12
+819dab3e74,2026-10,whatsapp,en,clinic,Free State,Mangaung,CLN-MAN-03,today,not_private,,,not_yet,done,12
+52c25dd342,2026-10,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,wait_or_come_back,,forensic_window,not_yet,places,12
+57053b0621,2026-10,whatsapp,en,other,Gauteng,City of Johannesburg,,month,not_private,,,not_yet,places,12
+a0b9d6755d,2026-10,whatsapp,zu,court,KwaZulu-Natal,uMgungundlovu,CRT-PMB-01,longer,wait_or_come_back,,no_interpreter,not_yet,places,12
+d5297a12c5,2026-10,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-01,week,refused,blamed_or_disbelieved,,not_yet,zuzi,12
+6acb9712b1,2026-10,whatsapp,st,police,Free State,Mangaung,POL-MAN-04,week,refused,,,not_yet,done,12
+a18cbf6f61,2026-10,ussd,en,court,Gauteng,Ekurhuleni,CRT-EKU-01,week,wait_or_come_back,refused,,elsewhere,done,12
+15db2de1e9,2026-10,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,blamed_or_disbelieved,,foreign_national;arv_denied,not_yet,places,12
+033b768c67,2026-10,whatsapp,af,clinic,North West,Bojanala,CLN-BOJ-01,week,not_private,,,not_yet,done,12
+eeb1a62101,2026-10,ussd,en,clinic,Gauteng,City of Tshwane,CLN-TSH-02,week,blamed_or_disbelieved,,,elsewhere,places,12
+a601cdf2b2,2026-10,whatsapp,xh,court,Western Cape,City of Cape Town,CRT-CPT-01,longer,refused,,,yes_there,places,12
+1ce58e488e,2026-10,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-03,week,refused,other,passed_between,not_yet,done,12
+57122660fa,2026-10,whatsapp,en,shelter,Gauteng,Ekurhuleni,SHL-EKU-01,not_said,refused,not_private,,elsewhere,zuzi,12
+abd4e27137,2026-10,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,week,wait_or_come_back,,forensic_window,,,9
+d2e8b6bac2,2026-10,ussd,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,longer,refused,wait_or_come_back,,not_yet,places,12
+d86861914b,2026-10,whatsapp,en,police,KwaZulu-Natal,eThekwini,POL-DBN-03,longer,blamed_or_disbelieved,not_private,,not_yet,,10
+a0090b7a2d,2026-10,whatsapp,zu,clinic,North West,Bojanala,CLN-BOJ-02,week,refused,,,elsewhere,zuzi,12
+4bfc7e4822,2026-10,whatsapp,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,wait_or_come_back,money_or_favour,foreign_national;maternal_care_denied,not_yet,places,12
+24359418d0,2026-10,ussd,zu,clinic,Western Cape,City of Cape Town,CLN-CPT-01,today,wait_or_come_back,,,not_yet,zuzi,12
+0845e2fdca,2026-10,whatsapp,zu,clinic,Eastern Cape,Buffalo City,CLN-BUF-03,week,wait_or_come_back,,,yes_there,zuzi,12
+ecd9704e76,2026-10,ussd,zu,ngo,Free State,Mangaung,NGO-MAN-01,month,not_private,,,not_yet,places,12
+8bdb56d667,2026-10,ussd,zu,police,Mpumalanga,Ehlanzeni,POL-EHL-01,not_said,refused,,,not_yet,zuzi,12
+17ec0b81cf,2026-10,ussd,en,clinic,Western Cape,City of Cape Town,CLN-CPT-01,week,refused,wait_or_come_back,,not_yet,zuzi,12
+2329236144,2026-11,ussd,xh,police,North West,Bojanala,POL-BOJ-02,month,refused,not_private,,elsewhere,places,12
+96447d57f5,2026-11,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,not_said,wait_or_come_back,not_private,forensic_window,elsewhere,done,12
+4f9519344d,2026-11,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,longer,refused,,forensic_window,not_yet,places,12
+313570c4e5,2026-11,ussd,zu,social_worker,Gauteng,City of Tshwane,SOC-TSH-01,month,wait_or_come_back,,,not_yet,done,12
+81f4c4f10a,2026-11,whatsapp,zu,police,KwaZulu-Natal,uMgungundlovu,POL-PMB-03,month,wait_or_come_back,,,elsewhere,places,12
+348cf77668,2026-11,whatsapp,xh,police,Gauteng,City of Tshwane,POL-TSH-01,week,blamed_or_disbelieved,,,not_yet,zuzi,12
+e5db7ca272,2026-11,ussd,st,social_worker,Eastern Cape,Buffalo City,SOC-BUF-01,not_said,refused,,,not_yet,done,12
+6e441aa628,2026-11,whatsapp,en,police,Gauteng,Ekurhuleni,POL-EKU-04,month,wait_or_come_back,,drinking_blamed,elsewhere,zuzi,12
+e5a929143a,2026-11,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-03,longer,not_private,,,elsewhere,zuzi,12
+5e7458ffb7,2026-11,ussd,xh,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,blamed_or_disbelieved,,,elsewhere,zuzi,12
+c67c2fe3b2,2026-11,whatsapp,zu,police,Gauteng,City of Johannesburg,POL-JHB-02,month,blamed_or_disbelieved,,,not_yet,places,12
+14d5ed883f,2026-11,whatsapp,af,police,Eastern Cape,Buffalo City,POL-BUF-04,month,blamed_or_disbelieved,refused,,not_yet,places,12
+25f1c9a7db,2026-11,whatsapp,en,social_worker,Gauteng,City of Johannesburg,SOC-JHB-01,week,wait_or_come_back,,,not_yet,places,12
+42774ebfd3,2026-11,whatsapp,xh,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,week,refused,,forensic_window,not_yet,places,12
+a4fce8e976,2026-11,whatsapp,af,police,Western Cape,City of Cape Town,POL-CPT-01,longer,refused,,,not_yet,places,12
+ee5db24a52,2026-11,whatsapp,en,clinic,Gauteng,City of Tshwane,CLN-TSH-01,longer,money_or_favour,,no_interpreter,not_yet,done,12
+c7e6d85593,2026-11,whatsapp,xh,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,refused,,no_documents;arv_denied,yes_there,done,12
+6b90f69ba2,2026-11,whatsapp,af,police,Western Cape,City of Cape Town,POL-CPT-01,week,not_private,,,not_yet,places,12
+b9a8dc6b87,2026-11,ussd,en,social_worker,Mpumalanga,Ehlanzeni,SOC-EHL-01,today,other,money_or_favour,,elsewhere,done,12
+4eb8837230,2026-11,ussd,other,police,Gauteng,Ekurhuleni,POL-EKU-03,,,,,,,6
+185310c44a,2026-11,ussd,xh,police,Western Cape,City of Cape Town,POL-CPT-03,longer,wait_or_come_back,,,not_yet,places,12
+7b0c9bcc93,2026-11,whatsapp,en,police,Free State,Mangaung,POL-MAN-01,,,,,,,6
+5b8daa8e33,2026-11,whatsapp,en,clinic,Western Cape,City of Cape Town,CLN-CPT-01,today,not_private,,,,,8
+d228ecdec9,2026-11,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,today,wait_or_come_back,,drinking_blamed,not_yet,done,12
+3446a817ba,2026-11,whatsapp,zu,court,KwaZulu-Natal,eThekwini,CRT-DBN-01,week,wait_or_come_back,,,not_yet,done,12
+88ddaff352,2026-11,whatsapp,zu,court,Gauteng,City of Tshwane,CRT-TSH-01,month,refused,,,not_yet,done,12
+3503aad87d,2026-11,whatsapp,zu,clinic,Gauteng,City of Tshwane,CLN-TSH-02,month,other,not_private,,not_yet,done,12
+7091791d08,2026-11,whatsapp,xh,social_worker,Gauteng,Ekurhuleni,SOC-EKU-01,longer,refused,other,,yes_there,places,12
+ad85d19d0d,2026-11,whatsapp,en,other,Gauteng,City of Tshwane,,longer,wait_or_come_back,,,yes_there,zuzi,12
+50ee6f5979,2026-11,ussd,zu,police,Western Cape,City of Cape Town,POL-CPT-01,today,refused,wait_or_come_back,,not_yet,done,12
+ab47291227,2026-11,whatsapp,en,police,Gauteng,City of Johannesburg,POL-JHB-01,week,wait_or_come_back,,,not_yet,places,12
+99636b9be0,2026-11,whatsapp,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,wait_or_come_back,,foreign_national;maternal_care_denied,not_yet,places,12
+eb85c96675,2026-11,ussd,af,police,Northern Cape,Frances Baard,POL-FRB-04,longer,refused,,,not_yet,zuzi,12
+64a8f44be9,2026-11,ussd,zu,clinic,North West,Bojanala,CLN-BOJ-01,month,wait_or_come_back,,,elsewhere,places,12
+366a38a9e8,2026-11,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,week,refused,blamed_or_disbelieved,foreign_national;arv_denied,elsewhere,places,12
+0e840c3168,2026-11,whatsapp,af,ngo,Eastern Cape,Nelson Mandela Bay,NGO-NMB-01,longer,not_private,refused,passed_between,not_yet,places,12
+259cd9144e,2026-11,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,week,blamed_or_disbelieved,,forensic_window,not_yet,done,12
+08de086c3d,2026-11,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,week,blamed_or_disbelieved,,drinking_blamed,elsewhere,places,12
+c7521d81c0,2026-11,whatsapp,en,police,Eastern Cape,Nelson Mandela Bay,POL-NMB-04,today,refused,,,yes_there,places,12
+0e8cbf52f7,2026-11,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,today,refused,,,elsewhere,done,12
+1a8cfc2972,2026-11,whatsapp,st,ngo,Eastern Cape,Nelson Mandela Bay,NGO-NMB-01,today,wait_or_come_back,,,yes_there,zuzi,12
+da028e286c,2026-11,whatsapp,xh,police,Western Cape,City of Cape Town,POL-CPT-01,week,not_private,,,elsewhere,zuzi,12
+8c386a05c4,2026-11,whatsapp,xh,clinic,Gauteng,City of Tshwane,CLN-TSH-02,not_said,blamed_or_disbelieved,,,elsewhere,places,12
+1c36786896,2026-11,whatsapp,xh,police,Western Cape,City of Cape Town,POL-CPT-03,month,wait_or_come_back,,drinking_blamed,elsewhere,zuzi,12
+52cda27e3f,2026-11,whatsapp,xh,police,Free State,Mangaung,POL-MAN-02,week,refused,,,not_yet,places,12
+42e2c95fe8,2026-11,whatsapp,other,police,KwaZulu-Natal,eThekwini,POL-DBN-01,week,money_or_favour,,drinking_blamed,not_yet,zuzi,12
+6daae715ff,2026-11,whatsapp,xh,shelter,KwaZulu-Natal,eThekwini,SHL-DBN-01,week,wait_or_come_back,money_or_favour,,elsewhere,places,12
+b8846cdcd4,2026-11,ussd,zu,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,month,refused,money_or_favour,,not_yet,done,12
+4412593b1e,2026-11,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,month,wait_or_come_back,,disability_access,not_yet,places,12
+f7a3413543,2026-11,whatsapp,zu,ngo,Gauteng,City of Tshwane,NGO-TSH-01,week,refused,,,,,9
+e1d2c45789,2026-11,ussd,other,clinic,Gauteng,City of Tshwane,CLN-TSH-02,longer,blamed_or_disbelieved,money_or_favour,,yes_there,zuzi,12
+900324fe46,2026-11,whatsapp,en,social_worker,Western Cape,City of Cape Town,SOC-CPT-01,longer,money_or_favour,wait_or_come_back,passed_between,not_yet,done,12
+3edf165dd4,2026-11,whatsapp,zu,police,Eastern Cape,Buffalo City,POL-BUF-01,longer,wait_or_come_back,not_private,,,,9
+e2d028aae2,2026-11,whatsapp,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,wait_or_come_back,blamed_or_disbelieved,foreign_national,not_yet,places,12
+2e40ae04ce,2026-11,whatsapp,st,ngo,KwaZulu-Natal,uMgungundlovu,NGO-PMB-01,month,blamed_or_disbelieved,,passed_between,yes_there,zuzi,12
+76e5cca451,2026-11,whatsapp,xh,court,KwaZulu-Natal,uMgungundlovu,CRT-PMB-01,today,not_private,money_or_favour,no_interpreter,yes_there,places,12
+ae395a7297,2026-11,whatsapp,st,shelter,Gauteng,Ekurhuleni,SHL-EKU-01,not_said,blamed_or_disbelieved,other,,yes_there,zuzi,12
+09bb0daeb4,2026-11,whatsapp,st,police,Western Cape,City of Cape Town,POL-CPT-04,month,wait_or_come_back,money_or_favour,,not_yet,places,12
+4c0edfdf5e,2026-11,ussd,af,ngo,Gauteng,Ekurhuleni,NGO-EKU-01,month,refused,not_private,,not_yet,done,12
+4874b9bb27,2026-11,ussd,st,police,Gauteng,City of Johannesburg,POL-JHB-03,week,money_or_favour,,,elsewhere,zuzi,12
+305e41cdb5,2026-11,whatsapp,xh,police,Free State,Mangaung,POL-MAN-02,longer,refused,money_or_favour,,yes_there,done,12
+4bcafd975d,2026-11,whatsapp,zu,clinic,Western Cape,City of Cape Town,CLN-CPT-01,month,not_private,,,not_yet,places,12
+d9f3da079f,2026-11,whatsapp,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,week,blamed_or_disbelieved,,foreign_national,not_yet,zuzi,12
+4c9d323bef,2026-11,whatsapp,xh,clinic,Eastern Cape,Nelson Mandela Bay,CLN-NMB-01,longer,wait_or_come_back,,,elsewhere,zuzi,12
+cc3ef3f063,2026-11,ussd,af,shelter,KwaZulu-Natal,eThekwini,SHL-DBN-01,longer,refused,,,elsewhere,done,12
+9e60a1c723,2026-11,whatsapp,st,police,Western Cape,City of Cape Town,POL-CPT-03,week,wait_or_come_back,not_private,drinking_blamed,not_yet,places,12
+4f6bc614e1,2026-11,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,month,wait_or_come_back,,drinking_blamed,not_yet,,11
+41cd4725ae,2026-11,whatsapp,xh,police,KwaZulu-Natal,eThekwini,POL-DBN-01,month,blamed_or_disbelieved,other,,elsewhere,places,12
+256abd014f,2026-11,whatsapp,en,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-03,month,other,,,elsewhere,places,12
+c1edcd958b,2026-11,whatsapp,af,clinic,Gauteng,City of Johannesburg,CLN-JHB-02,week,wait_or_come_back,,foreign_national,elsewhere,done,12
+84374a2367,2026-11,whatsapp,st,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-03,week,not_private,,,elsewhere,zuzi,12
+7d5332eb86,2026-11,whatsapp,zu,court,Gauteng,Ekurhuleni,CRT-EKU-01,month,not_private,,no_interpreter,elsewhere,done,12
+8e868be5b7,2026-11,ussd,zu,police,Western Cape,City of Cape Town,POL-CPT-01,month,wait_or_come_back,blamed_or_disbelieved,,not_yet,zuzi,12
+edd7cef73f,2026-11,ussd,other,police,Western Cape,City of Cape Town,POL-CPT-03,today,wait_or_come_back,blamed_or_disbelieved,,elsewhere,zuzi,12
+0db631a1cf,2026-11,ussd,zu,clinic,Eastern Cape,Nelson Mandela Bay,CLN-NMB-02,longer,money_or_favour,not_private,,elsewhere,places,12
+06c052569c,2026-11,ussd,xh,ngo,Western Cape,City of Cape Town,NGO-CPT-01,week,not_private,refused,,not_yet,done,12
+2c974e7998,2026-11,ussd,zu,police,Gauteng,City of Johannesburg,POL-JHB-02,month,blamed_or_disbelieved,,,elsewhere,places,12
+00b0234e15,2026-11,whatsapp,xh,ngo,Gauteng,City of Tshwane,NGO-TSH-01,week,blamed_or_disbelieved,,,elsewhere,places,12
+52f18f05ed,2026-11,whatsapp,en,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,,drinking_blamed,elsewhere,places,12
+be5d0841b1,2026-11,whatsapp,st,police,Gauteng,City of Tshwane,POL-TSH-01,today,blamed_or_disbelieved,,,not_yet,done,12
+fa9a07e43a,2026-11,whatsapp,zu,police,Western Cape,City of Cape Town,POL-CPT-03,week,refused,,drinking_blamed,not_yet,done,12
+f1992dccee,2026-11,whatsapp,st,police,Western Cape,City of Cape Town,POL-CPT-03,today,refused,other,drinking_blamed,not_yet,places,12
+1c9cd99210,2026-11,ussd,af,social_worker,Gauteng,City of Tshwane,SOC-TSH-01,month,wait_or_come_back,not_private,,not_yet,done,12
+41f2415867,2026-11,whatsapp,en,social_worker,Gauteng,City of Johannesburg,SOC-JHB-01,longer,refused,,,elsewhere,zuzi,12
+8b15647685,2026-11,ussd,zu,police,Mpumalanga,Ehlanzeni,POL-EHL-04,longer,refused,,,not_yet,done,12
+ee09cdc9b7,2026-11,ussd,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,month,wait_or_come_back,,,elsewhere,places,12
+7845c6c7e5,2026-11,whatsapp,xh,clinic,Gauteng,Ekurhuleni,CLN-EKU-03,week,blamed_or_disbelieved,,,not_yet,done,12
+0415a52b36,2026-11,ussd,xh,court,Free State,Mangaung,CRT-MAN-01,longer,refused,blamed_or_disbelieved,,yes_there,zuzi,12
+6c9fa733ca,2026-11,ussd,af,police,Eastern Cape,Buffalo City,POL-BUF-02,week,wait_or_come_back,money_or_favour,,elsewhere,,11
+f673eca29f,2026-11,ussd,en,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,today,money_or_favour,not_private,,not_yet,places,12
+e8c2605c81,2026-11,whatsapp,xh,police,Free State,Mangaung,POL-MAN-03,month,blamed_or_disbelieved,,,not_yet,places,12
+d30d671dc0,2026-11,whatsapp,st,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-01,week,not_private,,,not_yet,places,12
+57b473a737,2026-11,whatsapp,en,police,Gauteng,City of Tshwane,POL-TSH-01,week,not_private,,,not_yet,done,12
+504334ac12,2026-11,whatsapp,zu,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-02,today,refused,,passed_between,elsewhere,zuzi,12
+35a5a84669,2026-11,whatsapp,en,ngo,Gauteng,City of Johannesburg,NGO-JHB-01,month,refused,other,,not_yet,done,12
+db101ba733,2026-11,whatsapp,af,police,Gauteng,City of Tshwane,POL-TSH-04,not_said,blamed_or_disbelieved,,no_interpreter,not_yet,done,12
+6d7f611051,2026-11,whatsapp,af,police,Western Cape,City of Cape Town,POL-CPT-03,week,blamed_or_disbelieved,wait_or_come_back,,not_yet,zuzi,12
+bb61cb889b,2026-11,whatsapp,af,police,Western Cape,City of Cape Town,POL-CPT-01,week,wait_or_come_back,,,elsewhere,places,12
+f90593e02f,2026-11,whatsapp,st,clinic,North West,Bojanala,CLN-BOJ-01,month,refused,,,elsewhere,zuzi,12
+dc301139f7,2026-11,ussd,xh,social_worker,Gauteng,City of Tshwane,SOC-TSH-01,week,wait_or_come_back,not_private,,not_yet,places,12
+8b8e240b57,2026-11,whatsapp,other,police,Northern Cape,Frances Baard,POL-FRB-02,today,refused,,,not_yet,done,12
+e44a06d228,2026-11,whatsapp,st,social_worker,Free State,Mangaung,SOC-MAN-01,not_said,blamed_or_disbelieved,,,not_yet,done,12
+f51410c752,2026-11,whatsapp,xh,court,Gauteng,City of Johannesburg,CRT-JHB-01,week,wait_or_come_back,,,not_yet,places,12
+95fa5d21d9,2026-11,ussd,af,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,today,refused,,,not_yet,zuzi,12
+3695452329,2026-11,whatsapp,xh,police,Western Cape,City of Cape Town,POL-CPT-03,month,refused,,,elsewhere,places,12
+8b4d1a6de5,2026-11,whatsapp,en,social_worker,Western Cape,City of Cape Town,SOC-CPT-01,longer,wait_or_come_back,money_or_favour,,elsewhere,done,12
+f0491aa5ae,2026-11,whatsapp,en,clinic,Gauteng,Ekurhuleni,CLN-EKU-03,month,refused,blamed_or_disbelieved,,not_yet,places,12
+aa8fa1da42,2026-11,ussd,en,clinic,Mpumalanga,Ehlanzeni,CLN-EHL-02,today,blamed_or_disbelieved,,,not_yet,places,12
+392363fe7f,2026-11,whatsapp,zu,clinic,Gauteng,City of Tshwane,CLN-TSH-01,week,wait_or_come_back,refused,,elsewhere,zuzi,12
+e890a48dae,2026-11,ussd,xh,police,Gauteng,City of Johannesburg,POL-JHB-04,month,blamed_or_disbelieved,wait_or_come_back,,yes_there,done,12
+2603a2c6b4,2026-11,whatsapp,other,clinic,Free State,Mangaung,CLN-MAN-03,week,wait_or_come_back,,,yes_there,places,12
+cfaeca7417,2026-11,whatsapp,zu,other,Gauteng,City of Tshwane,,month,refused,,,not_yet,places,12
+d13e3b218e,2026-11,ussd,xh,police,Mpumalanga,Ehlanzeni,POL-EHL-01,month,refused,,,not_yet,done,12
+4e74738344,2026-11,whatsapp,st,police,Mpumalanga,Ehlanzeni,POL-EHL-01,week,blamed_or_disbelieved,,,yes_there,done,12
+ff87a6c9ef,2026-11,whatsapp,af,clinic,Gauteng,City of Johannesburg,CLN-JHB-03,longer,refused,,,not_yet,done,12
+cbd1ed8038,2026-11,whatsapp,af,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-01,month,not_private,,no_documents,not_yet,places,12
+6824662817,2026-11,ussd,other,social_worker,Gauteng,City of Tshwane,SOC-TSH-01,today,blamed_or_disbelieved,not_private,,not_yet,zuzi,12
+1320e21d23,2026-11,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-01,month,refused,,no_documents,yes_there,zuzi,12
+66dc52c121,2026-11,whatsapp,en,police,Gauteng,Ekurhuleni,POL-EKU-04,today,not_private,,,elsewhere,places,12
+629a059650,2026-11,whatsapp,other,police,Gauteng,City of Johannesburg,POL-JHB-02,week,blamed_or_disbelieved,,,elsewhere,done,12
+dc1c56f65c,2026-11,whatsapp,zu,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,week,wait_or_come_back,not_private,forensic_window,elsewhere,done,12
+e3fcd101fa,2026-11,whatsapp,en,clinic,Gauteng,City of Tshwane,CLN-TSH-02,week,wait_or_come_back,refused,,elsewhere,places,12
+743af8bf8b,2026-11,whatsapp,other,clinic,Gauteng,City of Johannesburg,CLN-JHB-01,longer,refused,blamed_or_disbelieved,foreign_national;maternal_care_denied,not_yet,done,12
+33cb1fe331,2026-11,whatsapp,en,clinic,KwaZulu-Natal,eThekwini,CLN-DBN-02,longer,wait_or_come_back,,forensic_window,not_yet,places,12
+d13ed0abe4,2026-11,whatsapp,zu,police,KwaZulu-Natal,eThekwini,POL-DBN-01,month,not_private,,,elsewhere,done,12
+45791a2a86,2026-11,whatsapp,en,court,KwaZulu-Natal,eThekwini,CRT-DBN-01,week,wait_or_come_back,,,not_yet,places,12
+9d22c32a7d,2026-11,whatsapp,en,shelter,Western Cape,City of Cape Town,SHL-CPT-01,week,wait_or_come_back,refused,,not_yet,places,12
+254531b710,2026-11,whatsapp,zu,police,KwaZulu-Natal,eThekwini,POL-DBN-02,month,refused,other,,not_yet,places,12
+4e56096616,2026-11,whatsapp,en,court,Gauteng,Ekurhuleni,CRT-EKU-01,week,wait_or_come_back,,,elsewhere,done,12
+f581f59a43,2026-11,whatsapp,st,police,KwaZulu-Natal,uMgungundlovu,POL-PMB-04,today,blamed_or_disbelieved,,,elsewhere,places,12
