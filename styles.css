@@ -107,22 +107,21 @@ h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); l
 .lede { margin-top: var(--s-12); font-size: var(--text-lg); line-height: 1.45; max-width: 34ch; color: var(--ink-2); font-weight: 400; }
 
 /* women row: six silhouettes above the quote, in place of a label */
-.column { display: flex; gap: var(--s-2); flex-wrap: nowrap; margin-bottom: var(--s-8); }
-.column .w { width: 46px; height: 46px; flex: none; border-radius: 50%; overflow: hidden; display: block; border: 1px solid var(--rule);
+.column { display: flex; flex-wrap: nowrap; margin-bottom: var(--s-8); padding-left: 2px; }
+.column .w { width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden; display: block; border: 1px solid var(--rule); box-shadow: 0 0 0 2px var(--bg); margin-left: -10px;
+  background-color: var(--bg);
   opacity: 0; animation: arrive-side 600ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
 .column svg { width: 100%; height: 100%; fill: var(--accent); display: block; }
-.column .w:nth-child(3n+1) { background: rgba(168, 196, 255, 0.16); }
-.column .w:nth-child(3n+2) { background: rgba(91, 139, 255, 0.34); }
-.column .w:nth-child(3n)   { background: rgba(11, 45, 143, 0.70); }
+.column .w:nth-child(3n+1) { background: #1E2D54; }
+.column .w:nth-child(3n+2) { background: #263E7A; }
+.column .w:nth-child(3n)   { background: #10307A; }
 .column .w6 .cut { fill: #122B6B; }
 @keyframes arrive-side { from { opacity: 0; transform: translateY(10px) scale(0.94); } to { opacity: 1; transform: none; } }
-@media (min-width: 900px) {
-  .column .w { width: 64px; height: 64px; }
-  .column { gap: var(--s-4); }
-}
+.column .w:first-child { margin-left: 0; }
+@media (min-width: 900px) { .column .w { width: 44px; height: 44px; margin-left: -12px; } .column .w:first-child { margin-left: 0; } }
 @media (hover: hover) and (pointer: fine) {
   .column .w { transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
-  .column .w:hover { border-color: var(--accent); background: rgba(168, 196, 255, 0.28); }
+  .column .w:hover { border-color: var(--accent); }
 }
 
 /* 02 reasons */
