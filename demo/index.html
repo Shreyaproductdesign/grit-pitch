@@ -161,6 +161,16 @@
   .try button:hover { background: #F1EFE9; }
   .try button b { display: block; font-size: 11px; color: #777; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1px; }
   .foot { font-size: 11.5px; color: #888; line-height: 1.5; }
+  .ds-count { font-size: 13px; color: #555; } .ds-count b { font-size: 22px; color: #111; font-variant-numeric: tabular-nums; margin-right: 2px; }
+  .ds-count span { color: #0F6B4F; font-weight: 500; }
+  .ds-wait { font-size: 12.5px; color: #777; margin-top: 6px; line-height: 1.45; }
+  .ds-new { margin-top: 10px; border: 1px solid #BFE3D3; background: #F1FAF5; border-radius: 10px; padding: 10px 12px; animation: dsIn .6s ease-out; }
+  @keyframes dsIn { from { background: #C9F0DC; } to { background: #F1FAF5; } }
+  .ds-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #0F6B4F; font-weight: 600; margin-bottom: 6px; }
+  .ds-row { grid-template-columns: 118px 1fr; font-size: 12px; } .ds-row dd { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; word-break: break-all; }
+  .ds-fac { font-size: 12.5px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #BFE3D3; color: #333; line-height: 1.45; }
+  .ds-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .btn.ghost { background: transparent; }
   body.embed { background: transparent; }
   body.embed .stage { display: block; padding: 0; min-height: 0; }
   body.embed .controls, body.embed .panel { display: none; }
@@ -223,6 +233,20 @@
       <h2>What GRIT keeps from this chat</h2>
       <dl class="kv" id="kept"></dl>
       <div class="never">Never kept: name, phone number, what happened to her, the chat itself.</div>
+    </div>
+    <div class="card" id="dataset">
+      <h2>The dataset · fictional</h2>
+      <p class="ds-count"><b id="dsTotal">…</b> reports <span id="dsAdded"></span></p>
+      <p class="ds-wait" id="dsWait">Finish the chat and tap <b>Send</b>. Her report is added here as one new row.</p>
+      <div class="ds-new" id="dsNew" hidden>
+        <p class="ds-label">New row · <span id="dsId"></span></p>
+        <dl class="kv ds-row" id="dsRow"></dl>
+        <p class="ds-fac" id="dsFac"></p>
+      </div>
+      <div class="ds-actions">
+        <button class="btn" id="dsDownload">Download CSV</button>
+        <button class="btn ghost" id="dsClear" hidden>Remove my test rows</button>
+      </div>
     </div>
     <div class="card">
       <h2>Try typing</h2>
@@ -404,6 +428,7 @@ const label = (opts, id) => (opts.find(o => o.id === id) || {}).label || id;
 
 function fresh() {
   data = { lang: null, placeType: null, placeOther: null, district: null, when: null, how: [], howOther: null, words: null, attachments: [], gotHelp: null };
+  if (typeof dsCurrent !== "undefined") dsCurrent = null; // a new chat never edits the last report
   stage = "lang"; pending = null; tries = {}; history = []; lastBot = ""; ended = false; listenMode = false; awaitingHeard = null; howDone = false; askingMore = false; townAsked = false; chosenProvince = null; awaitingExtractConfirm = null;
 }
 
@@ -592,12 +617,12 @@ function send(raw, voice, silent) {
     case "attach": { if (matchOption(text, copy.attach.opts) || matchOption(text, copy.attach.doneOpts)) return advance(); return fallback(); }
     case "help": { const o = matchOption(text, copy.help.opts); if (!o) return fallback(); setField("gotHelp", o.id); return advance(); }
     case "helpNow": { const o = matchOption(text, copy.helpNow.opts); if (!o) return fallback(); if (o.id === "places") bot(copy.places(data.district)); if (o.id === "zuzi") bot(copy.zuzi); if (o.id !== "continue") bot(copy.backToReport); stage = "summary"; tries = {}; return ask(); }
-    case "summary": { const o = matchOption(text, copy.summary.opts); if (!o) { const c = matchOption(text, copy.change.opts); if (c) return doChange(c.id); return fallback(); } if (o.id === "send") { stage = "done"; return ask(); } stage = "change"; return ask(); }
+    case "summary": { const o = matchOption(text, copy.summary.opts); if (!o) { const c = matchOption(text, copy.change.opts); if (c) return doChange(c.id); return fallback(); } if (o.id === "send") { recordReport(); stage = "done"; return ask(); } stage = "change"; return ask(); }
     case "change": { const c = matchOption(text, copy.change.opts); if (!c) return fallback(); return doChange(c.id); }
     case "done": return handleDone(text);
   }
 }
-function handleDone(text) { const o = matchOption(text, copy.doneOpts) || matchOption(text, copy.notYetOpts); if (!o) return bot(copy.bye), ended = true; if (o.id === "places") return bot(copy.places(data.district), copy.doneOpts.filter(x => x.id !== "places")); if (o.id === "zuzi") { ended = true; return bot(copy.zuzi); } ended = true; return bot(copy.bye); }
+function handleDone(text) { const o = matchOption(text, copy.doneOpts) || matchOption(text, copy.notYetOpts); if (o) dsNext(o.id); if (!o) return bot(copy.bye), ended = true; if (o.id === "places") return bot(copy.places(data.district), copy.doneOpts.filter(x => x.id !== "places")); if (o.id === "zuzi") { ended = true; return bot(copy.zuzi); } ended = true; return bot(copy.bye); }
 function pushHow(id) { if (!data.how.includes(id)) { data.how.push(id); history.push({ field: "how", pushed: id }); } }
 function setField(f, v) { history.push({ field: f, prev: data[f] }); data[f] = v; renderKept(); }
 function doChange(id) {
@@ -686,7 +711,7 @@ document.getElementById("fast").onchange = e => fast = e.target.checked;
 document.getElementById("voiceReply").onchange = e => voiceReply = e.target.checked;
 document.getElementById("reset").onclick = () => reset(true);
 document.getElementById("clock").textContent = now();
-function reset(clear) { fresh(); gen++; queue.length = 0; log.length = 0; if (clear) { chat.innerHTML = ""; const d = document.createElement("div"); d.className = "day"; d.textContent = "Today"; chat.appendChild(d); if (mode === "wa") { sysNote("🔒 Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them."); sysNote("This business uses a secure service from Meta to manage this chat."); sysNote("⏱ GRIT turned on disappearing messages. New messages will disappear from this chat 24 hours after they're sent."); } } renderKept(); userBubble("Hi"); ask(); }
+function reset(clear) { fresh(); returnToSummary = false; gen++; queue.length = 0; log.length = 0; if (clear) { chat.innerHTML = ""; const d = document.createElement("div"); d.className = "day"; d.textContent = "Today"; chat.appendChild(d); if (mode === "wa") { sysNote("🔒 Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them."); sysNote("This business uses a secure service from Meta to manage this chat."); sysNote("⏱ GRIT turned on disappearing messages. New messages will disappear from this chat 24 hours after they're sent."); } } renderKept(); userBubble("Hi"); ask(); }
 function submit() { const v = input.value; input.value = ""; if (!v.trim()) return send("", true); if (voiceReply && mode === "wa") return send(v, "spoken"); send(v); }
 document.getElementById("send").onclick = submit;
 document.getElementById("clip").onclick = () => attach("doc"); document.getElementById("cam").onclick = () => attach("camera");
@@ -696,6 +721,95 @@ const ICON_MIC = '<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0
 const ICON_SEND = '<svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>';
 function sendIcon() { document.getElementById("send").innerHTML = input.value.trim() ? ICON_SEND : ICON_MIC; }
 input.addEventListener("input", sendIcon); sendIcon();
+
+/* =========================================================
+   DATASET · when she taps Send, the report becomes one row of
+   data/grit_reports_fictional.csv (same 15 columns, same codes).
+   Her own words are scanned for tags here and never written to the row.
+   Rows added in the demo live in this browser only (localStorage).
+   ========================================================= */
+const DS_COLS = ["report_id", "month", "channel", "language", "place_type", "province", "district", "facility_code", "when_bucket", "treatment_1", "treatment_2", "ai_tags", "got_help", "next_step", "last_step_reached"];
+const DS_KEY = "grit_demo_rows";
+const DS_PLACE = { police: "police", clinic: "clinic", court: "court", shelter: "shelter", office: "social_worker", other: "other" };
+const DS_HOW = { refused: "refused", wait: "wait_or_come_back", blame: "blamed_or_disbelieved", money: "money_or_favour", privacy: "not_private", other: "other" };
+const DS_WHEN = { today: "today", week: "week", month: "month", longer: "longer", skip: "not_said" };
+const DS_HELP = { there: "yes_there", elsewhere: "elsewhere", no: "not_yet" };
+const DS_NEXT = { places: "places", zuzi: "zuzi", bye: "done" };
+const DS_DISTRICT = { "Johannesburg": "City of Johannesburg", "Tshwane": "City of Tshwane" }; // the dataset uses the official names
+/* Stand-in for the AI step: tags only, from a fixed list. */
+const DS_TAGS = [
+  ["drinking_blamed", ["drunk", "drinking", "alcohol", "you were drinking"]],
+  ["foreign_national", ["foreigner", "foreign", "not south african", "zimbabwean", "mozambican", "malawian"]],
+  ["no_documents", ["documents", "passport", "papers", "permit", "no id", "my id"]],
+  ["arv_denied", ["arv", "arvs", "antiretroviral"]],
+  ["maternal_care_denied", ["pregnant", "pregnancy", "maternity", "antenatal"]],
+  ["forensic_window", ["cleaning", "forensic", "examination", "rape kit", "come back tomorrow"]],
+  ["passed_between", ["sent me to", "another office", "everyone sent", "referred me"]],
+  ["no_interpreter", ["interpreter", "translate", "didn't understand me", "did not understand me", "my language"]],
+  ["disability_access", ["wheelchair", "deaf", "blind", "sign language", "ramp"]] ];
+let dsBase = [], dsAdded = [], dsCurrent = null, dsFailed = false;
+try { dsAdded = JSON.parse(localStorage.getItem(DS_KEY) || "[]"); } catch { dsAdded = []; }
+const dsSave = () => { try { localStorage.setItem(DS_KEY, JSON.stringify(dsAdded)); } catch {} };
+const dsAll = () => [...dsBase, ...dsAdded];
+function dsParse(text) {
+  const [head, ...lines] = text.trim().split(/\r?\n/); const keys = head.split(",");
+  return lines.filter(Boolean).map(l => { const v = l.split(","); return Object.fromEntries(keys.map((k, i) => [k, v[i] ?? ""])); });
+}
+function dsTags(words) {
+  if (!words || words === "[voice note]") return "";
+  return DS_TAGS.filter(([, keys]) => keys.some(k => hasPhrase(words, k))).map(([tag]) => tag).join(";");
+}
+/* The flow doesn't ask which facility yet, so the demo files the report under the
+   busiest facility of that type in that district. Swap for a real answer later. */
+function dsFacility(place, district) {
+  if (!district) return "";
+  const counts = {};
+  for (const r of dsAll()) if (r.place_type === place && r.district === district && r.facility_code) counts[r.facility_code] = (counts[r.facility_code] || 0) + 1;
+  return Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || "";
+}
+function recordReport() {
+  const raw = data.district || "", unknown = raw.endsWith(" (district unknown)");
+  const shortD = unknown ? "" : raw, district = DS_DISTRICT[shortD] || shortD;
+  const province = unknown ? raw.replace(" (district unknown)", "") : (shortD ? districtProvince(shortD) || "" : "");
+  const place = DS_PLACE[data.placeType] || "other";
+  const row = {
+    report_id: Array.from(crypto.getRandomValues(new Uint8Array(5)), b => b.toString(16).padStart(2, "0")).join(""),
+    month: new Date().toISOString().slice(0, 7), // month only, never the date
+    channel: mode === "wa" ? "whatsapp" : "sms",
+    language: data.lang || "", place_type: place, province, district,
+    facility_code: dsFacility(place, district),
+    when_bucket: DS_WHEN[data.when] || "",
+    treatment_1: DS_HOW[data.how[0]] || "", treatment_2: DS_HOW[data.how[1]] || "",
+    ai_tags: dsTags(data.words),
+    got_help: DS_HELP[data.gotHelp] || "", next_step: "", last_step_reached: "11" };
+  dsAdded.push(row); dsCurrent = row; dsSave(); dsRender();
+}
+function dsNext(choice) { if (!dsCurrent || dsCurrent.next_step || !DS_NEXT[choice]) return; dsCurrent.next_step = DS_NEXT[choice]; dsCurrent.last_step_reached = "12"; dsSave(); dsRender(); }
+function dsRender() {
+  const total = dsAll().length;
+  document.getElementById("dsTotal").textContent = dsFailed && !dsAdded.length ? "–" : total.toLocaleString();
+  document.getElementById("dsAdded").textContent = dsFailed ? "· couldn't load the 500 sample rows (open through a web server)" : dsAdded.length ? `· ${dsAdded.length} added in this browser` : "";
+  document.getElementById("dsClear").hidden = !dsAdded.length;
+  const box = document.getElementById("dsNew"); document.getElementById("dsWait").hidden = !!dsCurrent; box.hidden = !dsCurrent;
+  if (!dsCurrent) return;
+  const r = dsCurrent; document.getElementById("dsId").textContent = `#${total} · ${r.report_id}`;
+  document.getElementById("dsRow").innerHTML = DS_COLS.filter(c => c !== "report_id").map(c => `<dt>${c}</dt><dd class="${r[c] ? "hot" : "empty"}">${r[c] || "—"}</dd>`).join("");
+  const notes = [];
+  if (r.facility_code) { const n = dsAll().filter(x => x.facility_code === r.facility_code).length; notes.push(`<b>${r.facility_code}</b> now has <b>${n}</b> reports (was ${n - 1}). The flow doesn't ask for the facility yet, so the demo uses the busiest one of this type in the district.`); }
+  if (r.ai_tags) notes.push("Tags came from her own words. The words themselves were not kept.");
+  else if (data.words) notes.push("Her own words were read for tags, then dropped. They are not in the row.");
+  const fac = document.getElementById("dsFac"); fac.innerHTML = notes.join("<br>"); fac.hidden = !notes.length;
+  box.style.animation = "none"; box.offsetHeight; box.style.animation = "";
+}
+function dsDownload() {
+  const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  const csv = [DS_COLS.join(","), ...dsAll().map(r => DS_COLS.map(c => q(r[c] ?? "")).join(","))].join("\n") + "\n";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "grit_reports_fictional.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+document.getElementById("dsDownload").onclick = dsDownload;
+document.getElementById("dsClear").onclick = () => { dsAdded = []; dsCurrent = null; dsSave(); dsRender(); };
+fetch("../data/grit_reports_fictional.csv", { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => { dsBase = dsParse(t); dsRender(); }).catch(() => { dsFailed = true; dsRender(); });
+dsRender();
 
 /* test hooks */
 window.proto = { attach, setVoice: v => { voiceReply = v; document.getElementById("voiceReply").checked = v; }, sendSpoken: t => send(t, "spoken"), get listen() { return listenMode; }, get data() { return data; }, get stage() { return stage; }, get log() { return log; }, get ended() { return ended; }, send, reset, setMode, setFast: v => { fast = v; document.getElementById("fast").checked = v; }, get busy() { return busy || queue.length > 0; } };
