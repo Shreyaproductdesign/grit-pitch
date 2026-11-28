@@ -2,6 +2,8 @@
 
 Landing page for the pitch to GRIT (Gender Rights in Tech): a WhatsApp and SMS way for survivors to report services that turned them away.
 
+![The demo section: three steps beside a phone running the WhatsApp conversation](assets/demo-section.png)
+
 - Open locally: `bun server.ts` then http://localhost:3002
 - Live: https://shreyaproductdesign.github.io/grit-pitch/
 - `demo/` is the clickable prototype (WhatsApp + SMS skins). `demo/?embed` shows only the phone.
