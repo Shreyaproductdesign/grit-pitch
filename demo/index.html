@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRIT · Report a barrier · prototype</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; background: #ECEAE4; color: #1a1a1a; -webkit-font-smoothing: antialiased; }
+  .stage { min-height: 100%; display: grid; grid-template-columns: 1fr 400px 1fr; align-items: start; gap: 28px; padding: 28px 32px; }
+  @media (max-width: 1100px) { .stage { grid-template-columns: 1fr; justify-items: center; } .panel { max-width: 400px; } }
+
+  /* controls */
+  .controls { justify-self: end; display: flex; flex-direction: column; gap: 14px; width: 260px; padding-top: 8px; }
+  .controls h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .controls p { font-size: 13px; color: #555; line-height: 1.5; }
+  .seg { display: inline-flex; background: #fff; border-radius: 10px; padding: 3px; border: 1px solid #D8D5CC; }
+  .seg button { border: 0; background: transparent; padding: 7px 12px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; color: #555; cursor: pointer; }
+  .seg button.on { background: #1a1a1a; color: #fff; }
+  .ctl { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: #555; }
+  .btn { border: 1px solid #D8D5CC; background: #fff; border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .btn:hover { background: #F7F6F2; }
+
+  /* phone */
+  .phone { width: 400px; height: 820px; background: #111; border-radius: 40px; padding: 12px;
+    --cam: 1; }
+  .phone::after { content: ""; position: absolute; top: 20px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: #000; transform: translateX(-50%); box-shadow: inset 0 0 0 2px #1c1c1c; z-index: 3; }
+  .phone { box-shadow: 0 30px 60px rgba(0,0,0,.25), inset 0 0 0 2px #333; position: relative; }
+  .screen { width: 100%; height: 100%; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: #fff; position: relative; }
+  .status { height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 12px; font-weight: 500; color: #fff; }
+  .hdr { display: flex; align-items: center; gap: 10px; padding: 8px 12px 10px; color: #fff; }
+  .hdr .back { width: 28px; text-align: center; font-size: 22px; line-height: 1; }
+  .hdr .who { flex: 1; min-width: 0; }
+  .hicons { display: flex; gap: 4px; }
+  .hicons svg { width: 24px; height: 24px; fill: currentColor; padding: 0; margin: 0 6px; }
+  .status svg { height: 14px; width: auto; fill: currentColor; margin-left: 5px; vertical-align: middle; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #F2B33D; display: grid; place-items: center; font-weight: 800; color: #1a1a1a; font-size: 14px; }
+  .hdr .name { font-size: 16px; font-weight: 600; line-height: 1.2; }
+  .hdr .st { font-size: 12px; opacity: .85; }
+  .chat { flex: 1; overflow-y: auto; padding: 10px 10px 6px; display: flex; flex-direction: column; gap: 6px; }
+  .chat::-webkit-scrollbar { width: 0; }
+  .day { align-self: center; font-size: 11.5px; background: rgba(255,255,255,.9); color: #555; padding: 4px 10px; border-radius: 8px; margin: 4px 0 6px; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+  .sys { align-self: center; font-size: 12px; background: #FFF3C4; white-space: pre-wrap; color: #5a4a00; padding: 6px 12px; border-radius: 8px; max-width: 86%; text-align: center; line-height: 1.4; margin: 2px 0; }
+  .b { max-width: 84%; padding: 7px 10px 6px; border-radius: 10px; font-size: 14.5px; line-height: 1.42; position: relative; word-wrap: break-word; white-space: pre-wrap; animation: pop .18s ease-out; }
+  @keyframes pop { from { transform: translateY(6px); } }
+  .b.in { align-self: flex-start; }
+  .b.out { align-self: flex-end; }
+  .b .meta { display: block; text-align: right; font-size: 10.5px; opacity: .6; margin-top: 2px; }
+  .typing { align-self: flex-start; padding: 10px 14px; border-radius: 10px; display: flex; gap: 4px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #999; animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+  .voice { display: flex; align-items: center; gap: 8px; min-width: 190px; padding: 4px 0 2px; }
+  .voice .play { font-size: 15px; color: #54656F; }
+  .voice .dur { font-size: 12px; color: #667781; }
+  .b.vn .meta { margin-top: 2px; }
+  .b.img { padding: 4px; }
+  .pic { width: 210px; height: 150px; border-radius: 7px; display: grid; place-items: center; font-size: 40px; background: linear-gradient(135deg, #CFD8DC, #90A4AE); }
+  .pic.doc { background: linear-gradient(135deg, #ECEFF1, #B0BEC5); }
+  .b.img .meta { position: absolute; right: 10px; bottom: 7px; color: #fff; text-shadow: 0 0 3px rgba(0,0,0,.6); margin: 0; }
+  .b.img .tick { color: #fff; }
+  .voice .wave { flex: 1; height: 18px; background: repeating-linear-gradient(90deg, #9AA7AE 0 2px, transparent 2px 5px); border-radius: 2px; min-width: 110px; position: relative; overflow: hidden; }
+  .voice .wave i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(90deg, #1DAB61 0 2px, transparent 2px 5px); transition: width .25s linear; }
+  .voice .play { cursor: pointer; user-select: none; width: 22px; text-align: center; }
+  .playing .voice .play { color: #1DAB61; }
+  .compose { display: flex; align-items: center; gap: 8px; padding: 8px 10px 10px; }
+  .inputwrap { flex: 1; display: flex; align-items: center; gap: 6px; border-radius: 24px; padding: 0 10px 0 8px; min-height: 46px; }
+  .inputwrap .ic { width: 24px; height: 24px; color: #54656F; flex: none; display: grid; place-items: center; }
+  .inputwrap .ic svg { width: 24px; height: 24px; fill: currentColor; }
+  .compose input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 15.5px; padding: 10px 4px; background: transparent; }
+  .rbtn svg { width: 22px; height: 22px; fill: #fff; }
+  .rbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: #fff; font-size: 18px; }
+  .navbar { height: 22px; display: flex; justify-content: center; align-items: center; }
+  .navbar i { width: 110px; height: 4px; border-radius: 2px; background: rgba(0,0,0,.35); }
+
+  /* WhatsApp skin (Android, light) */
+  .wa .status { background: #fff; color: #0B141A; }
+  .wa .hdr { background: #fff; color: #0B141A; border-bottom: 1px solid #E9EDEF; padding: 6px 8px 8px 6px; }
+  .wa .hdr .back { color: #0B141A; }
+  .wa .avatar { background: #DFE5E7; color: #fff; }
+  .wa .avatar.g { background: #F2B33D; color: #1a1a1a; }
+  .wa .hdr .name { font-size: 16.5px; font-weight: 500; }
+  .wa .hdr .st { color: #667781; font-size: 12.5px; }
+  .wa .hicons { color: #54656F; }
+  .wa .chat { background-color: #EFEAE2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23DDD6CB' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Cpath d='M60 18l6 6m0-6l-6 6'/%3E%3Cpath d='M100 30c6-8 14-8 20 0'/%3E%3Cpath d='M30 70h12M36 64v12'/%3E%3Ccircle cx='90' cy='80' r='4'/%3E%3Cpath d='M112 110l8 0M10 120c4-6 10-6 14 0'/%3E%3Cpath d='M60 100l5 9h-10z'/%3E%3Cpath d='M126 60l4 4-4 4-4-4z'/%3E%3C/g%3E%3C/svg%3E"); }
+  .wa .b { border-radius: 8px; box-shadow: 0 1px .5px rgba(11,20,26,.13); font-size: 14.5px; color: #111B21; padding: 6px 7px 7px 9px; }
+  .wa .b.in { background: #fff; }
+  .wa .b.out { background: #D9FDD3; }
+  .wa .b.tail.in { border-top-left-radius: 0; }
+  .wa .b.tail.out { border-top-right-radius: 0; }
+  .wa .b.tail::before { content: ""; position: absolute; top: 0; width: 0; height: 0; border-style: solid; }
+  .wa .b.tail.in::before { left: -8px; border-width: 0 8px 10px 0; border-color: transparent #fff transparent transparent; }
+  .wa .b.tail.out::before { right: -8px; border-width: 0 0 10px 8px; border-color: transparent transparent transparent #D9FDD3; }
+  .wa .b .meta { float: right; margin: 7px -2px -3px 10px; font-size: 11px; color: #667781; opacity: 1; display: inline-flex; align-items: center; gap: 3px; }
+  .wa .tick { color: #53BDEB; font-size: 12px; letter-spacing: -3px; }
+  .wa .typing { background: #fff; border-radius: 8px; box-shadow: 0 1px .5px rgba(11,20,26,.13); }
+  .wa .day { background: #fff; color: #54656F; text-transform: uppercase; font-size: 12px; box-shadow: 0 1px .5px rgba(11,20,26,.13); }
+  .wa .sys { background: #FFEECD; color: #54656F; font-size: 12.5px; border-radius: 8px; box-shadow: 0 1px .5px rgba(11,20,26,.13); padding: 6px 12px 7px; max-width: 92%; }
+  .wa .sys.plain { background: #fff; }
+  .wa .compose { background: #F0F2F5; padding: 6px 8px 8px; gap: 6px; }
+  .wa .inputwrap { background: #fff; }
+  .wa .rbtn { background: #1DAB61; }
+  .wa .navbar { background: #F0F2F5; }
+  /* grouped bubble + buttons (WhatsApp interactive messages) */
+  .grp { display: flex; flex-direction: column; gap: 2px; width: 86%; align-self: flex-start; }
+  .grp .b { max-width: 100%; width: 100%; }
+  .sheet li .row { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .sheet li .t2 { font-size: 13px; color: #667781; line-height: 1.35; }
+  .wbtn { background: #fff; border: 0; border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14.5px; font-weight: 500; color: #027EB5; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 1px .5px rgba(11,20,26,.13); }
+  .wbtn:hover { background: #F7F8FA; }
+  .wbtn svg { width: 17px; height: 17px; fill: currentColor; }
+  .grp.used .wbtn { color: #8696A0; pointer-events: none; }
+  .grp.cta .wbtn { color: #027EB5; pointer-events: auto; }
+  /* bottom sheet for list messages */
+  .sheetwrap { position: absolute; inset: 0; background: rgba(11,20,26,.45); display: flex; align-items: flex-end; z-index: 5; }
+  .sheet { background: #fff; width: 100%; border-radius: 16px 16px 0 0; padding: 8px 0 12px; animation: up .22s cubic-bezier(.2,.8,.2,1); max-height: 78%; display: flex; flex-direction: column; }
+  @keyframes up { from { transform: translateY(40px); opacity: .6; } }
+  .sheet .grab { width: 36px; height: 4px; border-radius: 2px; background: #D1D7DB; margin: 0 auto 10px; }
+  .sheet h3 { font-size: 15px; font-weight: 500; color: #111B21; padding: 2px 18px 10px; border-bottom: 1px solid #E9EDEF; display: flex; justify-content: space-between; align-items: center; }
+  .sheet h3 span { color: #54656F; font-size: 22px; line-height: 1; cursor: pointer; }
+  .sheet .sec { font-size: 13px; color: #667781; padding: 10px 18px 2px; }
+  .sheet ul { list-style: none; overflow-y: auto; }
+  .sheet li { display: flex; align-items: center; justify-content: space-between; padding: 11px 18px; font-size: 15px; color: #111B21; cursor: pointer; }
+  .sheet li:hover { background: #F5F6F6; }
+  .sheet li i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #8696A0; flex: none; margin-left: 12px; }
+  .sheet li.on i { border-color: #1DAB61; background: radial-gradient(#1DAB61 45%, transparent 50%); }
+  .sheet .sendrow { padding: 10px 18px 0; }
+  .sheet .sendbtn { width: 100%; border: 0; border-radius: 24px; padding: 11px; font: inherit; font-size: 15px; font-weight: 500; background: #1DAB61; color: #fff; cursor: pointer; }
+  .sheet .sendbtn:disabled { background: #DCE2E6; color: #8696A0; }
+
+  /* Messages (SMS) skin */
+  .sms .status { background: #fff; color: #1a1a1a; }
+  .sms .hdr { background: #fff; color: #1a1a1a; border-bottom: 1px solid #E3E3E3; }
+  .sms .hdr .avatar { background: #7E57C2; color: #fff; }
+  .sms .hdr .back { color: #1a1a1a; }
+  .sms .chat { background: #fff; }
+  .sms .b.in { background: #F1F3F4; color: #1a1a1a; border-bottom-left-radius: 2px; }
+  .sms .b.out { background: #1A73E8; color: #fff; border-bottom-right-radius: 2px; }
+  .sms .b.out .meta { color: #fff; }
+  .sms .typing { display: none; }
+  .sms .chips { display: none; }
+  .sms .compose { background: #fff; border-top: 1px solid #E3E3E3; }
+  .sms .inputwrap { background: #F1F3F4; }
+  .sms .hicons { color: #444746; }
+  .sms .rbtn { background: #1A73E8; }
+  .sms .navbar { background: #fff; }
+  .sms .sys { background: #F1F3F4; color: #555; }
+
+  /* side panel */
+  .panel { width: 100%; max-width: 330px; display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
+  .card { background: #fff; border: 1px solid #D8D5CC; border-radius: 14px; padding: 14px 16px; }
+  .card h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: #777; margin-bottom: 10px; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 13px; }
+  .kv dt { color: #777; } .kv dd { font-weight: 500; min-height: 18px; }
+  .kv dd.empty { color: #bbb; font-weight: 400; }
+  .kv dd.hot { color: #0F6B4F; }
+  .never { font-size: 12px; color: #777; margin-top: 10px; line-height: 1.5; border-top: 1px dashed #E3E0D8; padding-top: 8px; }
+  .try { display: flex; flex-direction: column; gap: 6px; }
+  .try button { text-align: left; border: 1px solid #E3E0D8; background: #FAF9F6; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 12.5px; color: #333; cursor: pointer; line-height: 1.4; }
+  .try button:hover { background: #F1EFE9; }
+  .try button b { display: block; font-size: 11px; color: #777; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1px; }
+  .foot { font-size: 11.5px; color: #888; line-height: 1.5; }
+  body.embed { background: transparent; }
+  body.embed .stage { display: block; padding: 0; min-height: 0; }
+  body.embed .controls, body.embed .panel { display: none; }
+  body.embed .phone { margin: 0 auto; box-shadow: none; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="controls">
+    <h1>Report a barrier · prototype</h1>
+    <p>The same conversation on two apps. Tap the chips or type anything, including mistakes.</p>
+    <div class="seg" id="modeSeg">
+      <button data-mode="wa" class="on">WhatsApp</button>
+      <button data-mode="sms">Messages (SMS)</button>
+    </div>
+    <div class="ctl">
+      <label><input type="checkbox" id="fast"> Instant replies (for demos)</label>
+    </div>
+    <div class="ctl">
+      <label><input type="checkbox" id="voiceReply"> She replies by voice (what you type is what she said)</label>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="reset">Start over</button>
+    </div>
+    <p class="foot">Not connected to WhatsApp or a real bot. The understanding is a small stand-in for Zuzi's AI. Place names are sample data.</p>
+  </div>
+
+  <div class="phone">
+    <div class="screen wa" id="screen">
+      <div class="status"><span id="clock">11:52</span><span>
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2a12.7 12.7 0 0 1 18 0l2-2A15.5 15.5 0 0 0 1 9zm8 8l3 3 3-3a4.2 4.2 0 0 0-6 0zm-4-4l2 2a9.9 9.9 0 0 1 10 0l2-2a12.7 12.7 0 0 0-14 0z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M2 22h20V2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M15.7 4H14V2h-4v2H8.3C7.6 4 7 4.6 7 5.3v15.3c0 .8.6 1.4 1.3 1.4h7.3c.8 0 1.4-.6 1.4-1.3V5.3C17 4.6 16.4 4 15.7 4zM15 20H9V8h6z"/></svg></span></div>
+      <div class="hdr">
+        <span class="back">←</span>
+        <div class="avatar g">G</div>
+        <div class="who"><div class="name" id="hdrName">GRIT</div><div class="st" id="hdrSt">online</div></div>
+        <div class="hicons">
+          <svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+        </div>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="compose">
+        <div class="inputwrap">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm3.5-9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm-7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm3.5 6.5c2.3 0 4.3-1.5 5.1-3.5H6.9c.8 2 2.8 3.5 5.1 3.5z"/></svg></span>
+          <input id="input" type="text" placeholder="Message" autocomplete="off">
+          <span class="ic" id="clip" title="Attach a document"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6z"/></svg></span>
+          <span class="ic cam" id="cam" title="Take a photo"><svg viewBox="0 0 24 24"><path d="M9 3L7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+        </div>
+        <button class="rbtn" id="send" title="Send or voice note"></button>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="card">
+      <h2>What GRIT keeps from this chat</h2>
+      <dl class="kv" id="kept"></dl>
+      <div class="never">Never kept: name, phone number, what happened to her, the chat itself.</div>
+    </div>
+    <div class="card">
+      <h2>Try typing</h2>
+      <div class="try" id="try"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   COPY · everything the bot says lives here so GRIT can edit
+   ========================================================= */
+const copy = {
+  lang: { q: "Choose your language\nKhetha ulimi\nKhetha ulwimi\nKies jou taal\nKgetha puo", short: "Pick a language:", ui: { button: "Choose a language", section: "Languages" }, opts: [
+    { id: "en", label: "English", keys: ["english", "eng"] },
+    { id: "zu", label: "isiZulu", keys: ["zulu", "isizulu"] },
+    { id: "xh", label: "isiXhosa", keys: ["xhosa", "isixhosa"] },
+    { id: "af", label: "Afrikaans", keys: ["afrikaans", "afrikaan"] },
+    { id: "st", label: "Sesotho", keys: ["sesotho", "sotho"] },
+    { id: "other", label: "Another language", keys: ["another", "other"] } ] },
+  listen: { q: "Would you rather listen? I can also send each question as a voice note. It may use a little data.", opts: [ { id: "read", label: "Read only", keys: ["read", "text", "no", "reading"] }, { id: "listen", label: "Read and listen", keys: ["listen", "voice", "yes", "both", "hear", "audio"] } ] },
+  listenOn: "Okay. Each question comes as a voice note and as text.",
+  heard: t => `I heard: “${t}”. Right?`,
+  heardOpts: [ { id: "yes", label: "Yes", keys: ["yes", "right", "correct", "ja", "yebo", "ewe", "ok"] }, { id: "no", label: "No, let me retry", keys: ["no", "wrong", "retry", "again"] } ],
+  heardNo: "Okay. Say it again, tap an option, or type it.",
+  heardNothing: "I couldn't hear that well. Could you say it again, or tap an option?",
+  langNote: l => `[${l} copy to come. Continuing in English for this prototype.]`,
+  why: "You're chatting with GRIT. We collect reports about clinics, police stations and other services that turn people away or treat them badly.\n\nYour report helps show which services need to improve. It's free.",
+  promises: "What we promise:\n• We won't ask what happened to you. Only how the service treated you.\n• We keep no name and no number. Only your district.\n• We only ever show your report mixed with others. Never on its own.\n• Skip any question. Type Stop to leave. We won't message you afterwards.\n• This chat disappears after 24 hours.",
+  startOpts: [ { id: "start", label: "Start", keys: ["start", "begin", "go", "ok", "okay", "yes", "ready"] }, { id: "question", label: "I have a question", keys: ["question", "ask", "wait"] } ],
+  faq: "Ask me anything about how this works. For example: who sees my report, how do I delete this chat, does it cost data.\n\nOr tap Start when you're ready.",
+  faqAnswers: [
+    { keys: ["see", "sees", "who", "read", "police see", "share"], a: "Only GRIT's small team sees reports, and only combined with other reports from your district. No police station or clinic ever sees a single report." },
+    { keys: ["delete", "remove", "disappear", "erase"], a: "This chat disappears by itself after 24 hours. To delete it now: hold the chat in your list, tap Delete." },
+    { keys: ["cost", "data", "free", "airtime", "money"], a: "It's free to use. WhatsApp uses a very small amount of data for text, about the same as one photo for this whole chat." },
+    { keys: ["name", "number", "phone", "anonymous", "know me"], a: "We don't ask your name and we don't keep your number. Nobody can tell this report came from you." },
+    { keys: ["happened", "abuse", "story", "tell"], a: "We won't ask what happened to you. Only how the service treated you when you went for help." } ],
+  faqFallback: "I can answer questions about privacy, cost, or what happens to your report. Or tap Start.",
+  safe: { q: "Before we start: is it safe for you to chat right now?", short: "Safe to chat now?", opts: [
+    { id: "yes", label: "Yes", keys: ["yes", "yeah", "ya", "ja", "yebo", "ewe", "ee", "sure", "fine", "safe", "ok"] },
+    { id: "no", label: "Not now", keys: ["no", "not now", "later", "cha", "hayi", "nee", "busy", "not safe"] } ] },
+  notNow: "Okay 💛 Nothing has been saved.\n\nIf it isn't safe to chat, the GRIT app may be better right now. It has a panic button and keeps your information hidden.\n\nMessage Hi here whenever you're ready.",
+  notNowOpts: [ { id: "app", label: "Get the GRIT app", type: "url", href: "https://play.google.com/store/apps/details?id=com.ads.apps.kwanele", keys: ["app", "get the app", "grit app"] }, { id: "call", label: "Call GBV helpline", type: "call", href: "0800 428 428", keys: ["call", "helpline", "phone"] } ],
+  letsGo: "Thank you. Three quick questions first. After that, you choose whether to add more detail.",
+  gate: { q: "That's the main part done. Thank you.\n\nWould you like to add a little more detail? It helps, but you don't have to.", opts: [ { id: "detail", label: "Add detail", keys: ["detail", "add", "yes", "more", "ok", "sure"] }, { id: "send", label: "Send as it is", keys: ["send", "as it is", "no", "done", "finish", "thats all", "that's all"] } ] },
+  skipRow: { id: "__skip", label: "Skip this question", keys: ["skip this question", "skip"] },
+  place: { q: "Where did this happen?", short: "Which kind of place was it?", ui: { button: "Choose a place", section: "Type of place" }, required: "We need this one so we know which kind of service to look at. If none fit, choose Somewhere else.", opts: [
+    { id: "police", emoji: "🚔", label: "Police station", keys: ["police", "saps", "cops", "cop", "charge office", "polisie", "amaphoyisa", "mapoyisa"] },
+    { id: "clinic", emoji: "🏥", label: "Clinic or hospital", keys: ["clinic", "hospital", "nurse", "nurses", "doctor", "health", "kliniek", "hospitaal", "ikliniki", "isibhedlela"] },
+    { id: "court", emoji: "🏛️", label: "Court", keys: ["court", "magistrate", "protection order", "hof", "inkantolo"] },
+    { id: "shelter", emoji: "🏠", label: "Shelter", keys: ["shelter", "safe house", "safehouse", "skuiling"] },
+    { id: "office", emoji: "🏢", label: "Social worker or government office", title: "Social worker/office", desc: "Social worker, SASSA, Home Affairs or another government office", keys: ["social worker", "social", "sassa", "home affairs", "government", "municipality", "office", "department", "welfare"] },
+    { id: "other", emoji: "📍", label: "Somewhere else", keys: ["somewhere else", "else", "other", "another place"] } ] },
+  town: { q: "Which town or area was it in? Type the name, like Khayelitsha or Paarl. Or type Skip.", short: "Type your town or area, or Skip.", notFound: "I don't know that one yet. Let's do it the other way." },
+  province: { q: "Which province?", short: "Pick a province:", ui: { button: "Choose a province", section: "Provinces" } },
+  district: { q: p => `Which district in ${p}?`, short: "Pick a district:", notListed: "Not sure or not listed", ui: { button: "Choose a district", section: "Districts" } },
+  gotDistrict: d => `Got it, ${d}.`,
+  when: { q: "When did this happen?", short: "Roughly when?", ui: { button: "Choose a time", section: "When" }, opts: [
+    { id: "today", label: "Today", keys: ["today", "now", "this morning", "just now", "namhlanje"] },
+    { id: "week", label: "This week", keys: ["this week", "yesterday", "last week", "days ago", "few days", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "week"] },
+    { id: "month", label: "This month", keys: ["this month", "weeks ago", "two weeks", "3 weeks", "last month", "month"] },
+    { id: "longer", label: "Longer ago", keys: ["longer", "months ago", "last year", "year", "long ago", "ages", "years"] },
+    { id: "skip", label: "Rather not say", keys: ["rather not", "not say", "dont want", "don't want", "private"] } ] },
+  how: { q: "What happened when you asked for help? Pick the closest.", short: "How did they treat you?", again: "Did they do anything else?", ui: { button: "Choose what happened", section: "What happened" }, moreOpts: [ { id: "yes", label: "Yes, more", keys: ["yes", "yebo", "ewe", "ja", "more", "also"] }, { id: "no", label: "No, that's all", keys: ["no", "cha", "hayi", "nee", "thats all", "that's all", "nothing", "that is all", "done"] } ], opts: [
+    { id: "refused", emoji: "🚫", label: "Refused to help or sent me away", title: "Refused or sent away", desc: "They would not help, or told me to leave", keys: ["refused", "refuse", "turned away", "turn away", "sent me away", "send me away", "sent away", "wouldn't help", "would not help", "didn't help", "did not help", "no help", "chased", "ignored", "ignore", "wouldnt help", "didnt help", "away"] },
+    { id: "wait", emoji: "⏳", label: "Made me wait very long or told me to come back", title: "Made me wait or return", desc: "A very long wait, or told to come back another day", keys: ["wait", "waited", "waiting", "come back", "hours", "long time", "queue", "whole day", "tomorrow", "next week"] },
+    { id: "blame", emoji: "💬", label: "Blamed me, laughed at me or didn't believe me", title: "Blamed or not believed", desc: "Blamed me, laughed at me or did not believe me", keys: ["blamed", "blame", "laughed", "laugh", "believe", "didn't believe", "my fault", "mocked", "rude", "shouted", "shout", "insulted", "judged"] },
+    { id: "money", emoji: "💸", label: "Asked for money or a favour", title: "Asked for money", desc: "Wanted money, a favour or something in return for helping", keys: ["money", "pay", "paid", "bribe", "favour", "favor", "cold drink", "something in return", "sex"] },
+    { id: "privacy", emoji: "🔓", label: "Weren't private or shared my information", title: "No privacy", desc: "Others could hear, or my information was shared", keys: ["private", "privacy", "shared", "everyone heard", "everyone could hear", "told others", "loud", "in front of", "public", "confidential"] },
+    { id: "other", emoji: "➕", label: "Something else", keys: ["something else", "else", "other"] } ] },
+  words: { q: "If you want, say more about how they treated you. Type it or send a voice note.\n\nYou don't need to tell us what happened to you.", short: "Anything to add?", opts: [ { id: "skip", label: "Skip this", keys: ["skip this", "skip", "nothing", "no"] } ] },
+  ack: "Thank you 💛 That should not have happened.",
+  attach: { q: "Do you have anything to attach? A photo of a paper, a reference number, a screenshot.\n\nOnly if it feels safe. Names and faces are blurred before it's stored 🔒\n\nTap 📎 to add it.", short: "Anything to attach? Tap 📎, or skip.", sms: "Photos don't work well by SMS. If you have a paper or screenshot, you can send it to GRIT on WhatsApp later.", got: n => `Got it 🔒 ${n === 1 ? "1 attachment" : n + " attachments"} saved with your report. Tap 📎 to add another, or continue.`, gotEarly: "Got it 🔒 I've kept that with your report.", opts: [ { id: "skip", label: "Skip this", keys: ["skip this", "skip", "nothing", "no"] } ], doneOpts: [ { id: "done", label: "That's all", keys: ["thats all", "that's all", "done", "continue", "next", "no"] } ] },
+  help: { q: "Did you get the help you needed in the end?", short: "Did you get help in the end?", opts: [
+    { id: "there", label: "Yes, there", keys: ["yes there", "there", "eventually", "yes"] },
+    { id: "elsewhere", label: "Yes, somewhere else", keys: ["somewhere else", "elsewhere", "another", "other place", "different"] },
+    { id: "no", label: "No, not yet", keys: ["no", "not yet", "nothing", "still", "never"] } ] },
+  summary: { intro: "Here's what I have:", q: "Send it like this?", labels: { place: "Place", area: "Area", when: "When", how: "What happened", help: "Got help", attach: "Attachments" }, opts: [ { id: "send", label: "Send", keys: ["send", "yes", "ok", "okay", "correct", "right", "fine", "go"] }, { id: "change", label: "Change something", keys: ["change", "no", "wrong", "fix", "edit", "not right"] } ] },
+  change: { q: "What should I change?", ui: { button: "Choose what to change", section: "Change" }, opts: [
+    { id: "place", label: "Place", keys: ["place", "where", "type"] },
+    { id: "district", label: "District", keys: ["district", "province", "town", "area"] },
+    { id: "when", label: "When", keys: ["when", "time", "date", "day"] },
+    { id: "how", label: "How they treated me", keys: ["how", "treated", "happened", "treatment"] },
+    { id: "help", label: "Got help", keys: ["help", "got help", "end"] } ] },
+  extracted: "I picked up this from what you wrote:",
+  extractedQ: "Is that right?",
+  extractedOpts: [ { id: "yes", label: "Yes, that's right", keys: ["yes", "right", "correct", "ok", "okay", "ja", "yebo", "ewe"] }, { id: "no", label: "Change", keys: ["no", "change", "wrong", "not right"] } ],
+  done: d => `Thank you 🙏 Your report has been added to the others from ${d || "your area"}. We won't message you again.`,
+  doneOpts: [ { id: "places", label: "Places near me", keys: ["places", "near", "help near", "shelter"] }, { id: "zuzi", label: "Talk to Zuzi", keys: ["zuzi", "talk", "chat"] }, { id: "bye", label: "I'm done", keys: ["done", "bye", "finish", "finished", "no", "thanks"] } ],
+  places: d => `Near ${d || "you"} (sample data):\n• Thuthuzela Care Centre, 24 hours, 021 000 0000\n• Saartjie Baartman Centre, shelter, 021 000 0001\n• Legal Aid SA office, weekdays, 0800 110 110`,
+  zuzi: "Zuzi here. I'm with you. What do you need right now?",
+  bye: "Take care 💛 You did something brave today.\n\nThis chat disappears in 24 hours. To delete it now: hold the chat, tap Delete 🔒",
+  stopped: "Stopped. Nothing was saved. Message Hi if you want to start again.",
+  skippedRequired: "We need this one so we know which kind of service to look at. If none fit, choose Somewhere else.",
+  cantSkip: "That one I can't skip, but you can type STOP to leave at any time.",
+  backMsg: "Okay, going back one step.",
+  helpMsg: "You can tap an option, say it, or type it in your own words. Skip skips a question, Back goes back one, Stop ends and saves nothing.",
+  fallback1: "Sorry, I didn't catch that.",
+  fallback2: "You can tap an option, type a number from the list, or type Skip.",
+  voiceSms: "Voice notes don't work in SMS, and that's okay. Just type a few words.",
+  voiceOk: "Thank you, I got your voice note.",
+  gotIt: label => `Got it: ${label}.`,
+  resumed: "Welcome back. Let's carry on where we stopped."
+};
+
+/* Sample geography: town → district → province. Labelled as sample data in the UI. */
+const PROVINCES = ["Western Cape", "Gauteng", "KwaZulu-Natal", "Eastern Cape", "Limpopo", "Mpumalanga", "Free State", "North West", "Northern Cape"];
+const DISTRICTS = {
+  "Western Cape": ["City of Cape Town", "Cape Winelands", "Garden Route", "West Coast", "Overberg"],
+  "Gauteng": ["Johannesburg", "Tshwane", "Ekurhuleni", "Sedibeng", "West Rand"],
+  "KwaZulu-Natal": ["eThekwini", "uMgungundlovu", "King Cetshwayo", "Zululand", "uThukela"],
+  "Eastern Cape": ["Buffalo City", "Nelson Mandela Bay", "OR Tambo", "Amathole", "Chris Hani"],
+  "Limpopo": ["Capricorn", "Vhembe", "Mopani", "Sekhukhune", "Waterberg"],
+  "Mpumalanga": ["Ehlanzeni", "Nkangala", "Gert Sibande"],
+  "Free State": ["Mangaung", "Lejweleputswa", "Thabo Mofutsanyana"],
+  "North West": ["Bojanala", "Ngaka Modiri Molema", "Dr Kenneth Kaunda"],
+  "Northern Cape": ["Frances Baard", "John Taolo Gaetsewe", "ZF Mgcawu"] };
+const TOWNS = { khayelitsha: "City of Cape Town", "mitchells plain": "City of Cape Town", gugulethu: "City of Cape Town", nyanga: "City of Cape Town", "cape town": "City of Cape Town", langa: "City of Cape Town", philippi: "City of Cape Town", delft: "City of Cape Town", paarl: "Cape Winelands", stellenbosch: "Cape Winelands", george: "Garden Route", soweto: "Johannesburg", alexandra: "Johannesburg", diepsloot: "Johannesburg", johannesburg: "Johannesburg", joburg: "Johannesburg", tembisa: "Ekurhuleni", katlehong: "Ekurhuleni", mamelodi: "Tshwane", soshanguve: "Tshwane", pretoria: "Tshwane", umlazi: "eThekwini", kwamashu: "eThekwini", durban: "eThekwini", inanda: "eThekwini", pietermaritzburg: "uMgungundlovu", mdantsane: "Buffalo City", "east london": "Buffalo City", gqeberha: "Nelson Mandela Bay", "port elizabeth": "Nelson Mandela Bay", mthatha: "OR Tambo", polokwane: "Capricorn", seshego: "Capricorn", thohoyandou: "Vhembe", mbombela: "Ehlanzeni", nelspruit: "Ehlanzeni", bloemfontein: "Mangaung", rustenburg: "Bojanala", mahikeng: "Ngaka Modiri Molema", kimberley: "Frances Baard" };
+const districtProvince = d => Object.keys(DISTRICTS).find(p => DISTRICTS[p].includes(d));
+
+/* =========================================================
+   UNDERSTANDING · stand-in for Zuzi's model. Swap this out.
+   ========================================================= */
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim();
+function lev(a, b) { if (a === b) return 0; const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let prev = [...Array(n + 1).keys()]; for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return prev[n]; }
+const tol = w => w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0;
+function hasPhrase(text, phrase) {
+  const t = norm(text), p = norm(phrase);
+  if (t === p || (" " + t + " ").includes(" " + p + " ")) return true;
+  const pw = p.split(" "), tw = t.split(" ");
+  if (pw.length === 1) return tw.some(w => lev(w, p) <= tol(p));
+  for (let i = 0; i + pw.length <= tw.length; i++) if (pw.every((w, k) => lev(tw[i + k], w) <= tol(w))) return true;
+  return false;
+}
+function matchOption(text, opts) {
+  const t = norm(text);
+  if (/^\d+$/.test(t)) { const i = +t - 1; return opts[i] ? opts[i] : null; }
+  const exact = opts.find(o => norm(o.label) === t); if (exact) return exact;
+  let best = null, bestLen = 0;
+  for (const o of opts) for (const k of [...o.keys, o.label]) if (hasPhrase(t, k) && k.length > bestLen) { best = o; bestLen = k.length; }
+  return best;
+}
+const COMMANDS = [
+  { id: "stop", keys: ["stop", "exit", "quit", "cancel", "leave", "end chat", "yima", "stoppen"] },
+  { id: "skip", keys: ["skip", "skip this", "pass", "next", "no comment"] },
+  { id: "back", keys: ["back", "undo", "previous", "go back", "oops", "mistake"] },
+  { id: "help", keys: ["help me", "how does this work", "what do i do", "options", "menu"] },
+  { id: "restart", keys: ["restart", "start over", "start again", "reset", "hi", "hello", "hey", "molo", "sawubona", "dumela", "hallo"] } ];
+function matchCommand(text) {
+  const t = norm(text); if (t.split(" ").length > 4) return null;
+  for (const c of COMMANDS) for (const k of c.keys) if (t === k || (k.length >= 4 && lev(t, k) <= 1)) return c.id;
+  return null;
+}
+function extract(text) {
+  const out = {}; const t = norm(text);
+  if (t.split(" ").length < 2) return out;
+  const place = matchOption(t, copy.place.opts.filter(o => o.id !== "other")); if (place) out.placeType = place.id;
+  for (const town in TOWNS) if (hasPhrase(t, town)) { out.district = TOWNS[town]; break; }
+  if (!out.district) for (const p in DISTRICTS) for (const d of DISTRICTS[p]) if (hasPhrase(t, d)) { out.district = d; break; }
+  const when = matchOption(t, copy.when.opts.filter(o => o.id !== "skip")); if (when) out.when = when.id;
+  const hows = copy.how.opts.filter(o => o.id !== "other" && [...o.keys].some(k => hasPhrase(t, k))); if (hows.length) out.how = hows.map(h => h.id);
+  return out;
+}
+
+/* =========================================================
+   STATE + ENGINE
+   ========================================================= */
+const FIELDS = ["placeType", "district", "when", "how", "words", "gotHelp"];
+let data, stage, pending, tries, history, lastBot, mode = "wa", fast = false, ended, listenMode = false, voiceReply = false, awaitingHeard = null, howDone, askingMore, townAsked, chosenProvince, awaitingExtractConfirm;
+const label = (opts, id) => (opts.find(o => o.id === id) || {}).label || id;
+
+function fresh() {
+  data = { lang: null, placeType: null, district: null, when: null, how: [], words: null, attachments: [], gotHelp: null };
+  stage = "lang"; pending = null; tries = {}; history = []; lastBot = ""; ended = false; listenMode = false; awaitingHeard = null; howDone = false; askingMore = false; townAsked = false; chosenProvince = null; awaitingExtractConfirm = null;
+}
+
+/* UI helpers */
+const chat = document.getElementById("chat"), input = document.getElementById("input"), screen = document.getElementById("screen");
+const now = () => { const d = new Date(); return d.getHours().toString().padStart(2, "0") + ":" + d.getMinutes().toString().padStart(2, "0"); };
+function scroll() { chat.scrollTo({ top: chat.scrollHeight, behavior: fast ? "auto" : "smooth" }); }
+function tailFor(dir) { const prev = chat.lastElementChild; const prevDir = prev && (prev.classList.contains("b") ? (prev.classList.contains("out") ? "out" : "in") : prev.classList.contains("grp") ? "in" : null); return prevDir === dir ? "" : " tail"; }
+function userBubble(text, voice) {
+  chat.querySelectorAll(".grp").forEach(g => g.classList.add("used")); // earlier buttons retire once she replies
+  const b = document.createElement("div"); b.className = "b out" + tailFor("out");
+  if (voice) { const secs = voice === "spoken" ? Math.max(2, Math.round(text.split(/\s+/).length / 2.6)) : 7; b.innerHTML = `<div class="voice"><span class="play">▶</span><span class="wave"><i></i></span><span class="dur">0:${String(secs).padStart(2, "0")}</span></div>`; wireVoice(b, voice === "spoken" ? text : "Voice note. In the real app you would hear her words here.", 1.15); } else b.textContent = text;
+  b.insertAdjacentHTML("beforeend", `<span class="meta">${now()} <span class="tick">✓✓</span></span>`); chat.appendChild(b); scroll();
+}
+function botVoice(text) { const secs = Math.max(3, Math.round(text.split(/\s+/).length / 2.6)); const b = document.createElement("div"); b.className = "b in vn" + tailFor("in"); b.innerHTML = `<div class="voice"><span class="play">▶</span><span class="wave"><i></i></span><span class="dur">0:${String(secs).padStart(2, "0")}</span></div><span class="meta">${now()}</span>`; wireVoice(b, text, 1); chat.appendChild(b); scroll(); }
+/* Real audio: the browser's own text-to-speech reads the note when ▶ is tapped. No downloads, works offline in Chrome. */
+let speaking = null;
+function pickVoice() { const vs = speechSynthesis.getVoices(); return vs.find(v => /en-ZA|South Africa/i.test(v.lang + v.name)) || vs.find(v => /en-GB/i.test(v.lang) && /female|Kate|Serena|Google UK English Female/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || vs[0]; }
+function wireVoice(bubble, text, pitch) {
+  const play = bubble.querySelector(".play"), wave = bubble.querySelector(".wave"), fill = bubble.querySelector(".wave i");
+  const stop = () => { bubble.classList.remove("playing"); play.textContent = "▶"; if (fill) fill.style.width = "0%"; if (speaking === bubble) speaking = null; };
+  play.onclick = () => {
+    if (!("speechSynthesis" in window)) return sysNote("This browser can't speak. Try Chrome.");
+    if (bubble.classList.contains("playing")) { speechSynthesis.cancel(); return stop(); }
+    speechSynthesis.cancel(); if (speaking) speaking._stop();
+    const u = new SpeechSynthesisUtterance(text.replace(/[•📎🔒💛🙏]/g, "")); const v = pickVoice(); if (v) u.voice = v; u.lang = (v && v.lang) || "en-ZA"; u.rate = 0.95; u.pitch = pitch;
+    u.onboundary = e => { if (fill && e.charIndex != null) fill.style.width = Math.min(100, Math.round(e.charIndex / text.length * 100)) + "%"; };
+    u.onend = stop; u.onerror = stop;
+    bubble.classList.add("playing"); play.textContent = "⏸"; speaking = bubble; bubble._stop = stop; speechSynthesis.speak(u);
+  };
+  bubble._stop = stop;
+}
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+function attachBubble(kind) {
+  chat.querySelectorAll(".grp").forEach(g => g.classList.add("used"));
+  const b = document.createElement("div"); b.className = "b out img" + tailFor("out");
+  b.innerHTML = `<div class="pic ${kind}"><span>${kind === "camera" ? "📷" : "📄"}</span></div><span class="meta">${now()} <span class="tick">✓✓</span></span>`; chat.appendChild(b); scroll();
+}
+function attach(kind) {
+  if (ended) return;
+  if (mode === "sms") { attachBubble(kind); return bot(copy.attach.sms); }
+  attachBubble(kind); data.attachments.push(kind); history.push({ field: "attachments", pushed: kind }); renderKept();
+  if (stage === "attach") return bot(copy.attach.got(data.attachments.length), copy.attach.doneOpts);
+  bot(copy.attach.gotEarly); return ask(1);
+}
+function sysNote(text) { const s = document.createElement("div"); s.className = "sys"; s.textContent = text; chat.appendChild(s); scroll(); }
+function splitSms(text, optsBlock) {
+  const full = optsBlock ? text + "\n" + optsBlock : text;
+  if (full.length <= 160) return [full];
+  const units = []; for (const line of text.split("\n")) { if (line.length <= 160) units.push(line); else units.push(...line.split(/(?<=[.!?])\s+/)); }
+  if (optsBlock) { const glued = units[units.length - 1] + "\n" + optsBlock; if (glued.length <= 160) units[units.length - 1] = glued; else units.push(optsBlock); }
+  const parts = []; let cur = "";
+  for (const u of units) { const cand = cur ? cur + "\n" + u : u; if (cand.length > 160 && cur) { parts.push(cur); cur = u; } else cur = cand; }
+  if (cur) parts.push(cur); return parts.map(x => x.trim()).filter(Boolean);
+}
+const queue = []; let busy = false, gen = 0;
+function bot(text, opts, ui) {
+  queue.push({ text, opts, ui: ui || (opts && opts.ui) }); if (!busy) drain();
+}
+async function drain() {
+  busy = true;
+  while (queue.length) {
+    const { text, opts, ui } = queue.shift(); const g = gen;
+    const optsBlock = opts ? opts.map((o, i) => o.type ? `${o.label}: ${o.href}` : `${i + 1} ${o.label}`).join("\n") : "";
+    const chunks = mode === "sms" ? splitSms(text, optsBlock) : [text];
+    for (const c of chunks) {
+      if (!fast) { const st = document.getElementById("hdrSt"); if (mode === "wa") st.textContent = "typing…"; await wait(Math.min(1400, 350 + c.length * 6)); if (mode === "wa") st.textContent = "online"; if (g !== gen) break; }
+      if (g !== gen) break;
+      if (listenMode && mode === "wa") botVoice(c);
+      const b = document.createElement("div"); b.className = "b in" + tailFor("in"); b.textContent = c; b.insertAdjacentHTML("beforeend", `<span class="meta">${now()}</span>`);
+      const isLast = c === chunks[chunks.length - 1];
+      if (opts && mode === "wa" && isLast) { const grp = document.createElement("div"); grp.className = "grp chips"; grp.appendChild(b); if (opts.some(o => o.type)) grp.classList.add("cta"); attachButtons(grp, opts, text, ui || {}); chat.appendChild(grp); }
+      else chat.appendChild(b);
+      scroll();
+    }
+    lastBot = text; log.push(text);
+  }
+  busy = false; renderKept();
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ICON_REPLY = '<svg viewBox="0 0 24 24"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></svg>';
+const ICON_LINK = '<svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2zM14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3z"/></svg>';
+const ICON_CALL = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const ICON_LIST = '<svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3zm0 4h2v-2H3zm0-8h2V7H3zm4 4h14v-2H7zm0 4h14v-2H7zM7 7v2h14V7z"/></svg>';
+/* WhatsApp rules: up to 3 reply buttons under a message; more than 3 = a list message with a bottom sheet. */
+function attachButtons(grp, opts, question, ui) {
+  const pick = label => { grp.classList.add("used"); send(label); };
+  if (opts.length <= 3) { opts.forEach(o => { const btn = document.createElement("button"); btn.className = "wbtn";
+      if (o.type === "url") { btn.innerHTML = ICON_LINK + `<span>${o.label}</span>`; btn.onclick = () => window.open(o.href, "_blank"); }
+      else if (o.type === "call") { btn.innerHTML = ICON_CALL + `<span>${o.label}</span>`; btn.onclick = () => sysNote(`Calling ${o.href}…`); }
+      else { btn.innerHTML = ICON_REPLY + `<span>${o.label}</span>`; btn.onclick = () => pick(o.label); }
+      grp.appendChild(btn); }); return; }
+  const btn = document.createElement("button"); btn.className = "wbtn"; btn.innerHTML = ICON_LIST + `<span>${ui.button || "Choose an option"}</span>`; btn.onclick = () => openSheet(opts, question, pick, ui); grp.appendChild(btn);
+}
+function openSheet(opts, question, pick, ui) {
+  const wrap = document.createElement("div"); wrap.className = "sheetwrap"; let chosen = null;
+  const title = ui.button || "Choose an option";
+  wrap.innerHTML = `<div class="sheet"><div class="grab"></div><h3><span style="font-size:15px;font-weight:500;color:#111B21;cursor:default">${title}</span><span class="x">×</span></h3><div class="sec">${ui.section || "Options"}</div><ul></ul><div class="sendrow"><button class="sendbtn" disabled>Send</button></div></div>`;
+  const ul = wrap.querySelector("ul"), sendBtn = wrap.querySelector(".sendbtn");
+  opts.forEach(o => { const li = document.createElement("li"); li.innerHTML = `<span class="row"><span class="t1">${o.emoji ? o.emoji + " " : ""}${o.title || o.label}</span>${o.desc ? `<span class="t2">${o.desc}</span>` : ""}</span><i></i>`; li.onclick = () => { [...ul.children].forEach(x => x.classList.remove("on")); li.classList.add("on"); chosen = o.title || o.label; sendBtn.disabled = false; }; ul.appendChild(li); });
+  const close = () => wrap.remove();
+  wrap.querySelector(".x").onclick = close; wrap.onclick = e => { if (e.target === wrap) close(); };
+  sendBtn.onclick = () => { close(); pick(chosen); };
+  screen.appendChild(wrap);
+}
+const log = [];
+
+/* Ask the current stage's question. Skips anything already filled. */
+function ask(variant) {
+  if (ended) return;
+  const v = variant || 0; // 0 = full, 1 = short rephrase, 2 = hint
+  switch (stage) {
+    case "lang": return bot(v ? copy.lang.short : copy.lang.q, copy.lang.opts, copy.lang.ui);
+    case "listen": if (mode === "sms") return advance(); return bot(copy.listen.q, copy.listen.opts);
+    case "intro": if (!v) { bot(copy.why); bot(copy.promises, copy.startOpts); } else bot("Tap Start when you're ready.", copy.startOpts); return;
+    case "faq": return bot(v ? copy.faqFallback : copy.faq, copy.startOpts);
+    case "safe": return bot(v ? copy.safe.short : copy.safe.q, copy.safe.opts);
+    case "place": if (data.placeType) return advance(); return bot(v === 2 ? copy.place.required : v ? copy.place.short : copy.place.q, copy.place.opts, copy.place.ui);
+    case "district": {
+      if (data.district) return advance();
+      if (!townAsked) return bot(v ? copy.town.short : copy.town.q);
+      if (!chosenProvince) return bot(v ? copy.province.short : copy.province.q, provinceOpts(), copy.province.ui);
+      return bot(v ? copy.district.short : copy.district.q(chosenProvince), districtOpts(), copy.district.ui);
+    }
+    case "when": if (data.when) return advance(); return bot(v ? copy.when.short : copy.when.q, copy.when.opts, copy.when.ui);
+    case "how": if ((data.how.length || howDone) && !askingMore) return advance(); return bot(v ? copy.how.short : copy.how.q, [...copy.how.opts.filter(o => !data.how.includes(o.id)), copy.skipRow], copy.how.ui);
+    case "gate": return bot(copy.gate.q, copy.gate.opts);
+    case "more": if (!data.how.length) { askingMore = true; stage = "how"; return ask(); } return bot(copy.how.again, copy.how.moreOpts);
+    case "words": if (data.words !== null) return advance(); return bot(v ? copy.words.short : copy.words.q, copy.words.opts);
+    case "attach": if (mode === "sms") return bot(copy.attach.sms, copy.attach.opts); return bot(v ? copy.attach.short : copy.attach.q, data.attachments.length ? copy.attach.doneOpts : copy.attach.opts);
+    case "help": if (data.gotHelp) return advance(); return bot(v ? copy.help.short : copy.help.q, copy.help.opts);
+    case "summary": { const L = copy.summary.labels; const lines = [`${L.place}: ${label(copy.place.opts, data.placeType)}`, `${L.area}: ${data.district || "not given"}`, `${L.when}: ${data.when && data.when !== "skip" ? label(copy.when.opts, data.when) : "not given"}`, `${L.how}: ${data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") : "not given"}`, `${L.help}: ${data.gotHelp && data.gotHelp !== "unknown" ? label(copy.help.opts, data.gotHelp) : "not given"}`]; if (data.attachments.length) lines.push(`${L.attach}: ${data.attachments.length}`); return bot(`${copy.summary.intro}\n${lines.join("\n")}\n\n${copy.summary.q}`, copy.summary.opts); }
+    case "change": return bot(copy.change.q, copy.change.opts, copy.change.ui);
+    case "done": return bot(copy.done(data.district), copy.doneOpts);
+  }
+}
+const ORDER = ["lang", "listen", "intro", "safe", "place", "district", "how", "gate", "when", "more", "words", "attach", "help", "summary", "done"];
+const provinceOpts = () => PROVINCES.map(p => ({ id: p, label: p, keys: [p.toLowerCase(), p.toLowerCase() === "kwazulu-natal" ? "kzn" : p.toLowerCase()] }));
+const districtOpts = () => [...DISTRICTS[chosenProvince].map(d => ({ id: d, label: d, keys: [d.toLowerCase()] })), { id: "__unsure", label: copy.district.notListed, keys: ["not sure", "unsure", "not listed", "dont know", "don't know"] }];
+function advance() { const i = ORDER.indexOf(stage); stage = ORDER[Math.min(i + 1, ORDER.length - 1)]; tries = {}; ask(); }
+function finish(text) { bot(text); ended = true; renderKept(); }
+
+/* Main entry for anything the person sends */
+function send(raw, voice, silent) {
+  const text = voice === true ? "[voice note]" : raw.trim(); if (!text) return;
+  if (!silent) userBubble(text, voice);
+  if (voice === "spoken") { // a voice note that the speech-to-text stand-in understood as `text`
+    if (mode === "sms") return bot(copy.voiceSms);
+    if (stage === "words") { setField("words", text); bot(copy.voiceOk); bot(copy.ack); return advance(); }
+    awaitingHeard = text; return bot(copy.heard(text), copy.heardOpts);
+  }
+  if (awaitingHeard) { const said = awaitingHeard; awaitingHeard = null; const o = matchOption(text, copy.heardOpts); if (o && o.id === "yes") return send(said, false, true); if (o && o.id === "no") { bot(copy.heardNo); return ask(1); } }
+  if (ended) { if (matchCommand(text) === "restart" || stage === "done") { if (stage === "done") return handleDone(text); reset(false); return; } return; }
+  const cmd = matchCommand(text);
+  if (cmd === "stop") { fresh(); return finish(copy.stopped); }
+  if (cmd === "help") return bot(copy.helpMsg);
+  if (cmd === "restart" && stage !== "lang") { bot(copy.resumed); return ask(1); }
+  if (cmd === "back") return back();
+  if (voice === true) { if (mode === "sms") return bot(copy.voiceSms); if (stage === "words") { setField("words", "[voice note]"); bot(copy.voiceOk); bot(copy.ack); return advance(); } return bot(copy.heardNothing); }
+  if (awaitingExtractConfirm) return confirmExtract(text);
+  if (cmd === "skip") return skip();
+
+  switch (stage) {
+    case "lang": { const o = matchOption(text, copy.lang.opts); if (!o) return fallback(); data.lang = o.id; if (o.id !== "en") sysNote(copy.langNote(o.label)); stage = "listen"; return ask(); }
+    case "listen": { const o = matchOption(text, copy.listen.opts); if (!o) return fallback(); listenMode = o.id === "listen"; if (listenMode) bot(copy.listenOn); stage = "intro"; return ask(); }
+    case "intro": case "faq": { const o = matchOption(text, copy.startOpts); if (o && o.id === "start") { stage = "safe"; return ask(); } if (o && o.id === "question") { stage = "faq"; return ask(); } if (stage === "faq") { const hit = copy.faqAnswers.find(f => f.keys.some(k => hasPhrase(text, k))); return bot(hit ? hit.a : copy.faqFallback, copy.startOpts); } return fallback(); }
+    case "safe": { const o = matchOption(text, copy.safe.opts); if (!o) return tryExtractThen(text, fallback); if (o.id === "no") { fresh(); bot(copy.notNow, copy.notNowOpts); ended = true; renderKept(); return; } bot(copy.letsGo); stage = "place"; return ask(); }
+    case "place": { const o = matchOption(text, copy.place.opts); const ex = extract(text); if (Object.keys(ex).length > 1 || (Object.keys(ex).length === 1 && !ex.placeType)) return offerExtract(ex); if (!o) return fallback(); setField("placeType", o.id); return advance(); }
+    case "district": {
+      const t = norm(text); const town = Object.keys(TOWNS).find(k => hasPhrase(t, k)); if (town) { setField("district", TOWNS[town]); bot(copy.gotDistrict(TOWNS[town])); return advance(); }
+      const anyD = Object.values(DISTRICTS).flat().find(d => hasPhrase(t, d)); if (anyD) { setField("district", anyD); return advance(); }
+      if (!townAsked) { townAsked = true; const ex = extract(text); if (Object.keys(ex).length) return offerExtract(ex); bot(copy.town.notFound); return ask(); }
+      if (!chosenProvince) { const o = matchOption(text, provinceOpts()); if (!o) return tryExtractThen(text, fallback); chosenProvince = o.id; return ask(); }
+      const o = matchOption(text, districtOpts()); if (!o) return tryExtractThen(text, fallback); if (o.id === "__unsure") { setField("district", chosenProvince + " (district unknown)"); return advance(); } setField("district", o.id); return advance();
+    }
+    case "when": { const o = matchOption(text, copy.when.opts); if (!o) return tryExtractThen(text, fallback); setField("when", o.id === "skip" ? "skip" : o.id); return advance(); }
+    case "how": { const opts = [...copy.how.opts.filter(o => !data.how.includes(o.id)), copy.skipRow]; const o = matchOption(text, opts); if (o && o.id === "__skip") return skip(); const ex = extract(text); if (!o && ex.how) { ex.how.filter(h => !data.how.includes(h)).forEach(h => pushHow(h)); if (Object.keys(ex).length > 1) return offerExtract(ex); } else if (!o) return fallback(); else pushHow(o.id); howDone = true; askingMore = false; return advance(); }
+    case "gate": { const o = matchOption(text, copy.gate.opts); if (!o) return fallback(); if (o.id === "send") { stage = "summary"; tries = {}; return ask(); } return advance(); }
+    case "more": { const o = matchOption(text, copy.how.moreOpts); if (!o) { const ex = extract(text); if (ex.how && ex.how.some(h => !data.how.includes(h))) { ex.how.forEach(h => pushHow(h)); return advance(); } return fallback(); } if (o.id === "yes") { askingMore = true; stage = "how"; return ask(); } return advance(); }
+    case "words": { if (matchOption(text, copy.words.opts)) return skip(); setField("words", text); bot(copy.ack); return advance(); }
+    case "attach": { if (matchOption(text, copy.attach.opts) || matchOption(text, copy.attach.doneOpts)) return advance(); return fallback(); }
+    case "help": { const o = matchOption(text, copy.help.opts); if (!o) return fallback(); setField("gotHelp", o.id); return advance(); }
+    case "summary": { const o = matchOption(text, copy.summary.opts); if (!o) { const c = matchOption(text, copy.change.opts); if (c) return doChange(c.id); return fallback(); } if (o.id === "send") { stage = "done"; return ask(); } stage = "change"; return ask(); }
+    case "change": { const c = matchOption(text, copy.change.opts); if (!c) return fallback(); return doChange(c.id); }
+    case "done": return handleDone(text);
+  }
+}
+function handleDone(text) { const o = matchOption(text, copy.doneOpts); if (!o) return bot(copy.bye), ended = true; if (o.id === "places") return bot(copy.places(data.district), copy.doneOpts.filter(x => x.id !== "places")); if (o.id === "zuzi") { ended = true; return bot(copy.zuzi); } ended = true; return bot(copy.bye); }
+function pushHow(id) { if (!data.how.includes(id)) { data.how.push(id); history.push({ field: "how", pushed: id }); } }
+function setField(f, v) { history.push({ field: f, prev: data[f] }); data[f] = v; renderKept(); }
+function doChange(id) {
+  const map = { place: "placeType", district: "district", when: "when", how: "how", help: "gotHelp" };
+  const f = map[id]; if (f === "how") { data.how = []; howDone = false; askingMore = false; } else data[f] = null; if (f === "district") { chosenProvince = null; townAsked = false; }
+  stage = id === "place" ? "place" : id === "help" ? "help" : id; tries = {}; returnToSummary = true; ask();
+}
+let returnToSummary = false;
+const _advance = advance;
+advance = function () { if (returnToSummary && ["place", "district", "when", "how", "gate", "more", "help"].includes(stage)) { returnToSummary = false; stage = "summary"; tries = {}; return ask(); } _advance(); };
+
+function skip() {
+  if (stage === "place") { tries.skip = (tries.skip || 0) + 1; if (tries.skip === 1) return bot(copy.skippedRequired, copy.place.opts, copy.place.ui); setField("placeType", "other"); return advance(); }
+  if (["lang", "intro", "faq", "safe", "summary", "change", "done"].includes(stage)) return bot(copy.cantSkip);
+  if (stage === "gate") { stage = "summary"; tries = {}; return ask(); }
+  if (stage === "district") { data.district = null; return advance(); }
+  if (stage === "when") { setField("when", "skip"); return advance(); }
+  if (stage === "how" || stage === "more") { howDone = true; askingMore = false; stage = stage === "more" ? "more" : "how"; return advance(); }
+  if (stage === "words") { setField("words", ""); return advance(); }
+  if (stage === "attach") return advance();
+  if (stage === "help") { setField("gotHelp", null); data.gotHelp = "unknown"; return advance(); }
+}
+function back() {
+  const h = history.pop(); if (!h) { bot(copy.backMsg); stage = ORDER[Math.max(0, ORDER.indexOf(stage) - 1)]; if (stage === "intro") stage = "lang"; return ask(1); }
+  if (h.pushed && h.field === "attachments") data.attachments.pop(); else if (h.pushed) data.how = data.how.filter(x => x !== h.pushed); else data[h.field] = h.prev;
+  const stageOf = { placeType: "place", district: "district", when: "when", how: "how", words: "words", attachments: "attach", gotHelp: "help" }; stage = stageOf[h.field]; if (stage === "how") { howDone = false; askingMore = false; } if (stage === "district") { chosenProvince = null; townAsked = false; }
+  tries = {}; bot(copy.backMsg); renderKept(); ask(1);
+}
+function fallback() {
+  tries.f = (tries.f || 0) + 1;
+  if (tries.f === 1) { bot(copy.fallback1); return ask(1); }
+  if (tries.f === 2) { bot(copy.fallback2); return ask(stage === "place" ? 2 : 1); }
+  if (stage === "place") { bot("Let's mark it as Somewhere else for now. You can change it at the end."); setField("placeType", "other"); return advance(); }
+  bot("Let's skip this one for now. You can change it at the end."); return skip();
+}
+function tryExtractThen(text, otherwise) { const ex = extract(text); if (Object.keys(ex).length) return offerExtract(ex); return otherwise(); }
+function offerExtract(ex) {
+  awaitingExtractConfirm = ex;
+  const lines = [];
+  if (ex.placeType) lines.push(`• ${label(copy.place.opts, ex.placeType)}`);
+  if (ex.district) lines.push(`• ${ex.district}`);
+  if (ex.when) lines.push(`• ${label(copy.when.opts, ex.when)}`);
+  if (ex.how) lines.push(`• ${ex.how.map(h => label(copy.how.opts, h)).join("; ")}`);
+  bot(`${copy.extracted}\n${lines.join("\n")}\n\n${copy.extractedQ}`, copy.extractedOpts);
+}
+function confirmExtract(text) {
+  const ex = awaitingExtractConfirm; awaitingExtractConfirm = null;
+  const o = matchOption(text, copy.extractedOpts);
+  if (o && o.id === "yes") { if (ex.placeType && !data.placeType) setField("placeType", ex.placeType); if (ex.district && !data.district) setField("district", ex.district); if (ex.when && !data.when) setField("when", ex.when); if (ex.how) { ex.how.forEach(pushHow); howDone = true; } if (["safe", "intro", "lang"].includes(stage)) stage = "place"; tries = {}; return ask(); }
+  if (o && o.id === "no") { bot("No problem, let's go one question at a time."); tries = {}; return ask(1); }
+  // they answered something else: treat as a new message
+  return send(text);
+}
+
+/* Side panel */
+function renderKept() {
+  const el = document.getElementById("kept"); const rows = [
+    ["Type of place", data.placeType ? label(copy.place.opts, data.placeType) : ""],
+    ["District", data.district || ""],
+    ["When", data.when ? label(copy.when.opts, data.when) : ""],
+    ["Treatment", data.how.length ? data.how.map(h => label(copy.how.opts, h)).join("; ") : ""],
+    ["Own words", data.words === "" ? "skipped" : data.words || ""],
+    ["Attachments", data.attachments.length ? `${data.attachments.length} (names and faces blurred)` : ""],
+    ["Got help", data.gotHelp ? label(copy.help.opts, data.gotHelp) : ""] ];
+  el.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd class="${v ? "hot" : "empty"}">${v || "—"}</dd>`).join("");
+}
+const TRY = [
+  ["Whole story in one go", "the police in khayelitsha sent me away last week"],
+  ["Typo", "clinc"],
+  ["Own words instead of number", "they made me wait the whole day"],
+  ["Town instead of province", "soweto"],
+  ["Changed my mind", "back"],
+  ["Nonsense twice", "asdf"],
+  ["Leave", "stop"],
+  ["Voice reply", "tick “She replies by voice” above, then type what she said"] ];
+document.getElementById("try").innerHTML = TRY.map(([t, v]) => `<button data-v="${v.replace(/"/g, "&quot;")}"><b>${t}</b>${v}</button>`).join("");
+document.getElementById("try").onclick = e => { const b = e.target.closest("button"); if (!b) return; input.value = b.dataset.v; input.focus(); };
+
+/* Controls */
+function setMode(m) { mode = m; screen.className = "screen " + m; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("on", b.dataset.mode === m)); document.getElementById("hdrName").textContent = m === "wa" ? "GRIT" : "GRIT · 27 72 737 8819"; document.getElementById("hdrSt").textContent = m === "wa" ? "online" : "SMS"; document.querySelector(".avatar").className = "avatar" + (m === "wa" ? " g" : ""); input.placeholder = m === "wa" ? "Message" : "Text message"; reset(true); }
+document.getElementById("modeSeg").onclick = e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.mode); };
+document.getElementById("fast").onchange = e => fast = e.target.checked;
+document.getElementById("voiceReply").onchange = e => voiceReply = e.target.checked;
+document.getElementById("reset").onclick = () => reset(true);
+document.getElementById("clock").textContent = now();
+function reset(clear) { fresh(); gen++; queue.length = 0; log.length = 0; if (clear) { chat.innerHTML = ""; const d = document.createElement("div"); d.className = "day"; d.textContent = "Today"; chat.appendChild(d); if (mode === "wa") { sysNote("🔒 Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them."); sysNote("This business uses a secure service from Meta to manage this chat."); sysNote("⏱ GRIT turned on disappearing messages. New messages will disappear from this chat 24 hours after they're sent."); } } renderKept(); userBubble("Hi"); ask(); }
+function submit() { const v = input.value; input.value = ""; if (!v.trim()) return send("", true); if (voiceReply && mode === "wa") return send(v, "spoken"); send(v); }
+document.getElementById("send").onclick = submit;
+document.getElementById("clip").onclick = () => attach("doc"); document.getElementById("cam").onclick = () => attach("camera");
+document.getElementById("clip").style.cursor = document.getElementById("cam").style.cursor = "pointer";
+input.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+const ICON_MIC = '<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>';
+const ICON_SEND = '<svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>';
+function sendIcon() { document.getElementById("send").innerHTML = input.value.trim() ? ICON_SEND : ICON_MIC; }
+input.addEventListener("input", sendIcon); sendIcon();
+
+/* test hooks */
+window.proto = { attach, setVoice: v => { voiceReply = v; document.getElementById("voiceReply").checked = v; }, sendSpoken: t => send(t, "spoken"), get listen() { return listenMode; }, get data() { return data; }, get stage() { return stage; }, get log() { return log; }, get ended() { return ended; }, send, reset, setMode, setFast: v => { fast = v; document.getElementById("fast").checked = v; }, get busy() { return busy || queue.length > 0; } };
+
+setMode("wa");
+if (new URLSearchParams(location.search).has("embed")) { document.body.classList.add("embed"); fast = true; document.getElementById("fast").checked = true; }
+</script>
+</body>
+</html>

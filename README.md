@@ -1,0 +1,9 @@
+# GRIT · Report a barrier · pitch
+
+Landing page for the pitch to GRIT (Gender Rights in Tech): a WhatsApp and SMS way for survivors to report services that turned them away.
+
+- Open locally: `bun server.ts` then http://localhost:3002
+- Live: https://shreyaproductdesign.github.io/grit-pitch/
+- `demo/` is the clickable prototype (WhatsApp + SMS skins). `demo/?embed` shows only the phone.
+- Plain HTML, CSS and JS. No build step. Design brief in `.impeccable.md`.
+- Dashboard and USSD screens are illustrative, with sample data.
