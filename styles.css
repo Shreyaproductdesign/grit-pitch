@@ -106,25 +106,20 @@ h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); l
 .avatar.lt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lede { margin-top: var(--s-12); font-size: var(--text-lg); line-height: 1.45; max-width: 34ch; color: var(--ink-2); font-weight: 400; }
 
-/* women column: six silhouettes, one palette, arrive from the right, then breathe */
-.column { display: flex; gap: var(--s-3); flex-wrap: nowrap; margin-top: var(--s-12); }
+/* women row: six silhouettes above the quote, in place of a label */
+.column { display: flex; gap: var(--s-2); flex-wrap: nowrap; margin-bottom: var(--s-8); }
 .column .w { width: 46px; height: 46px; flex: none; border-radius: 50%; overflow: hidden; display: block; border: 1px solid var(--rule);
-  opacity: 0; animation: arrive-side 700ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 70ms + 420ms); }
+  opacity: 0; animation: arrive-side 600ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
 .column svg { width: 100%; height: 100%; fill: var(--accent); display: block; }
 .column .w:nth-child(3n+1) { background: rgba(168, 196, 255, 0.16); }
 .column .w:nth-child(3n+2) { background: rgba(91, 139, 255, 0.34); }
 .column .w:nth-child(3n)   { background: rgba(11, 45, 143, 0.70); }
 .column .w6 .cut { fill: #122B6B; }
-@keyframes arrive-side { from { opacity: 0; transform: translateX(16px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes arrive-side { from { opacity: 0; transform: translateY(10px) scale(0.94); } to { opacity: 1; transform: none; } }
 @media (min-width: 900px) {
-  .hero { position: relative; padding-right: 200px; }
-  .column { position: absolute; right: 0; top: 50%; transform: translateY(-50%); flex-direction: column; flex-wrap: nowrap; margin: 0; gap: var(--s-4); }
-  .column .w { width: 72px; height: 72px; }
-  .column .w:nth-child(even) { margin-left: 24px; }
-  /* after arriving, a slow breathe. Each one on its own phase so the column never moves as a block. */
-  .column .w { animation: arrive-side 700ms var(--ease-out) forwards, breathe 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 70ms + 420ms), calc(var(--i, 0) * -1.15s + 1.2s); }
+  .column .w { width: 64px; height: 64px; }
+  .column { gap: var(--s-4); }
 }
-@keyframes breathe { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 @media (hover: hover) and (pointer: fine) {
   .column .w { transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
   .column .w:hover { border-color: var(--accent); background: rgba(168, 196, 255, 0.28); }
@@ -210,7 +205,7 @@ h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); l
 @media (min-width: 900px) { .progress { display: none; } }
 
 /* motion: arrive once, then be still */
-.hero .line { opacity: 0; transform: translateY(14px); animation: arrive 640ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+.hero .line { opacity: 0; transform: translateY(14px); animation: arrive 640ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 70ms + 360ms); }
 @keyframes arrive { to { opacity: 1; transform: none; } }
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--t-reveal) var(--ease-out), transform var(--t-reveal) var(--ease-out); }
 .reveal.in { opacity: 1; transform: none; }
