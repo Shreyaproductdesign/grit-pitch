@@ -785,7 +785,7 @@ function recordReport() {
     added_detail: detail ? "yes" : "no",
     when_bucket: DS_WHEN[data.when] || "",
     treatment_2: DS_HOW[data.how[1]] || "",
-    ai_tags: dsTags([data.words, data.placeOther, data.howOther].filter(w => w && w !== "[voice note]").join(". ")), // her words: tags only, never stored
+    ai_tags: dsTags([data.words, data.howOther, data.placeOther].filter(w => w && w !== "[voice note]").join(". ")), // tags only; the words themselves are never stored
     attachment_count: detail && !sms ? String(data.attachments.length) : "", // the count only, never the files
     got_help: DS_HELP[data.gotHelp] || "", next_step: "", last_stage: "sent" };
   dsAdded.push(row); dsCurrent = row; dsSave(); dsRender();
